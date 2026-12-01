@@ -1,0 +1,72 @@
+home_dark AGLIFT_THEME=dark
+home_en AGLIFT_LOCALE=en
+tab_approval_dark AGLIFT_TAB=approval AGLIFT_THEME=dark
+tab_approval_en AGLIFT_TAB=approval AGLIFT_LOCALE=en
+tab_mytask_dark AGLIFT_TAB=mytask AGLIFT_THEME=dark
+tab_mytask_en AGLIFT_TAB=mytask AGLIFT_LOCALE=en
+tab_more_dark AGLIFT_ROUTE=more AGLIFT_THEME=dark
+tab_more_en AGLIFT_ROUTE=more AGLIFT_LOCALE=en
+task_detail_5_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_THEME=dark
+task_detail_5_en AGLIFT_ROUTE=taskDetail:5 AGLIFT_LOCALE=en
+task_detail_22_dark AGLIFT_ROUTE=taskDetail:22 AGLIFT_THEME=dark
+task_detail_22_en AGLIFT_ROUTE=taskDetail:22 AGLIFT_LOCALE=en
+task_form_dark AGLIFT_ROUTE=taskForm AGLIFT_THEME=dark
+task_form_en AGLIFT_ROUTE=taskForm AGLIFT_LOCALE=en
+projects_dark AGLIFT_ROUTE=projects AGLIFT_THEME=dark
+projects_en AGLIFT_ROUTE=projects AGLIFT_LOCALE=en
+project_detail_2_dark AGLIFT_ROUTE=projectDetail:2 AGLIFT_THEME=dark
+project_detail_2_en AGLIFT_ROUTE=projectDetail:2 AGLIFT_LOCALE=en
+project_form_dark AGLIFT_ROUTE=projectForm AGLIFT_THEME=dark
+project_form_en AGLIFT_ROUTE=projectForm AGLIFT_LOCALE=en
+tickets_dark AGLIFT_ROUTE=tickets AGLIFT_THEME=dark
+tickets_en AGLIFT_ROUTE=tickets AGLIFT_LOCALE=en
+ticket_detail_2_dark AGLIFT_ROUTE=ticketDetail:2 AGLIFT_THEME=dark
+ticket_detail_2_en AGLIFT_ROUTE=ticketDetail:2 AGLIFT_LOCALE=en
+ticket_form_dark AGLIFT_ROUTE=ticketForm AGLIFT_THEME=dark
+ticket_form_en AGLIFT_ROUTE=ticketForm AGLIFT_LOCALE=en
+profile_dark AGLIFT_TAB=account AGLIFT_THEME=dark
+profile_en AGLIFT_TAB=account AGLIFT_LOCALE=en
+finance_dark AGLIFT_ROUTE=finance AGLIFT_THEME=dark
+finance_en AGLIFT_ROUTE=finance AGLIFT_LOCALE=en
+st_mytask_filter_dark AGLIFT_TAB=mytask AGLIFT_ACTION=taskFilter AGLIFT_THEME=dark
+st_mytask_filter_en AGLIFT_TAB=mytask AGLIFT_ACTION=taskFilter AGLIFT_LOCALE=en
+st_project_filter_dark AGLIFT_ROUTE=projects AGLIFT_ACTION=projectFilter AGLIFT_THEME=dark
+st_project_filter_en AGLIFT_ROUTE=projects AGLIFT_ACTION=projectFilter AGLIFT_LOCALE=en
+st_ticket_filter_dark AGLIFT_ROUTE=tickets AGLIFT_ACTION=ticketFilter AGLIFT_THEME=dark
+st_ticket_filter_en AGLIFT_ROUTE=tickets AGLIFT_ACTION=ticketFilter AGLIFT_LOCALE=en
+st_project_dup_dark AGLIFT_ROUTE=projects AGLIFT_ACTION=projectDuplicate:2 AGLIFT_THEME=dark
+st_project_dup_en AGLIFT_ROUTE=projects AGLIFT_ACTION=projectDuplicate:2 AGLIFT_LOCALE=en
+st_task_edit_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_ACTION=taskEdit AGLIFT_THEME=dark
+st_task_edit_en AGLIFT_ROUTE=taskDetail:5 AGLIFT_ACTION=taskEdit AGLIFT_LOCALE=en
+st_quick_add_dark AGLIFT_ACTION=quickAdd AGLIFT_THEME=dark
+st_quick_add_en AGLIFT_ACTION=quickAdd AGLIFT_LOCALE=en
+st_task_sub_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=1 AGLIFT_THEME=dark
+st_task_sub_en AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=1 AGLIFT_LOCALE=en
+st_task_act_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=2 AGLIFT_THEME=dark
+st_task_act_en AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=2 AGLIFT_LOCALE=en
+st_task_files_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=3 AGLIFT_THEME=dark
+st_task_files_en AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=3 AGLIFT_LOCALE=en
+st_proj_members_dark AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=1 AGLIFT_THEME=dark
+st_proj_members_en AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=1 AGLIFT_LOCALE=en
+st_proj_milestones_dark AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=2 AGLIFT_THEME=dark
+st_proj_milestones_en AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=2 AGLIFT_LOCALE=en
+st_proj_discussion_dark AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=3 AGLIFT_THEME=dark
+st_proj_discussion_en AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=3 AGLIFT_LOCALE=en
+st_approval_history_dark AGLIFT_TAB=approval AGLIFT_APPROVAL_TAB=1 AGLIFT_THEME=dark
+st_approval_history_en AGLIFT_TAB=approval AGLIFT_APPROVAL_TAB=1 AGLIFT_LOCALE=en
+st1_detail_dark AGLIFT_ROUTE=taskDetail:1 AGLIFT_THEME=dark
+st1_detail_en AGLIFT_ROUTE=taskDetail:1 AGLIFT_LOCALE=en
+st1_sub_dark AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=1 AGLIFT_THEME=dark
+st1_sub_en AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=1 AGLIFT_LOCALE=en
+st1_act_dark AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=2 AGLIFT_THEME=dark
+st1_act_en AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=2 AGLIFT_LOCALE=en
+st1_files_dark AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=3 AGLIFT_THEME=dark
+st1_files_en AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=3 AGLIFT_LOCALE=en
+dlg_logout_dark AGLIFT_ACTION=logoutDialog AGLIFT_THEME=dark
+dlg_logout_en AGLIFT_ACTION=logoutDialog AGLIFT_LOCALE=en
+dlg_confirm_dark AGLIFT_ACTION=confirmDialog AGLIFT_THEME=dark
+dlg_confirm_en AGLIFT_ACTION=confirmDialog AGLIFT_LOCALE=en
+dlg_task_delete_dark AGLIFT_ACTION=taskDeleteDialog AGLIFT_THEME=dark
+dlg_task_delete_en AGLIFT_ACTION=taskDeleteDialog AGLIFT_LOCALE=en
+dlg_reject_dark AGLIFT_TAB=approval AGLIFT_APPROVAL_REJECT=1 AGLIFT_THEME=dark
+dlg_reject_en AGLIFT_TAB=approval AGLIFT_APPROVAL_REJECT=1 AGLIFT_LOCALE=en

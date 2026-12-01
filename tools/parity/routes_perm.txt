@@ -1,0 +1,11 @@
+perm_home
+perm_mytask AGLIFT_TAB=mytask
+perm_more AGLIFT_ROUTE=more
+perm_profile AGLIFT_TAB=account
+perm_quick_add AGLIFT_ACTION=quickAdd
+perm_task_detail AGLIFT_ROUTE=taskDetail:1
+perm_task_sub AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=1
+perm_task_act AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=2
+perm_task_files AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=3
+perm_projects AGLIFT_ROUTE=projects
+perm_finance AGLIFT_ROUTE=finance

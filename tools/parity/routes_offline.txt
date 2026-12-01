@@ -1,0 +1,10 @@
+off_home
+off_mytask AGLIFT_TAB=mytask
+off_approval AGLIFT_TAB=approval
+off_projects AGLIFT_ROUTE=projects
+off_tickets AGLIFT_ROUTE=tickets
+off_task_detail AGLIFT_ROUTE=taskDetail:5
+off_project_detail AGLIFT_ROUTE=projectDetail:2
+off_ticket_detail AGLIFT_ROUTE=ticketDetail:2
+off_profile AGLIFT_TAB=account
+off_finance AGLIFT_ROUTE=finance

@@ -1,0 +1,3 @@
+snack_home AGLIFT_ACTION=snackbar
+snack_projects AGLIFT_ROUTE=projects AGLIFT_ACTION=snackbar
+snack_quick AGLIFT_ACTION=snackQuick

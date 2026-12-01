@@ -1,0 +1,56 @@
+home
+tab_approval AGLIFT_TAB=approval
+tab_mytask AGLIFT_TAB=mytask
+tab_more AGLIFT_ROUTE=more
+task_detail_5 AGLIFT_ROUTE=taskDetail:5
+task_detail_22 AGLIFT_ROUTE=taskDetail:22
+task_form AGLIFT_ROUTE=taskForm
+projects AGLIFT_ROUTE=projects
+project_detail_2 AGLIFT_ROUTE=projectDetail:2
+project_form AGLIFT_ROUTE=projectForm
+tickets AGLIFT_ROUTE=tickets
+ticket_detail_2 AGLIFT_ROUTE=ticketDetail:2
+ticket_form AGLIFT_ROUTE=ticketForm
+profile AGLIFT_TAB=account
+change_password AGLIFT_ROUTE=changePassword
+finance AGLIFT_ROUTE=finance
+inbox AGLIFT_ROUTE=inbox
+notifications AGLIFT_ROUTE=notifications
+notifications_dark AGLIFT_ROUTE=notifications AGLIFT_THEME=dark
+faq AGLIFT_ROUTE=faq
+faq_dark AGLIFT_ROUTE=faq AGLIFT_THEME=dark
+faq_en AGLIFT_ROUTE=faq AGLIFT_LOCALE=en
+privacy_policy AGLIFT_ROUTE=privacyPolicy
+privacy_policy_end AGLIFT_ROUTE=privacyPolicy AGLIFT_SCROLL_END=8
+privacy_policy_dark AGLIFT_ROUTE=privacyPolicy AGLIFT_THEME=dark
+terms_conditions AGLIFT_ROUTE=termsConditions
+terms_conditions_en AGLIFT_ROUTE=termsConditions AGLIFT_LOCALE=en
+home_dark AGLIFT_THEME=dark
+tab_mytask_dark AGLIFT_TAB=mytask AGLIFT_THEME=dark
+task_detail_5_dark AGLIFT_ROUTE=taskDetail:5 AGLIFT_THEME=dark
+home_en AGLIFT_LOCALE=en
+home_end AGLIFT_SCROLL_END=8
+st_mytask_filter AGLIFT_TAB=mytask AGLIFT_ACTION=taskFilter
+st_project_filter AGLIFT_ROUTE=projects AGLIFT_ACTION=projectFilter
+st_ticket_filter AGLIFT_ROUTE=tickets AGLIFT_ACTION=ticketFilter
+st_project_dup AGLIFT_ROUTE=projects AGLIFT_ACTION=projectDuplicate:2
+st_task_edit AGLIFT_ROUTE=taskDetail:5 AGLIFT_ACTION=taskEdit
+st_quick_add AGLIFT_ACTION=quickAdd
+st_task_sub AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=1
+st_task_act AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=2
+st_task_files AGLIFT_ROUTE=taskDetail:5 AGLIFT_TASK_TAB=3
+st_proj_members AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=1
+st_proj_milestones AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=2
+st_proj_discussion AGLIFT_ROUTE=projectDetail:2 AGLIFT_PROJECT_TAB=3
+st_approval_history AGLIFT_TAB=approval AGLIFT_APPROVAL_TAB=1
+st1_detail AGLIFT_ROUTE=taskDetail:1
+st1_sub AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=1
+st1_act AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=2
+st1_files AGLIFT_ROUTE=taskDetail:1 AGLIFT_TASK_TAB=3
+notifications_unread AGLIFT_ROUTE=notifications AGLIFT_ACTION=notifUnread
+notif_open_task_comments AGLIFT_ROUTE=notifications AGLIFT_ACTION=notifOpen:8
+notif_open_subtasks AGLIFT_ROUTE=notifications AGLIFT_ACTION=notifOpen:13
+notif_target_task_activity AGLIFT_ROUTE=taskDetail:4:2
+notif_target_project_discussion AGLIFT_ROUTE=projectDetail:2:3
+update_required AGLIFT_ROUTE=updateRequired
+update_required_en AGLIFT_ROUTE=updateRequired AGLIFT_LOCALE=en

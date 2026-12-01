@@ -1,0 +1,1449 @@
+{
+  "@@locale": "en",
+
+  "appName": "AGLIFT SISTEM",
+
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "back": "Back",
+  "skip": "Skip",
+  "close": "Close",
+  "save": "Save",
+  "delete": "Delete",
+  "yes": "Yes",
+  "no": "No",
+  "confirm": "Confirm",
+  "ok": "OK",
+  "loading": "Loading...",
+  "search": "Search",
+  "all": "All",
+  "optional": "Optional",
+  "required": "Required",
+  "next": "Next",
+  "done": "Done",
+  "processing": "Processing...",
+  "createAndContinue": "Create & Continue",
+  "updateAndContinue": "Update & Continue",
+  "viewProfile": "View Profile",
+  "logout": "Logout",
+
+  "noInternetConnection": "No internet connection. Please check your network.",
+  "sessionExpired": "Your session has expired. Please log in again.",
+  "accessDenied": "Access denied. You don't have permission.",
+  "dataNotFound": "Data not found.",
+  "serverError": "Server is experiencing issues.",
+  "generalError": "Something went wrong. Please try again.",
+  "serverTimeout": "The server is taking too long to respond. Please try again.",
+  "serverErrorCode": "Server error ({code}).",
+  "@serverErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "noInternetSnackbar": "No internet connection",
+  "internetRestored": "Internet connection restored",
+
+  "splashSystemLabel": "Management System",
+
+  "appVersionUpdateRequiredTitle": "Update Required",
+  "appVersionOutdatedMessage": "This version of the app is no longer supported. Please update to the latest version to continue.",
+  "appVersionVersionInfo": "Your version: {current} • Latest version: {latest}",
+  "@appVersionVersionInfo": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "latest": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionUpdateNowButton": "Update Now",
+  "appVersionExitButton": "Exit App",
+  "appVersionOpenStoreFailed": "Could not open the app store. Please try again.",
+
+  "welcome": "Welcome",
+  "loginSubtitle": "Login to continue",
+  "email": "Email",
+  "emailHint": "your@email.com",
+  "password": "Password",
+  "login": "Login",
+  "loginFailed": "Login failed",
+  "loginEmailRequired": "Email is required",
+  "loginEmailInvalid": "Enter a valid email address",
+  "loginPasswordRequired": "Password is required",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginPasswordHint": "Enter your password",
+  "loginForgotPassword": "Forgot password?",
+  "loginContactAdmin": "Contact admin",
+  "loginVersion": "Version {version}",
+  "@loginVersion": {
+    "placeholders": {
+      "version": {"type": "String"}
+    }
+  },
+
+  "myTask": "My Tasks",
+  "@myTask": {},
+  "tasksFound": "{count, plural, =1{1 task found} other{{count} tasks found}}",
+  "@tasksFound": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchTask": "Search tasks...",
+  "clearFilter": "Clear Filter",
+  "createNewTask": "Create New Task",
+  "noTasksYet": "No Tasks Yet",
+  "noTasksYetSubtitle": "No tasks assigned to you.",
+  "noResultsFound": "No Results",
+  "noResultsFilterSubtitle": "No tasks match the active filters.",
+  "tasksDisplayed": "{count, plural, =1{1 task displayed} other{{count} tasks displayed}}",
+  "@tasksDisplayed": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "sectionOverdue": "Overdue",
+  "sectionToday": "Today",
+  "sectionThisWeek": "This Week",
+  "sectionUpcoming": "Upcoming",
+  "sectionNoDeadline": "No Deadline",
+  "sectionCompleted": "Completed",
+
+  "dueToday": "Today",
+  "dueTomorrow": "Tomorrow",
+  "daysLate": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@daysLate": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "completedOn": "Done {date}",
+  "@completedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+
+  "priorityLow": "Low",
+  "priorityMedium": "Medium",
+  "priorityHigh": "High",
+  "priorityUrgent": "Urgent",
+  "taskColumnCreated": "Created",
+  "taskColumnIncomplete": "Incomplete",
+  "taskColumnToDo": "To Do",
+  "taskColumnDoing": "Doing",
+  "taskColumnReview": "Review",
+  "taskColumnCompleted": "Completed",
+  "taskColumnOnHold": "On Hold",
+  "taskColumnCancelled": "Cancelled",
+
+  "filterPriority": "Priority",
+  "filterDateRange": "Due Date Range",
+  "filterFrom": "From",
+  "filterTo": "To",
+  "filterSort": "Sort By",
+  "filterSortNewest": "Newest first",
+  "filterSortOldest": "Oldest first",
+  "filterCategory": "Category",
+
+  "taskNotFound": "Task not found.",
+  "taskIsPrivate": "Private",
+  "taskIsBillable": "Billable",
+  "taskStart": "Start",
+  "taskDeadline": "Deadline",
+  "taskEstimate": "Estimate",
+  "taskMilestone": "Milestone",
+  "taskCreatedAt": "Created",
+  "taskCompletedAt": "Completed On",
+  "taskCompletedOnTime": "On Time",
+  "taskCompletedLate": "Late",
+  "taskDescription": "Description",
+  "taskActivity": "Activity",
+  "taskComments": "Comments",
+  "taskNotes": "Notes",
+  "taskNoActivity": "No activity yet.",
+  "taskChangeStatus": "Change Status",
+  "taskStatusChangeFailed": "Failed to change status. Please try again.",
+  "taskCommentAdded": "Comment added successfully.",
+  "taskCommentFailed": "Failed to send comment. Please try again.",
+  "taskNoteAdded": "Note added successfully.",
+  "taskNoteFailed": "Failed to add note. Please try again.",
+  "taskCommentDeleteFailed": "Failed to delete comment.",
+  "taskNoteDeleteFailed": "Failed to delete note.",
+  "taskCommentUpdated": "Comment updated successfully.",
+  "taskCommentUpdateFailed": "Failed to update comment.",
+  "taskNoteUpdated": "Note updated successfully.",
+  "taskNoteUpdateFailed": "Failed to update note.",
+  "taskEditComment": "Edit Comment",
+  "taskEditNote": "Edit Note",
+  "taskCommentDeleteConfirm": "Are you sure you want to delete this comment?",
+  "taskNoteDeleteConfirm": "Are you sure you want to delete this note?",
+  "taskWriteNote": "Write a note...",
+  "taskWriteComment": "Write a comment...",
+
+  "createTask": "Create Task",
+  "editTask": "Edit Task",
+  "taskBasicInfo": "Basic Information",
+  "taskLabel": "Label",
+  "taskTitleRequired": "Task title is required.",
+  "taskStartRequired": "Please select a start date.",
+  "taskDeadlineRequired": "Please select a deadline.",
+  "taskStartTimeLabel": "Start time",
+  "taskDueTimeLabel": "Deadline time",
+  "taskDueTimeAfterStart": "Deadline time must be after the start time.",
+  "taskCreatedNote": "Task will be created when you proceed to the next step.",
+  "taskTitleLabel": "Task Title *",
+  "taskTitleHint": "Enter task title...",
+  "taskDescriptionHint": "Add task description (optional)...",
+  "taskPriorityLabel": "Priority *",
+  "taskScheduleLabel": "Schedule *",
+  "taskCancelTitle": "Cancel Task Creation?",
+  "taskDeleteConfirm": "Yes, Delete",
+  "taskCreatedSuccess": "Task created successfully!",
+  "taskCategoryLabel": "Task Category",
+  "taskLoadingCategories": "Loading categories...",
+  "taskSearchCategory": "Search category...",
+  "taskNoCategory": "No category",
+  "taskNoCategoryFound": "No category found.",
+  "taskMembers": "Members",
+  "taskAddMember": "Add Member",
+  "taskMemberRequired": "Select at least one team member for this task.",
+  "taskSelectedMembers": "{count} selected",
+  "@taskSelectedMembers": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "taskSearchMember": "Search Member *",
+  "taskSearchMemberHint": "Filter by name or email...",
+  "taskInitialComment": "Initial Comment",
+  "taskInitialCommentSubtitle": "Add an opening comment for this task (optional).",
+  "taskInitialCommentHint": "Write initial comment...",
+  "taskInternalNote": "Internal Note",
+  "taskInternalNoteSubtitle": "Add an internal note for this task (optional).",
+  "taskInternalNoteHint": "Write internal note...",
+
+  "project": "Project",
+  "projects": "Projects",
+  "projectCount": "{count, plural, =1{1 project} other{{count} projects}}",
+  "@projectCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "projectStatusNotStarted": "Not Started",
+  "projectStatusInProgress": "In Progress",
+  "projectStatusOnHold": "On Hold",
+  "projectStatusCompleted": "Completed",
+  "projectStatusCancelled": "Cancelled",
+  "projectOverdue": "Overdue",
+  "projectEmpty": "No Projects Yet",
+  "projectEmptySubtitle": "Create your first project and start collaborating with your team.",
+  "projectCreate": "Create Project",
+  "searchProject": "Search projects...",
+  "filterStatus": "Status",
+  "filterCreatedRange": "Created Date Range",
+  "filterSortProjectName": "Project Name",
+  "filterSortStatus": "Status",
+  "filterSortSubject": "Subject",
+  "projectBasicInfo": "Project Information",
+  "projectBasicInfoSubtitle": "Fill in the basic details of the project.",
+  "projectNameLabel": "Project Name *",
+  "projectNameHint": "Enter project name...",
+  "projectCodeLabel": "Project Code",
+  "projectCodeHint": "e.g. WRD, CRM (optional)",
+  "projectStartLabel": "Start Date *",
+  "projectDeadlineLabel": "Deadline",
+  "projectPickDate": "Pick a date",
+  "projectSummaryHint": "Brief description (optional)...",
+  "projectNoteHint": "Additional notes (optional)...",
+  "projectBudgetSection": "Budget & Allocation",
+  "projectBudgetSubtitle": "Optional — can be skipped and filled later.",
+  "projectBudgetLabel": "Project Budget",
+  "projectCurrencyLabel": "Currency",
+  "projectHoursLabel": "Allocated Hours",
+  "projectHoursHint": "e.g. 40",
+  "projectAddMember": "Add Member",
+  "projectSearchMember": "Search member...",
+  "projectCreatedSuccess": "Project created successfully!",
+  "projectNameRequired": "Project name is required.",
+  "projectStartRequired": "Start date is required.",
+  "projectDeadlineRequired": "Pick a deadline or turn on \"No Deadline\".",
+  "projectBudgetInvalid": "Invalid budget format.",
+  "projectHoursInvalid": "Invalid hours format.",
+  "projectUpdateFailed": "Failed to update the project.",
+  "projectCreateFailed": "Failed to create the project.",
+  "projectCloseCreatedBody": "The project has been created. Close without adding members?",
+  "projectUpdatedSuccess": "Project updated!",
+  "projectCloseTitle": "Close?",
+  "projectCloseConfirm": "Yes, Close",
+  "projectCodeShort": "Code",
+  "projectStartDate": "Start Date",
+  "projectCompletedOn": "Completed On",
+  "projectAdmin": "Admin",
+  "projectCategory": "Category",
+  "projectAllocatedHours": "Allocated Hours",
+  "projectBudget": "Budget",
+  "projectNoMembers": "No Members Yet",
+  "projectNoMilestones": "No Milestones Yet",
+  "projectMemberCount": "{count, plural, =1{1 Member} other{{count} Members}}",
+  "@projectMemberCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "projectMilestoneCount": "{count, plural, =1{1 Milestone} other{{count} Milestones}}",
+  "@projectMilestoneCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "approvalTitle": "Approvals",
+  "approvalSubtitle": "Requests waiting for your approval",
+  "approvalPending": "Pending",
+  "approvalHistory": "History",
+  "approvalNoPending": "No pending requests.",
+  "approvalNoHistory": "No approval history yet.",
+  "approvalApprovedLabel": "Approved",
+  "approvalRejectedLabel": "Rejected",
+  "approvalApprove": "Approve",
+  "approvalReject": "Reject",
+  "approvalApproved": "Request approved successfully.",
+  "approvalApproveFailed": "Failed to approve. Please try again.",
+  "approvalRejected": "Request rejected successfully.",
+  "approvalRejectFailed": "Failed to reject. Please try again.",
+  "approvalRejectTitle": "Reject Request",
+  "approvalRejectReasonLabel": "Rejection reason (optional):",
+  "approvalRejectReasonHint": "Enter reason...",
+  "approvalUnavailable": "Approvals aren't available on the server yet. Please contact your admin.",
+  "approvalLoadFailed": "Couldn't load approvals. Check your connection and try again.",
+
+  "dashboard": "Dashboard",
+  "dashboardNeedsApproval": "Needs Approval",
+  "dashboardNotifications": "Notifications",
+  "dashboardTask": "Task",
+  "dashboardTicket": "Ticket",
+  "dashboardSummary": "Summary",
+  "dashboardQuickAccess": "Quick Access",
+  "dashboardRingDone": "Tasks\ndone",
+  "dashboardRingToday": "Tasks\ntoday",
+  "dashboardTodayTasks": "Today's Tasks",
+  "dashboardSeeAll": "See All",
+  "dashboardNoTodayTasks": "No tasks due today",
+  "dashboardNoTodayTasksHint": "Check My Tasks for other tasks.",
+  "dashboardTodayAllDone": "All of today's tasks are done",
+  "dashboardTodayAllDoneHint": "{count} completed. Nice work!",
+  "@dashboardTodayAllDoneHint": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dashboardTasksLoadFailed": "Couldn't load tasks",
+  "dashboardPullToRetry": "Pull down to try again.",
+  "dashboardMoreItems": "+ {count} more...",
+  "@dashboardMoreItems": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "dashboardDeadlineSoon": "Upcoming Deadlines",
+  "greetingMorning": "Good Morning",
+  "greetingAfternoon": "Good Afternoon",
+  "greetingEvening": "Good Evening",
+  "greetingNight": "Good Night",
+  "defaultUserName": "User",
+  "switchWorkspace": "Switch Workspace",
+  "noEntitiesAvailable": "No workspaces available.",
+  "featureComingSoon": "{feature} — Coming soon",
+  "@featureComingSoon": {
+    "placeholders": { "feature": { "type": "String" } }
+  },
+
+  "profile": "My Profile",
+  "profileDepartment": "Department",
+  "profileCompany": "Company",
+  "profileEmail": "Email",
+  "profileRole": "Role",
+  "profileLogoutNote": "Logout from current active session",
+  "profileAccountInfo": "Account Info",
+  "changePassword": "Change Password",
+  "changePasswordIntro": "Enter your current password, then choose a new one with at least 8 characters.",
+  "changePasswordCurrent": "Current password",
+  "changePasswordCurrentHint": "Enter your current password",
+  "changePasswordNew": "New password",
+  "changePasswordNewHint": "At least 8 characters",
+  "changePasswordConfirm": "Confirm new password",
+  "changePasswordConfirmHint": "Re-enter the new password",
+  "changePasswordCurrentRequired": "Current password is required",
+  "changePasswordNewRequired": "New password is required",
+  "changePasswordMinLength": "New password must be at least 8 characters",
+  "changePasswordSameAsCurrent": "New password must be different from the current one",
+  "changePasswordMismatch": "Passwords do not match",
+  "changePasswordSave": "Save Password",
+  "changePasswordSuccess": "Password changed successfully",
+  "changePasswordFailed": "Failed to change password. Please try again.",
+  "changePasswordUnavailable": "Changing passwords isn't available on the server yet. Please contact your admin.",
+
+  "ticket": "Ticket",
+  "ticketOpen": "Open",
+  "ticketInProgress": "In Progress",
+  "ticketDone": "Done",
+  "ticketNoTickets": "No Tickets Yet",
+  "ticketNoTicketsSubtitle": "Created tickets will appear here.",
+  "ticketNoStatusTickets": "No tickets with status \"{status}\".",
+  "@ticketNoStatusTickets": {
+    "placeholders": {
+      "status": { "type": "String" }
+    }
+  },
+  "ticketCreate": "Create New Ticket",
+  "ticketCount": "{count, plural, =1{1 ticket} other{{count} tickets}}",
+  "@ticketCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ticketStatusOpen": "Open",
+  "ticketStatusPending": "Pending",
+  "ticketStatusOnProgress": "In Progress",
+  "ticketStatusReview": "Review",
+  "ticketStatusApproved": "Approved",
+  "ticketStatusRejected": "Rejected",
+  "ticketStatusResolved": "Resolved",
+  "ticketStatusClosed": "Closed",
+  "ticketPriorityLow": "Low",
+  "ticketPriorityMedium": "Medium",
+  "ticketPriorityHigh": "High",
+  "ticketPriorityUrgent": "Urgent",
+  "ticketDetailTitle": "Ticket Detail",
+  "ticketInfoSection": "Ticket Info",
+  "ticketPriorityField": "Priority",
+  "ticketGroup": "Group",
+  "ticketAgent": "Agent",
+  "ticketType": "Type",
+  "ticketChannel": "Channel",
+  "ticketRequester": "Requester",
+  "ticketCreatedAt": "Created",
+  "ticketNoAgent": "Unassigned",
+  "ticketLoadFailed": "Failed to load ticket.",
+  "ticketReplies": "Replies",
+  "ticketRepliesEmpty": "No replies yet",
+  "ticketRepliesEmptyDesc": "Start the conversation by writing the first reply.",
+  "ticketReplyHint": "Write a reply...",
+  "ticketReplySend": "Send",
+  "ticketReplySent": "Reply sent",
+  "ticketReplyFailed": "Failed to send reply",
+  "ticketReplyEmptyValidation": "Reply cannot be empty",
+  "ticketReplyEdit": "Edit Reply",
+  "ticketReplyDelete": "Delete Reply",
+  "ticketReplyDeleteConfirm": "Delete this reply?",
+  "ticketReplyUpdated": "Reply updated",
+  "ticketReplyDeleted": "Reply deleted",
+  "ticketReplyEdited": "edited",
+  "ticketChangeStatus": "Change Status",
+  "ticketStatusUpdated": "Status updated",
+  "ticketStatusUpdateFailed": "Failed to update status",
+  "ticketTags": "Tags",
+  "ticketTagsEmpty": "No tags",
+  "ticketAddTag": "Add Tag",
+  "ticketSelectTags": "Select Tags",
+  "ticketTagAdded": "Tags added",
+  "ticketTagRemoved": "Tag removed",
+  "ticketTagFailed": "Failed to update tags",
+  "ticketNoTagCatalog": "No tags available",
+  "ticketSaveTags": "Save",
+  "ticketFormTitle": "Create Ticket",
+  "ticketFormEditTitle": "Edit Ticket",
+  "ticketUpdated": "Ticket updated",
+  "ticketUpdateFailed": "Failed to update ticket",
+  "ticketFormSave": "Save Changes",
+  "ticketSubject": "Subject",
+  "ticketSubjectHint": "Briefly describe the issue...",
+  "ticketMessage": "Message",
+  "ticketMessageHint": "Describe the issue / your first message...",
+  "ticketMessageRequired": "Message is required",
+  "ticketReplyFirstFailed": "Ticket created, but the first message failed to send. Please resend.",
+  "ticketSelectGroup": "Select group",
+  "ticketSelectAgent": "Select agent",
+  "ticketSelectType": "Select type",
+  "ticketSelectChannel": "Select channel",
+  "ticketAgentPickGroupFirst": "Select a group first",
+  "ticketFormSubmit": "Create Ticket",
+  "ticketCreated": "Ticket created",
+  "ticketCreateFailed": "Failed to create ticket",
+  "ticketSubjectRequired": "Subject is required",
+  "ticketGroupRequired": "Please select a group",
+  "ticketAgentRequired": "Please select an agent",
+  "ticketNoOptions": "No options available",
+  "ticketPickerNone": "None",
+  "ticketOptional": "Optional",
+
+  "finance": "Finance",
+  "financeNoBills": "No Bills Yet",
+  "financeNoBillsSubtitle": "Project bills will appear here.",
+  "financeNoReports": "No Reports Yet",
+  "financeNoReportsSubtitle": "Financial reports will appear here.",
+  "financeTotalBudget": "Total Budget",
+  "financeUsed": "Used",
+  "financeRemaining": "Remaining",
+  "financeProjectSummary": "Project Summary",
+  "financeNoData": "No Data Yet",
+  "financeNoDataSubtitle": "Financial data per project will appear here.",
+  "financeSummary": "Summary",
+  "financeBills": "Bills",
+  "financeReports": "Reports",
+  "financeAdvance": "Advance",
+  "financeSettlement": "Settlement",
+  "financeReimbursement": "Reimbursement",
+  "financeReimburseShort": "Reimburse",
+  "financePettyCash": "Petty Cash",
+  "financeModuleComingSoon": "In Preparation",
+  "financeModuleComingSoonSubtitle": "This feature is not available in the mobile app yet. Please use Aglift on the web for now.",
+  "settlementSearchHint": "Search code or advance...",
+  "settlementCount": "{count, plural, =1{1 settlement} other{{count} settlements}}",
+  "@settlementCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settlementEmpty": "No settlements yet",
+  "settlementEmptyHint": "Settle a paid advance by tapping +.",
+  "settlementEmptyFiltered": "No settlements match this filter",
+  "settlementLoadFailed": "Couldn't load settlements.",
+  "settlementDetailLoadFailed": "Couldn't load this settlement.",
+  "settlementStatusDraft": "Draft",
+  "settlementStatusActive": "Submitted",
+  "settlementStatusOnProgress": "In Progress",
+  "settlementStatusApproved": "Approved",
+  "settlementStatusRejected": "Rejected",
+  "settlementStatusPaid": "Paid",
+  "settlementStatusDone": "Done",
+  "settlementNew": "New Settlement",
+  "settlementPickAdvance": "Choose an advance",
+  "settlementPickAdvanceHint": "Paid advances that haven't been settled yet.",
+  "settlementNoAdvance": "No advance to settle",
+  "settlementNoAdvanceHint": "Advances appear here once they've been paid.",
+  "settlementCreateFailed": "Couldn't create the settlement.",
+  "settlementAdvance": "Advance",
+  "settlementAdvanceAmount": "Advance amount",
+  "settlementActualAmount": "Actual spending",
+  "settlementRefund": "To return",
+  "settlementShortfall": "To be reimbursed",
+  "settlementBalanced": "Balanced",
+  "settlementDetails": "Spending details",
+  "settlementAddDetail": "Add",
+  "settlementNoDetails": "No details yet",
+  "settlementNoDetailsHint": "Add every receipt or expense paid from this advance.",
+  "settlementDetailFormAdd": "Add detail",
+  "settlementDetailFormEdit": "Edit Detail",
+  "settlementDetailCategory": "Category",
+  "settlementDetailRemarks": "Description",
+  "settlementDetailRemarksHint": "e.g. Hotel 2 nights",
+  "settlementDetailAmount": "Amount",
+  "settlementDetailDate": "Date",
+  "settlementDetailCategoryRequired": "Choose a category",
+  "settlementDetailRemarksRequired": "Enter a description",
+  "settlementDetailAmountRequired": "Enter an amount greater than 0",
+  "settlementDetailDateRequired": "Choose a date",
+  "settlementDetailSaved": "Detail saved.",
+  "settlementDetailDeleted": "Detail deleted.",
+  "settlementDetailDeleteConfirm": "Delete this detail?",
+  "settlementCategoriesFailed": "Couldn't load categories.",
+  "settlementSubmit": "Submit",
+  "settlementSubmitTitle": "Submit settlement?",
+  "settlementSubmitMessage": "It will be sent for approval and can no longer be edited.",
+  "settlementNote": "Note (optional)",
+  "settlementSubmitted": "Settlement submitted for approval.",
+  "settlementSubmitNeedsDetail": "Add at least one detail before submitting.",
+  "settlementDeleteConfirm": "Delete this draft settlement?",
+  "settlementDeleted": "Settlement deleted.",
+  "settlementCopy": "Copy as new draft",
+  "settlementCopied": "Copied into a new draft.",
+  "settlementActionDone": "Approval processed.",
+  "settlementActionFailed": "Action failed. Please try again.",
+  "settlementAwaitingApproval": "Waiting for approval",
+  "settlementCreatedOn": "Created {date}",
+  "@settlementCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementCopiedFrom": "Copy of a rejected settlement",
+
+  "more": "More",
+  "moreProjectSubtitle": "Manage projects, sprints, and team progress.",
+  "moreTicketSubtitle": "Create and track request or incident tickets.",
+  "moreFinanceSubtitle": "Monitor budgets, bills, and financial reports.",
+  "moreOther": "Other",
+  "moreOtherSubtitle": "Quick access to other features.",
+  "moreSectionWork": "Work",
+  "moreSectionFinance": "Finance",
+  "moreSectionAccount": "Account",
+
+  "emailDetail": "Email Detail",
+  "entityHello": "Hello, {name}!",
+  "entityGreeting": "Hello,",
+  "@entityHello": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dialogConfirm": "Confirmation",
+  "dialogCancel": "Cancel",
+
+  "settingsTitle": "Settings",
+
+  "infoSectionTitle": "Help & Information",
+
+  "faqTitle": "FAQ",
+
+  "privacyPolicy": "Privacy Policy",
+
+  "termsConditions": "Terms & Conditions",
+
+  "infoComingSoonSubtitle": "This content is being prepared and will be available soon.",
+
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System Default",
+  "settingsLanguageIndonesian": "Indonesian",
+  "settingsLanguageEnglish": "English",
+
+  "settingsTheme": "Dark Mode",
+  "settingsAppearance": "Appearance",
+  "settingsThemeSystem": "Follow system",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "editProfile": "Edit Profile",
+
+  "subTasksTitle": "Subtasks",
+  "subTaskAdd": "Add",
+  "subTaskAddTitle": "Add Subtask",
+  "subTaskAddChild": "Add sub-item",
+  "subTaskAddChildHint": "Add sub-item...",
+  "subTaskTitleHint": "Subtask title...",
+  "subTaskTitleFieldHint": "Subtask title",
+  "subTaskEdit": "Edit Subtask",
+  "subTaskDelete": "Delete Subtask",
+  "subTaskDeleteConfirm": "Delete subtask \"{title}\"?",
+  "@subTaskDeleteConfirm": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "subTaskEmpty": "No subtasks yet",
+  "subTaskFilterActive": "Active",
+  "subTaskFilterCompleted": "Done",
+  "subTaskDescription": "Description",
+  "subTaskDescriptionHint": "Add subtask description (optional)...",
+  "subTaskAddMembers": "Members *",
+  "subTaskMemberRequired": "Select at least 1 member for this subtask.",
+  "subTaskNoMembers": "No members available",
+  "subTaskSelectAll": "Select all",
+  "subTaskActionEdit": "Edit",
+  "subTaskSectionMembers": "Members",
+  "subTaskSectionDates": "Dates",
+  "subTaskAddedBy": "Added by",
+  "subTaskDateDue": "Deadline",
+  "subTaskPickDate": "Pick date",
+  "subTaskFinishChildrenFirst": "Finish all sub-items under it first.",
+
+  "reactionLike": "Like",
+  "reactionDislike": "Dislike",
+  "reactionLikedByCount": "Liked by {count}",
+  "@reactionLikedByCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reactionDislikedByCount": "Disliked by {count}",
+  "@reactionDislikedByCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "reactionNoReactions": "No reactions yet.",
+  "reactionLoadFailed": "Failed to load. Tap to retry.",
+
+  "taskProjectStepLabel": "Project",
+  "taskProjectStep": "Project & Milestone",
+  "taskProjectStepSubtitle": "Optional. Link this task to a project and milestone.",
+  "taskProjectLabel": "Project",
+  "taskProjectPlaceholder": "Select project...",
+  "taskProjectSearch": "Search project...",
+  "taskProjectNotFound": "No projects found.",
+  "taskProjectLoading": "Loading projects...",
+  "taskMilestoneLabel": "Milestone",
+  "taskMilestoneRequired": "Select a milestone for the selected project.",
+  "taskMilestoneLoading": "Loading milestones...",
+  "taskMilestoneNone": "No milestones for this project.",
+  "reload": "Reload",
+
+  "tabDetail": "Detail",
+  "tabSubTasks": "Subtasks",
+  "tabActivity": "Activity",
+  "tabFiles": "Files",
+  "filesEmpty": "No Files Yet",
+  "filesEmptyDesc": "Attach files or external links to this task.",
+  "filesAddLink": "Add Link",
+  "filesExternalLink": "External Link",
+  "filesLinkUrl": "URL",
+  "filesLinkUrlHint": "https://...",
+  "filesLinkName": "Display Name",
+  "filesLinkNameHint": "File or link name...",
+  "filesDescription": "Description (optional)",
+  "filesDescriptionHint": "Add a description...",
+  "filesUploadedBy": "Uploaded by",
+  "filesDeleteConfirm": "Delete this file?",
+  "filesErrorDelete": "Failed to delete file.",
+  "filesErrorAddLink": "Failed to add link.",
+  "filesValidationUrl": "URL cannot be empty.",
+  "filesValidationName": "Name cannot be empty.",
+  "filesAddAttachment": "Add Attachment",
+  "filesAddFile": "Upload File",
+  "filesStatusQueued": "Queued",
+  "filesStatusFailed": "Failed",
+  "filesOpening": "Opening file...",
+  "filesOpenError": "Cannot open file.",
+  "filesUploading": "Uploading files...",
+  "filesUploadSuccess": "{success} of {total, plural, =1{1 file} other{{total} files}} uploaded",
+  "@filesUploadSuccess": {
+    "placeholders": {
+      "success": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "filesEmptySubTask": "No attachments yet",
+  "filesEmptySubTaskDesc": "Attach files to this subtask.",
+  "filesPickGallery": "Pick from Gallery",
+  "filesPickGalleryDesc": "Photos and images",
+  "filesPickFiles": "Pick from Files",
+  "filesPickFilesDesc": "Documents, PDF, and more",
+  "filesAddLinkExt": "Add External Link",
+  "filesAddLinkExtDesc": "URL / link",
+
+  "taskStatusLabel": "Status",
+
+  "editTaskTitleSection": "Task Title",
+  "editTaskTitleHint": "Task title...",
+  "editTaskPriority": "Priority",
+  "editTaskSchedule": "Schedule",
+  "editTaskDescHint": "Add description...",
+  "editTaskCategory": "Category",
+  "editTaskCategoryHint": "Select category...",
+  "editTaskCategorySearch": "Search category...",
+  "editTaskCategoryNone": "No category",
+  "editTaskLabelHint": "Select label...",
+  "editTaskLabelAddMore": "Add more labels...",
+  "editTaskLabelSearch": "Search label...",
+  "editTaskMembers": "Members",
+  "editTaskMembersSearch": "Search members...",
+  "editTaskMembersAdd": "Add",
+  "editTaskMembersClose": "Close",
+  "editTaskMembersAllAdded": "All users already added.",
+  "editTaskMembersUserNotFound": "User not found.",
+  "editTaskSaveSuccess": "Task updated successfully.",
+  "editTaskSaveFailed": "Failed to save changes.",
+  "editTaskTitleEmpty": "Task title cannot be empty.",
+  "editTaskNoLabel": "No labels yet.",
+  "editTaskNoMember": "No members yet.",
+  "editTaskCategoryNotFound": "Category not found.",
+  "editTaskLabelTitle": "Select Label",
+  "editTaskLabelNotFound": "Label not found.",
+
+  "taskFormDiscardConfirm": "The task that was already created will be permanently deleted.",
+  "labelLoading": "Loading labels...",
+  "labelEmpty": "No labels available.",
+  "labelNotFound": "Label not found.",
+
+  "entitySelectTitle": "Select Workspace",
+  "entitySelectSubtitle": "Select the company you want to access.",
+  "entityLoadFailed": "Failed to load workspaces",
+  "entityEmpty": "No workspaces",
+  "entityEmptyDesc": "Your account is not linked to any workspace.",
+
+  "inboxSynologyNotConfigured": "Open in Synology Mail — not configured yet",
+  "inboxSynology": "Synology",
+  "inboxAttachmentCount": "{count, plural, =1{1 Attachment} other{{count} Attachments}}",
+  "@inboxAttachmentCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "taskProjectSkipHint": "If no project, tap \"Skip\". Members in the next step will be loaded from all available users.",
+  "taskMemberAutoAdd": "You will be automatically added as a member.",
+  "taskMemberFromProject": "Showing members from project \"{projectName}\".",
+  "@taskMemberFromProject": {
+    "placeholders": {
+      "projectName": { "type": "String" }
+    }
+  },
+  "taskDateOutsideMilestone": "Task dates outside milestone range ({range}). Go back to Step 1 to adjust.",
+  "@taskDateOutsideMilestone": {
+    "placeholders": {
+      "range": { "type": "String" }
+    }
+  },
+
+  "taskDoneOn": "Done {date}",
+  "@taskDoneOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "subTaskViewAll": "{count, plural, =1{View 1 subtask} other{View all {count} subtasks}}",
+  "@subTaskViewAll": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "editTaskSheetTitle": "Edit Task",
+  "taskDetailFallbackTitle": "Task Detail",
+  "taskMarkComplete": "Mark as complete",
+  "taskRequirementsLabel": "To complete:",
+  "taskRequirementsFirst": "Finish the listed requirements first",
+  "taskRequirementDependency": "Waiting for “{task}”",
+  "@taskRequirementDependency": {
+    "placeholders": {
+      "task": { "type": "String" }
+    }
+  },
+  "taskRequirementFile": "Attach at least 1 file",
+  "taskRequirementSubTasks": "{done} of {total} subtasks done",
+  "@taskRequirementSubTasks": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "taskCompletedOn": "Completed {date}",
+  "@taskCompletedOn": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "taskCompletedTitle": "This task is completed",
+  "taskCompletedLockNote": "Files, subtasks, comments and notes are locked until it is reopened.",
+  "taskReopen": "Reopen",
+  "taskLockedHint": "Locked — this task is completed.",
+  "taskMenuDuplicate": "Duplicate",
+  "taskMenuDelete": "Delete Task",
+  "taskDeleteDialogTitle": "Delete Task?",
+  "taskDeleteDialogContent": "This task will be permanently deleted. This action cannot be undone.",
+  "taskDeleteSuccess": "Task deleted successfully.",
+  "taskDeleteFailed": "Failed to delete task. Please try again.",
+  "taskDuplicateSuccess": "Task duplicated successfully.",
+  "taskDuplicateFailed": "Failed to duplicate task. Please try again.",
+
+  "filterPriority": "Priority",
+  "filterAll": "All",
+  "filterApply": "Apply Filter",
+  "filterReset": "Reset",
+  "filterDeadlineRange": "Deadline Date Range",
+  "filterFrom": "From",
+  "filterTo": "To",
+  "filterPickDate": "Pick date",
+  "filterTitle": "Filter & Sort",
+  "filterActiveCount": "{count} active",
+  "@filterActiveCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "filterSortCreatedAt": "Created Date",
+  "filterSortDueDate": "Deadline",
+  "filterSortHeading": "Title (A\u2013Z)",
+  "filterCategory": "Category",
+
+  "filterPriorityActive": "Priority: {label}",
+  "@filterPriorityActive": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "filterFromDate": "From {date}",
+  "@filterFromDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "filterToDate": "To {date}",
+  "@filterToDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "filterCategoryId": "Category #{id}",
+  "@filterCategoryId": {
+    "placeholders": {
+      "id": { "type": "int" }
+    }
+  },
+  "filterSortNewestShort": "Newest",
+
+  "yesterday": "Yesterday",
+  "timeJustNow": "Just now",
+  "timeMinutesAgo": "{count} min ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeHoursAgo": "{count} hr ago",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "timeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "inboxTitle": "Inbox",
+  "inboxNoUnread": "No unread emails",
+  "inboxUnreadCount": "{count, plural, =1{1 unread email} other{{count} unread emails}}",
+  "@inboxUnreadCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "projectEdit": "Edit Project",
+  "projectDelete": "Delete Project",
+  "projectDeleteConfirmTitle": "Delete Project?",
+  "projectDeleteConfirmBody": "This action cannot be undone. All project data, tasks, and milestones will be permanently deleted.",
+  "projectDeleteSuccess": "Project deleted successfully.",
+  "projectDeleteFailure": "Failed to delete project.",
+  "projectDuplicate": "Duplicate Project",
+  "projectDuplicateTitle": "Duplicate Options",
+  "projectDuplicateSubtitle": "Choose what to copy into the new project.",
+  "projectCopyMembers": "Copy Members",
+  "projectCopyMilestones": "Copy Milestones",
+  "projectCopyTasks": "Copy Tasks",
+  "projectCopySubtasks": "Copy Subtasks",
+  "projectCopyTaskMembers": "Copy Task Members",
+  "projectCopyTaskNotes": "Copy Task Notes",
+  "projectCopyTaskComments": "Copy Task Comments",
+  "projectDuplicateSuccess": "Project duplicated successfully!",
+  "projectDuplicateFailure": "Failed to duplicate project.",
+  "projectDuplicating": "Duplicating project...",
+  "projectProgress": "Progress",
+  "projectOverdueMessage": "Project is past the deadline",
+  "projectSummaryLabel": "Summary",
+  "projectNotesLabel": "Notes",
+  "projectNoDeadline": "No Deadline",
+  "projectCollabDesc": "Add team members to start collaborating.",
+  "projectMilestoneDesc": "Milestones help you track project progress periodically.",
+  "projectMilestoneLate": "Late",
+  "projectToday": "Today",
+  "projectDaysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@projectDaysLeft": { "placeholders": { "count": { "type": "int" } } },
+  "projectDaysLate": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@projectDaysLate": { "placeholders": { "count": { "type": "int" } } },
+  "projectMilestoneMoreCount": "{count, plural, =1{+1 more milestone} other{+{count} more milestones}}",
+  "@projectMilestoneMoreCount": { "placeholders": { "count": { "type": "int" } } },
+  "projectMilestoneCompleted": "{completed}/{total} done",
+  "@projectMilestoneCompleted": {
+    "placeholders": {
+      "completed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "projectDiscussion": "Discussion",
+  "projectDiscussionEmpty": "No Discussion Yet",
+  "projectDiscussionEmptyDesc": "Start a discussion with your project team.",
+  "projectOverview": "Overview",
+  "hoursUnit": "hrs",
+  "discussionCreateTitle": "Create Discussion",
+  "discussionEditTitle": "Edit Discussion",
+  "discussionTitleLabel": "Title",
+  "discussionTitleHint": "Discussion title...",
+  "discussionCategoryLabel": "Category",
+  "discussionCategoryHint": "Select category",
+  "discussionDeleteConfirm": "Delete this discussion?",
+  "discussionAllCategories": "All",
+  "discussionNoReplies": "No Replies Yet",
+  "discussionNoRepliesDesc": "Be the first to reply to this discussion.",
+  "discussionReplyHint": "Write a reply...",
+  "discussionReplyEdit": "Edit Reply",
+  "discussionReplyDelete": "Delete Reply",
+  "discussionReplyDeleteConfirm": "Delete this reply?",
+  "discussionErrorUpdateReply": "Failed to update reply.",
+  "discussionErrorSendReply": "Failed to send reply.",
+  "discussionErrorDeleteReply": "Failed to delete reply.",
+  "discussionErrorDelete": "Failed to delete discussion.",
+  "discussionUnknownUser": "Unknown",
+  "discussionValidationTitleRequired": "Title cannot be empty.",
+  "discussionValidationCategoryRequired": "Please select a category first.",
+
+  "financeRequestNew": "New {module}",
+  "@financeRequestNew": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "financeRequestEdit": "Edit {module}",
+  "@financeRequestEdit": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "financeRequestSearchHint": "Search code or item...",
+  "financeRequestCount": "{count, plural, =1{1 document} other{{count} documents}}",
+  "@financeRequestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "financeRequestEmpty": "No {module} yet",
+  "@financeRequestEmpty": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "financeRequestEmptyHint": "Create a new request by tapping +.",
+  "financeRequestEmptyFiltered": "No documents match this filter",
+  "financeRequestLoadFailed": "Couldn't load {module}.",
+  "@financeRequestLoadFailed": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "financeRequestDetailLoadFailed": "Couldn't load this document.",
+  "financeRequestUnavailable": "This module is not available on the server yet.",
+  "financeRequestOptionsFailed": "Couldn't load the form choices.",
+  "financeRequestItemName": "Item name",
+  "financeRequestItemNameRequired": "Enter the item name",
+  "financeRequestPurchaseDate": "Purchase date",
+  "financeRequestPurchaseFrom": "Purchased from (optional)",
+  "financeRequestPurchaseFromLabel": "Purchased from",
+  "financeRequestAmountFromDetails": "The amount is the total of the details below.",
+  "financeRequestCurrency": "Currency",
+  "financeRequestClient": "Client",
+  "financeRequestClientRequired": "Choose a client",
+  "financeRequestProject": "Project (optional)",
+  "financeRequestNoProject": "No project",
+  "financeRequestUrgency": "Urgency",
+  "financeRequestUrgencyNormal": "Normal",
+  "financeRequestUrgencyUrgent": "Urgent",
+  "financeRequestPaymentType": "Payment",
+  "financeRequestPaymentCash": "Cash",
+  "financeRequestPaymentTransfer": "Transfer",
+  "financeRequestPayee": "Payee name",
+  "financeRequestBankName": "Bank",
+  "financeRequestBankAccount": "Account number",
+  "financeRequestTransferRequired": "Required for transfer",
+  "financeRequestDescription": "Notes (optional)",
+  "financeRequestNotesLabel": "Notes",
+  "financeRequestSearch": "Search...",
+  "financeRequestNoMatch": "Nothing found",
+  "financeRequestSaved": "Saved.",
+  "financeRequestCreated": "Draft created. Add details or submit it.",
+  "financeRequestDeleteConfirm": "Delete this draft?",
+  "financeRequestDeleted": "Draft deleted.",
+  "financeRequestSubmitTitle": "Submit {module}?",
+  "@financeRequestSubmitTitle": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "financeRequestSubmitted": "Submitted for approval.",
+  "financeRequestCopiedFrom": "Copy of a rejected document",
+  "financeRequestInfo": "Information",
+  "financeRequestAmount": "Amount",
+  "financeRequestRequester": "Requested by",
+  "financeRequestApprovals": "Approval",
+  "financeRequestApprovalPending": "Waiting",
+  "financeRequestEditDraft": "Edit",
+  "financeBill": "Bill / Proof",
+  "financeBillOptional": "Bill / Proof (optional)",
+  "financeBillAdd": "Attach bill",
+  "financeBillHint": "Photo, PDF, Word or Excel · max {max}",
+  "@financeBillHint": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "financeBillRequired": "A bill is required",
+  "financeBillCurrent": "Current bill",
+  "financeBillTapToOpen": "{type} · tap to open",
+  "@financeBillTapToOpen": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "financeBillNewFile": "New file · {size}",
+  "@financeBillNewFile": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "financeBillReplace": "Replace",
+  "financeBillRemove": "Remove",
+  "financeBillRemovedNotice": "The current bill will be removed when you save.",
+  "financeBillTooLarge": "The file is larger than {max}.",
+  "@financeBillTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "financeBillUnsupported": "Unsupported file type. Use a photo, PDF, Word or Excel file.",
+  "financeBillPickFilesDesc": "PDF, Word or Excel",
+  "financeBillUnavailable": "Bill upload is not available on the server yet.",
+  "financeBillStorageDown": "File storage is not configured on the server.",
+  "financeBillUploadFailed": "Couldn't upload the bill.",
+  "financeBillSavedWithWarning": "Saved, but the bill was not uploaded: {reason}",
+  "@financeBillSavedWithWarning": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "financeBillOpen": "Open bill",
+  "financeBillView": "View file",
+  "activityEditedAt": "edited {time}",
+  "@activityEditedAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "dashboardQuickAddProjectDesc": "Create a new project",
+  "dashboardQuickAddTaskDesc": "Add a new task",
+  "dashboardQuickAddTicketDesc": "Create a new ticket or issue",
+  "dashboardStatDeadlines": "Deadlines",
+  "searchTicket": "Search tickets...",
+  "ratePerHour": "{rate}/hr",
+  "@ratePerHour": {
+    "placeholders": {
+      "rate": { "type": "String" }
+    }
+  },
+  "approvalModuleGeneral": "General",
+  "taskCreateFailed": "Failed to create the task.",
+  "taskUpdateFailed": "Failed to update the task.",
+  "taskLoadFailed": "Failed to load tasks.",
+  "taskDetailLoadFailed": "Failed to load task details.",
+  "labelLoadFailed": "Failed to load labels.",
+  "filesUploadFailed": "Upload failed.",
+  "projectLoadFailed": "Failed to load projects.",
+  "projectDetailLoadFailed": "Failed to load project details.",
+  "discussionErrorLoad": "Failed to load discussions.",
+  "discussionErrorCreate": "Failed to create discussion.",
+  "discussionErrorUpdate": "Failed to update discussion.",
+  "discussionErrorLoadReplies": "Failed to load replies.",
+  "ticketListLoadFailed": "Failed to load tickets.",
+  "ticketDeleteFailed": "Failed to delete ticket.",
+  "projectBudgetOptionalHint": "Every field in this step is optional. Tap \"{skip}\" if you don't want to fill in the budget yet.",
+  "@projectBudgetOptionalHint": {
+    "placeholders": {
+      "skip": { "type": "String" }
+    }
+  },
+  "projectAddMemberSubtitle": "Choose the members who will join this project.",
+  "editTaskDiscardConfirm": "Discard changes?",
+  "editTaskDiscardBody": "Your edits to this task haven't been saved.",
+  "discardChanges": "Discard",
+  "keepEditing": "Keep Editing",
+  "filesLoadFailed": "Couldn't load files.",
+  "taskEstimateHours": "{h}h",
+  "@taskEstimateHours": {
+    "placeholders": {
+      "h": { "type": "int" }
+    }
+  },
+  "taskEstimateMinutes": "{m}m",
+  "@taskEstimateMinutes": {
+    "placeholders": {
+      "m": { "type": "int" }
+    }
+  },
+  "activityNoComments": "No comments yet.",
+  "activityNoNotes": "No notes yet.",
+  "subTaskNoActive": "No active subtasks",
+  "subTaskNoCompleted": "No completed subtasks yet",
+  "filterSortTitle": "Title",
+  "filterOrderAZ": "A–Z",
+  "filterOrderZA": "Z–A",
+  "filterOrderSoonest": "Soonest first",
+  "filterOrderLatest": "Latest first",
+  "filterSortPill": "{field}: {order}",
+  "@filterSortPill": {
+    "placeholders": {
+      "field": { "type": "String" },
+      "order": { "type": "String" }
+    }
+  },
+  "taskCategoriesFailed": "Couldn't load task categories.",
+  "searchClear": "Clear search",
+  "projectEmptyFiltered": "No Matching Projects",
+  "projectEmptyFilteredSubtitle": "No projects match the active search or filters.",
+  "projectAddMembersFailed": "Couldn't add the selected members. Please try again.",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsMarkAllFailed": "Couldn't mark notifications as read. Please try again.",
+  "notificationsFilterUnread": "Unread",
+  "notificationsEmpty": "No notifications yet",
+  "notificationsEmptyHint": "Updates on your tasks, projects, and tickets will show up here.",
+  "notificationsEmptyUnread": "You're all caught up",
+  "notificationsEmptyUnreadHint": "There are no unread notifications.",
+  "notificationsLoadFailed": "Couldn't load notifications",
+  "notificationsUnavailable": "Notifications aren't available on this server yet.",
+  "notificationChannelName": "AGLIFT Notifications",
+  "notificationChannelDescription": "Tasks, projects, tickets, and approvals.",
+  "notificationOtherWorkspace": "This notification belongs to another workspace. Switch workspace to open it.",
+  "notificationsCount": "{count, plural, =1{1 notification} other{{count} notifications}}",
+  "@notificationsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "notifTypeTaskCompleted": "Task marked as complete",
+  "notifTypeNewTask": "New task assigned to you",
+  "notifTypeSubTaskCreated": "Sub task created - Task #{id}",
+  "@notifTypeSubTaskCreated": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeTaskUpdated": "Task updated",
+  "notifTypeSubTaskAssigneeAdded": "Sub task assigned to you - Task #{id}",
+  "@notifTypeSubTaskAssigneeAdded": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeSubTaskCompleted": "Sub task marked as complete",
+  "notifTypeTaskNote": "New note added for task",
+  "notifTypeNewProjectNote": "New note added for project",
+  "notifTypeBirthday": "{name} has a birthday on {date}",
+  "@notifTypeBirthday": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "date": { "type": "String" }
+    }
+  },
+  "notifTypeBirthdayOthers": "{name} and {count, plural, =1{1 other} other{{count} others}} have a birthday on {date}",
+  "@notifTypeBirthdayOthers": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "count": { "type": "int" },
+      "date": { "type": "String" }
+    }
+  },
+  "notifTypeNewProjectMember": "You have been assigned a new project",
+  "notifTypeLeadAgentAssigned": "New deal notification",
+  "notifTypeTaskComment": "New comment on task #{id}",
+  "@notifTypeTaskComment": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeNewLeadCreated": "New lead received",
+  "notifTypeNewExpenseAdmin": "New advance request submitted for approval",
+  "notifTypeNewTicket": "New support ticket requested #{number}",
+  "@notifTypeNewTicket": {
+    "placeholders": {
+      "number": { "type": "String" }
+    }
+  },
+  "notifTypeNewUser": "Welcome to {company}!",
+  "@notifTypeNewUser": {
+    "placeholders": {
+      "company": { "type": "String" }
+    }
+  },
+  "notifTypeNewTicketRequester": "A new ticket has been created for you #{number}",
+  "@notifTypeNewTicketRequester": {
+    "placeholders": {
+      "number": { "type": "String" }
+    }
+  },
+  "notifTypeNewExpenseStatus": "Advance request status updated",
+  "notifTypeNewProject": "New project added",
+  "notifTypeNewTicketReply": "New ticket reply received #{number}",
+  "@notifTypeNewTicketReply": {
+    "placeholders": {
+      "number": { "type": "String" }
+    }
+  },
+  "notifTypeNewDiscussion": "New discussion started",
+  "notifTypeTaskCommentMention": "You have been mentioned in a task comment #{id}",
+  "@notifTypeTaskCommentMention": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeTicketAgent": "You have been assigned a ticket #{number}",
+  "@notifTypeTicketAgent": {
+    "placeholders": {
+      "number": { "type": "String" }
+    }
+  },
+  "notifTypeNewChat": "New message received",
+  "notifTypeNewNotice": "Important notice: new update published",
+  "notifTypeTaskNoteMention": "You have been mentioned in a task note #{id}",
+  "@notifTypeTaskNoteMention": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeProjectNoteMention": "You have been mentioned in a project note #{id}",
+  "@notifTypeProjectNoteMention": {
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+  "notifTypeNewCompanyRegister": "New company registered",
+  "notifTypeZoomInviteHost": "New meeting created",
+  "notifTypeZoomInvite": "New meeting created",
+  "notifTypeNewUserViaLink": "New team member: welcome to the team!",
+  "dashboardPendingApprovals": "Awaiting Your Approval",
+  "dashboardDeadlineWeek": "Due in the Next 7 Days",
+  "dashboardDeadlineWeekEmpty": "Nothing due in the next 7 days.",
+  "dashboardOverdueTasks": "Overdue tasks: {count}",
+  "@dashboardOverdueTasks": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dashboardRecentNotifications": "Latest Notifications",
+  "dashboardRecentNotificationsEmpty": "No notifications yet.",
+
+  "faqSearchHint": "Search questions...",
+  "faqNoResults": "No matching questions.",
+  "faqQuestion1": "How do I log in and choose a workspace?",
+  "faqAnswer1": "Open the app, enter the <strong>email</strong> and <strong>password</strong> of the account provided by your company's administrator, then tap <strong>Login</strong>. If your account is registered with only one company, you go straight to the <strong>Home</strong> screen. If it is registered with more than one company, choose the company you want to open on the <strong>Select Workspace</strong> screen. To switch companies later, tap the company name on the greeting card on the Home screen and choose another workspace. The tasks, projects, tickets, financial documents, approvals, and notifications shown always follow the currently active workspace.",
+  "faqQuestion2": "I forgot my password. What should I do?",
+  "faqAnswer2": "The app does not offer self-service password reset. As shown on the login screen (<strong>Forgot password? Contact admin</strong>), please contact the system administrator at your company to reset your password. Once you are logged in, change that password right away from the <strong>Change Password</strong> menu.",
+  "faqQuestion3": "How do I change my password?",
+  "faqAnswer3": "Open the <strong>Account</strong> tab (the rightmost icon in the bottom navigation bar), then choose <strong>Change Password</strong> in the Settings section. Enter your current password, your new password, and confirm the new password, then tap <strong>Save Password</strong>. The new password must be different from the old one, at least 12 characters long, and must not be a password known to have been leaked. After the password is changed, login sessions on other devices are ended automatically.",
+  "faqQuestion4": "How do I change the language or turn on dark mode?",
+  "faqAnswer4": "Open the <strong>Account</strong> tab, then in the <strong>Settings</strong> section choose <strong>Language</strong> (ID for Indonesian or EN for English), or turn on the <strong>Dark Mode</strong> switch. Changes are applied immediately and saved on your device.",
+  "faqQuestion5": "How do I create a new task?",
+  "faqAnswer5": "Tap the <strong>+</strong> button in the middle of the bottom navigation bar and choose <strong>Task</strong> from the menu that appears, or open <strong>My Tasks</strong> and tap the <strong>+</strong> button. Fill in the title, priority (Low, Medium, High, or Urgent), and the start date and deadline schedule with their times (09:00 and 18:00 by default). Add a description, category, time estimate, and project if needed. The task is created as soon as you continue to the next step. This button is only available if you have permission to create tasks.",
+  "faqQuestion6": "How do I update a task's status or change its details?",
+  "faqAnswer6": "Open the task from <strong>My Tasks</strong> or from the Home screen. Change the status using the <strong>Status</strong> option (matching the task board columns set by your company), tap the edit icon to change the title, priority, or schedule, and add members if needed. Comments and notes can be written in the <strong>Activity</strong> tab; a comment can only be deleted by its author.",
+  "faqQuestion7": "How do I use subtasks?",
+  "faqAnswer7": "Open the task, choose the <strong>Subtasks</strong> tab, then tap <strong>Add</strong>. Tick the box next to a subtask to mark it as done. You can add sub-items under a subtask up to 5 levels deep, set dates and members, attach files, and reorder them by holding and dragging the handle icon on the right.",
+  "faqQuestion8": "When is a task considered overdue, and how do I keep track of deadlines?",
+  "faqAnswer8": "A task is considered <strong>overdue</strong> when its deadline date and time have passed but the task is not yet complete; its deadline date is shown in red. A subtask is considered overdue starting the day after its deadline date. On the <strong>Home</strong> screen, the <strong>Overdue</strong> and <strong>Deadlines</strong> numbers on the greeting card and the <strong>Due in the Next 7 Days</strong> section help you keep track of the tasks assigned to you. Tap a number or <strong>See All</strong> to open the full list.",
+  "faqQuestion9": "How do I attach files to a task or subtask?",
+  "faqAnswer9": "Open the <strong>Files</strong> tab of the task (or the attachments section of a subtask), tap <strong>Add Attachment</strong>, then choose:<ul><li><strong>Pick from Gallery</strong> for photos and images;</li><li><strong>Pick from Files</strong> for documents, PDFs, and more;</li><li><strong>Add External Link</strong> for links.</li></ul>The maximum size of each file is 50 MB. Files are stored on the company's storage server. The <strong>Queued</strong> status means the file is still being processed, while <strong>Failed</strong> means the upload needs to be retried.",
+  "faqQuestion10": "How do I view projects and hold discussions in them?",
+  "faqAnswer10": "Open <strong>Projects</strong> from Quick Access on the Home screen or from the <strong>More</strong> menu. Use search and the status filter to find a project. The project detail page shows progress, deadline, milestones, and members. In the <strong>Discussion</strong> tab, tap <strong>Create Discussion</strong>, fill in the title and category, then continue the conversation with project members through replies.",
+  "faqQuestion11": "How do I create a ticket, and which tickets appear in the list?",
+  "faqAnswer11": "Open <strong>Ticket</strong> from Quick Access or from the <strong>+</strong> button, then choose <strong>Create New Ticket</strong>. Fill in the subject, priority, group, and the agent who will handle it (type and channel are optional), then write your message. Once the ticket is created, the conversation continues through replies on the ticket detail page. The ticket list in the app only shows tickets you requested or created; tickets you handle as an agent can be opened from their notifications or through the web system.",
+  "faqQuestion12": "How do I submit an Advance, Reimbursement, or Petty Cash request?",
+  "faqAnswer12": "Open <strong>Advance</strong>, <strong>Reimburse</strong>, or <strong>Petty Cash</strong> from Quick Access on the Home screen (or from the <strong>+</strong> button), then create a new request. Fill in the item name, category, purchase date, store, currency and amount, client, project (optional), urgency (Advance and Reimbursement only), and payment method; for transfers, complete the recipient name, bank, and account number. The request is saved as a <strong>Draft</strong> and can still be edited or deleted. If its category requires details, add the details, then tap <strong>Submit</strong> to send it into the approval workflow.",
+  "faqQuestion13": "How do I create a Settlement for an Advance?",
+  "faqAnswer13": "Open <strong>Settlement</strong> from Quick Access, tap the <strong>+</strong> button, then choose an Advance that has been paid and not yet accounted for. Add the actual expense details (category, description, amount, and date), then tap <strong>Submit</strong>; there must be at least one detail. The Settlement summary shows the Advance amount, the total actual expenses, and the difference to be returned or the shortfall to be paid. A Settlement that has been submitted can no longer be changed.",
+  "faqQuestion14": "What do the financial document statuses mean, and what if my request is rejected?",
+  "faqAnswer14": "Financial document statuses are:<ul><li><strong>Draft</strong>: not yet submitted and can still be edited;</li><li><strong>Submitted</strong>: sent for approval;</li><li><strong>In Progress</strong>: going through the approval stages;</li><li><strong>Approved</strong> or <strong>Rejected</strong>: the approver's final decision;</li><li><strong>Paid</strong>: the funds have been paid out;</li><li><strong>Done</strong>: the document process is complete.</li></ul>If a request is rejected, open the document and tap <strong>Copy as new draft</strong> to create a new draft, correct its contents, then submit it again.",
+  "faqQuestion15": "How do I approve or reject a request?",
+  "faqAnswer15": "Open the <strong>Approvals</strong> tab (the second icon in the bottom navigation bar; the red number shows how many requests are waiting). In the <strong>Pending</strong> tab, tap <strong>Approve</strong> or <strong>Reject</strong>; when rejecting, you can write a reason (optional). Tap a request card to see the details of the Advance, Reimbursement, Petty Cash, or Settlement document before deciding. Decisions you have made are recorded in the <strong>History</strong> tab. If the approval workflow has multiple levels, the request is forwarded to the next approver.",
+  "faqQuestion16": "How do I view notifications?",
+  "faqAnswer16": "Tap the <strong>bell</strong> icon at the top of the Home screen; the red number shows how many notifications are unread. Use the <strong>All</strong> or <strong>Unread</strong> option, and tap the <strong>Mark all as read</strong> icon if needed. Tapping a notification opens the related task, project, ticket, or document. If notification permission is enabled on your device, you will also receive push notifications; you can change this permission at any time in your device settings.",
+  "faqQuestion17": "Why does the \"Update Required\" screen appear?",
+  "faqAnswer17": "Every new version of AGLIFT SISTEM must be installed. If a newer version is available when you open the app, the <strong>Update Required</strong> screen shows your version and the latest version. Tap <strong>Update Now</strong> to open the app store (Google Play or the App Store), install the update, then reopen the app. The app cannot be used until it is updated.",
+  "faqQuestion18": "Why are some menus or buttons missing from my account?",
+  "faqAnswer18": "The menus and buttons in the app follow the access rights your company's administrator has set for your account in each module, for example the right to view or create tasks, projects, tickets, and financial documents. If you need additional access, contact your company's administrator. If a message says a feature is not yet available on the server, it means that feature has not been enabled on your company's server yet.",
+  "faqQuestion19": "Does this app track my location or use the camera?",
+  "faqAnswer19": "No. AGLIFT SISTEM does not collect location data (GPS), does not request camera permission, and does not use biometric data. The app only requests notification permission, and photo or file access when you yourself choose to attach a file. A full explanation is available in the <strong>Privacy Policy</strong> in the Account tab.",
+  "faqQuestion20": "Who can I contact if I run into a problem?",
+  "faqAnswer20": "For account, password, or access rights issues, contact the system administrator at your company. For other issues, contact your supervisor or create a <strong>Ticket</strong> for the group that handles technical support at your company (if available). When reporting, mention the app version shown at the bottom of the login screen. Questions about personal data can be sent to <strong>privacy@aglift.com</strong>.",
+  "legalLastUpdated": "Last updated: 20 October 2026",
+  "privacyIntro": "<p>PT Aglift Teknologi Indonesia (\"We\") is committed to protecting the privacy and security of the personal data of every user of the <strong>AGLIFT SISTEM</strong> application. This Privacy Policy explains how We collect, use, store, protect, and manage your personal data in accordance with <strong>Law Number 27 of 2022 on Personal Data Protection (PDP Law)</strong> and other applicable laws and regulations of the Republic of Indonesia.</p>\n\n<p>This Privacy Policy applies to the AGLIFT SISTEM mobile application (Android and iOS) and the server services (API) that provide data to the application (together, the \"Platform\"). AGLIFT SISTEM is a companion application to a company's internal work system for managing projects, tasks, tickets, and financial documents. \"Customer Company\" means a business entity that has a workspace on the Platform and provides you with an account.</p>",
+  "privacySection1Title": "1. Personal Data We Collect",
+  "privacySection1Body": "<p>In order to provide the AGLIFT SISTEM service, We collect and process the following categories of personal data:</p>\n\n<h3>1.1. Account and User Identity Data</h3>\n<p>Full name, email address, password (stored as a hash, not as the original text), role, profile photo and phone number where recorded in the system, and the session token issued when you log in.</p>\n\n<h3>1.2. Organization and Workspace Data</h3>\n<p>The company or workspace you are registered in (one account may belong to more than one workspace), your user identification number in each workspace, your department, and your access rights to each module as set by the Customer Company's administrator.</p>\n\n<h3>1.3. Project and Task Data</h3>\n<p>Project data (name, code, summary, status, start date, deadline, budget and currency, allocated work hours, category, notes, project admin, and project members including hourly rates where configured), milestones (title, summary, cost, and dates), and tasks and subtasks (title, description, priority, category, status, start and due schedule, time estimate, assigned members, creator, and completion time).</p>\n\n<h3>1.4. Work Communication and Ticket Data</h3>\n<p>Comments and notes on tasks, project discussions and their replies, and internal helpdesk tickets (subject, priority, type, channel, handling group and agent, labels, status, messages and replies, as well as the identity of the requester, creator, and ticket agent).</p>\n\n<h3>1.5. Financial Document and Approval Data</h3>\n<p>Advance, Reimbursement, Petty Cash, and Settlement request data, including item name, category, purchase date, store or vendor name, currency, amount and exchange rate, related client and project, urgency level, payment method (cash or transfer), recipient name, bank name, and account number (for transfer payments), expense details and their realization, notes, and approval history (approver name, decision, notes or reason, and time).</p>\n\n<h3>1.6. Files and Attachments</h3>\n<p>Files you upload to tasks and subtasks, such as photos or images you select from your gallery, documents, and PDFs, together with the file name, description, external links you add, and the uploader's identity. File contents are determined entirely by the User who uploads them.</p>\n\n<h3>1.7. Notification and Device Data</h3>\n<p>In-app notifications (type, content, read status, and the name and profile photo of the colleague who triggered them; for birthday reminders, the colleague's name and birth date and month), the device push notification token, platform (Android or iOS), operating system version, app version, and language preference.</p>\n\n<h3>1.8. Technical Data and System Logs</h3>\n<p>IP address, device and app information sent when accessing the server (User-Agent), and activity logs and error logs on the server.</p>\n\n<h3>1.9. User Preferences</h3>\n<p>Language choice (Indonesian or English) and display mode (light or dark). These preferences are stored on your device; the dark mode preference may also be read from your account on the server.</p>",
+  "privacySection2Title": "2. Legal Basis for Processing",
+  "privacySection2Body": "<p>We process your personal data on the following legal bases under the PDP Law:</p>\n<ul>\n<li><strong>Consent</strong> &mdash; You give your consent when you start using the Platform, including when granting device permissions such as the notification permission;</li>\n<li><strong>Performance of an Agreement</strong> &mdash; Processing is necessary to perform the service agreement between the Customer Company and Us, as well as your employment or business relationship with the Customer Company;</li>\n<li><strong>Legal Obligation</strong> &mdash; Processing is necessary to comply with legal obligations, including tax regulations and the recording and archiving of financial documents;</li>\n<li><strong>Legitimate Interest</strong> &mdash; Processing is necessary for operational purposes, service improvement, and the security of the Platform.</li>\n</ul>",
+  "privacySection3Title": "3. Purposes of Data Use",
+  "privacySection3Body": "<p>The personal data collected is used for the following purposes:</p>\n<ul>\n<li>Providing, operating, and maintaining the Platform service;</li>\n<li>Verifying identity, managing access and workspace selection, and applying per-module access rights;</li>\n<li>Managing projects, milestones, discussions, tasks, subtasks, comments, notes, and files, including displaying schedules, deadlines, and delays;</li>\n<li>Processing internal helpdesk tickets and their replies;</li>\n<li>Processing financial document requests (Advance, Reimbursement, Petty Cash, and Settlement) and the multi-level approval workflow;</li>\n<li>Displaying a work summary on the Home screen, such as today's tasks, upcoming deadlines, and requests awaiting your approval;</li>\n<li>Sending in-app and push notifications about tasks, projects, tickets, approvals, and information from the Customer Company;</li>\n<li>Ensuring Users run a supported app version through a version check when the app is opened;</li>\n<li>Ensuring the security and integrity of the Platform, diagnosing system errors, and preventing misuse;</li>\n<li>Complying with applicable legal and regulatory obligations.</li>\n</ul>",
+  "privacySection4Title": "4. Device Permissions, Location Data, and Biometrics",
+  "privacySection4Body": "<p><strong>4.1.</strong> The AGLIFT SISTEM application <strong>does not collect</strong> location data (GPS), does not request camera permission, does not take selfies, and does not process biometric data such as fingerprints or facial recognition.</p>\n<p><strong>4.2.</strong> The app only requests the following device permissions:</p>\n<ul>\n<li><strong>Internet</strong> &mdash; to connect to the Platform servers;</li>\n<li><strong>Notifications</strong> &mdash; to display push notifications. On Android 13 and later, this permission request appears after you log in and open the Home screen;</li>\n<li><strong>Photo and file access</strong> &mdash; only when you yourself choose to attach a file. The app reads only the files you select and does not scan the contents of your gallery or device storage.</li>\n</ul>\n<p><strong>4.3.</strong> You can revoke the notification or photo access permission at any time through your device settings. The app remains usable, but you will not receive push notifications or will not be able to attach files from your gallery.</p>",
+  "privacySection5Title": "5. Data Storage and Security",
+  "privacySection5Body": "<p><strong>5.1.</strong> Personal data is stored on the Platform servers, while file attachments are stored on a file storage server (Network Attached Storage/NAS) managed for the Platform. This infrastructure is located in the territory of the Republic of Indonesia and/or in data centers that meet international security standards.</p>\n<p><strong>5.2.</strong> We apply appropriate technical and organizational security measures, including:</p>\n<ul>\n<li>Encryption of data in transit (TLS/SSL) and at rest (encryption at rest);</li>\n<li>Role-based access control and per-module access rights following the principle of least privilege, as well as separation of data between workspaces so that one company's data cannot be accessed from another company's workspace;</li>\n<li>Token-based authentication and password hashing using the bcrypt algorithm; new passwords must meet a minimum length and are checked against a list of passwords known to have been leaked, without sending your password;</li>\n<li>Limits on the number of login and password change attempts; after a password is changed, sessions on other devices are ended automatically;</li>\n<li>Recording of activity logs and system error logs;</li>\n<li>Continuous security monitoring and threat detection;</li>\n<li>Regular data backups with disaster recovery procedures;</li>\n<li>Information security training for Our personnel who have access to the data.</li>\n</ul>\n<p><strong>5.3.</strong> On your device, the app stores the session token, account data, active workspace, and preferences in the app's internal storage. This data is deleted when you choose <strong>Logout</strong>. We recommend protecting your device with a screen lock and not lending a device that is logged in to your account.</p>\n<p><strong>5.4.</strong> Although We have implemented reasonable security measures, no system is completely immune to security risks. We will promptly notify the affected Users and/or Customer Companies in the event of a data breach in accordance with the PDP Law.</p>",
+  "privacySection6Title": "6. Data Retention Period",
+  "privacySection6Body": "<p><strong>6.1.</strong> Personal data is retained for as long as your account is active, for as long as the Customer Company uses the Platform, and for as long as necessary to fulfill the purposes set out in this policy.</p>\n<p><strong>6.2.</strong> Work data and financial documents you create are part of the Customer Company's work records, so they may remain stored after your account is deactivated in accordance with the Customer Company's policy and the provisions of this section.</p>\n<p><strong>6.3.</strong> After a Customer Company stops using the Platform, its data will be retained for <strong>30 (thirty) calendar days</strong> for data download and migration purposes. After that period, the data will be permanently deleted and cannot be recovered.</p>\n<p><strong>6.4.</strong> Your device's push notification token registration is deleted from the server when you log out of the app while connected to the internet.</p>\n<p><strong>6.5.</strong> Certain data may be retained longer where required by applicable laws and regulations, including obligations to retain financial and tax documents.</p>",
+  "privacySection7Title": "7. Data Sharing and Disclosure",
+  "privacySection7Body": "<p><strong>7.1.</strong> We <strong>do not sell, rent, or trade</strong> Users' personal data to third parties for commercial purposes.</p>\n<p><strong>7.2.</strong> Personal data may be shared with or disclosed to the following parties in certain circumstances:</p>\n<ul>\n<li><strong>The Customer Company and Other Users in the Same Workspace</strong> &mdash; Administrators and other Users can access data according to the assigned roles and access rights; for example, project and task members can see the related tasks, comments, notes, discussions, and files; approvers can see financial documents awaiting their approval; and ticket agents and groups can see the tickets assigned to them;</li>\n<li><strong>Third-Party Service Providers</strong> &mdash; Server and storage infrastructure providers, email services, system error monitoring services, and push notification services, namely Firebase Cloud Messaging (Google) for Android and the Apple Push Notification service for iOS, including through a third-party push service provider (BuzzKit) where used. Push notification services receive the device token as well as the notification title and content; the push service provider for iOS may also receive your user ID, name, email address, company ID, and language preference. All such providers are bound by data processing agreements and confidentiality obligations;</li>\n<li><strong>Government Authorities</strong> &mdash; Where required by law, a court order, or an official request from an authorized government agency;</li>\n<li><strong>Professional Advisers</strong> &mdash; Legal advisers, auditors, or professional consultants who are bound by confidentiality obligations.</li>\n</ul>\n<p><strong>7.3.</strong> In the event of a merger, acquisition, or corporate restructuring, personal data may be transferred to a successor entity while maintaining an equivalent level of protection.</p>",
+  "privacySection8Title": "8. Data Subject Rights",
+  "privacySection8Body": "<p>In accordance with the PDP Law, you have the following rights regarding your personal data:</p>\n<ul>\n<li><strong>Right of Access</strong> &mdash; To obtain information about your personal data that We process;</li>\n<li><strong>Right to Rectification</strong> &mdash; To request correction or updating of inaccurate or incomplete personal data;</li>\n<li><strong>Right to Erasure</strong> &mdash; To request deletion of your personal data, taking into account applicable legal obligations and legitimate interests;</li>\n<li><strong>Right to Restriction</strong> &mdash; To request restriction of the processing of your personal data in certain circumstances;</li>\n<li><strong>Right to Portability</strong> &mdash; To obtain a copy of your personal data in a commonly used, machine-readable format;</li>\n<li><strong>Right to Object</strong> &mdash; To object to the processing of your personal data;</li>\n<li><strong>Right to Withdraw Consent</strong> &mdash; To withdraw consent previously given for certain data processing.</li>\n</ul>\n<p>Some data can be managed directly in the app, namely your password (Account tab, Change Password menu) and your language and dark mode preferences. Changes to other account data, such as your name, email address, or department, are made by the Customer Company's administrator.</p>\n<p>To exercise these rights, please contact Us using the contact details at the end of this policy. Requests will be processed within <strong>14 (fourteen) working days</strong> after the requester's identity has been verified.</p>\n<p><strong>Note:</strong> The exercise of certain rights (such as erasure and objection) may be affected by the policies of the Customer Company that provided your account and by applicable legal obligations, including the obligation to retain financial documents.</p>",
+  "privacySection9Title": "9. Local Storage and Tracking Technologies",
+  "privacySection9Body": "<p><strong>9.1.</strong> The app stores the following data on your device for operational purposes:</p>\n<ul>\n<li>A session token so that you stay logged in to your account;</li>\n<li>Your account data and the currently active workspace;</li>\n<li>Language and display mode preferences;</li>\n<li>Temporary copies (cache) of images, such as profile photos, and files you download to open.</li>\n</ul>\n<p><strong>9.2.</strong> The app <strong>does not use</strong> third-party advertising, analytics, or tracking services for advertising or profiling purposes. The Firebase component in the Android app is used only to receive push notifications.</p>",
+  "privacySection10Title": "10. Cross-Border Data Transfers",
+  "privacySection10Body": "<p><strong>10.1.</strong> In principle, personal data is processed and stored within the territory of the Republic of Indonesia.</p>\n<p><strong>10.2.</strong> If data needs to be transferred outside Indonesia (for example, for backup infrastructure), such a transfer will only be made to jurisdictions that provide an equivalent or higher level of data protection, or under an agreement containing adequate data protection clauses in accordance with the PDP Law.</p>\n<p><strong>10.3.</strong> The push notification services referred to in section 7.2 are operated by global providers, so the device token and notification content may be processed outside Indonesia by those providers.</p>",
+  "privacySection11Title": "11. Children's Data Protection",
+  "privacySection11Body": "<p>This Platform is not intended for use by individuals under 18 (eighteen) years of age. We do not knowingly collect personal data from children. If We become aware that children's data has been collected unintentionally, We will promptly delete it.</p>",
+  "privacySection12Title": "12. Responsibilities of the Customer Company as Data Controller",
+  "privacySection12Body": "<p><strong>12.1.</strong> In the context of a Customer Company using the Platform to manage its internal work and financial documents, the Customer Company acts as the <strong>Personal Data Controller</strong> and We act as the <strong>Personal Data Processor</strong> as defined in the PDP Law. Where the Customer Company is Us, We act as the Personal Data Controller.</p>\n<p><strong>12.2.</strong> The Customer Company is responsible for:</p>\n<ul>\n<li>Obtaining valid consent from its employees or users for data processing through the Platform;</li>\n<li>Ensuring compliance with the company's internal privacy policies and applicable laws and regulations;</li>\n<li>Managing user accounts and access rights within its organization responsibly, including deactivating accounts that are no longer entitled;</li>\n<li>Ensuring that third-party data entered into the Platform, such as payment recipient details and account numbers, is obtained and used lawfully.</li>\n</ul>",
+  "privacySection13Title": "13. Data Security Incidents",
+  "privacySection13Body": "<p><strong>13.1.</strong> In the event of a personal data breach, We will:</p>\n<ul>\n<li>Take immediate action to reduce the impact and prevent the incident from spreading;</li>\n<li>Notify the affected Customer Companies within <strong>3 x 24 hours</strong> after the incident is identified;</li>\n<li>Notify the competent supervisory authority in accordance with the PDP Law;</li>\n<li>Provide the necessary information to the affected data subjects.</li>\n</ul>",
+  "privacySection14Title": "14. Changes to This Privacy Policy",
+  "privacySection14Body": "<p>We may update this Privacy Policy from time to time to reflect changes in data management practices, app features, or applicable regulations. Material changes will be communicated through a notice in the Platform or by email at least <strong>14 (fourteen) days</strong> before they take effect. The latest version of this Privacy Policy will always be available from the Account menu in the app.</p>",
+  "privacySection15Title": "15. Data Protection Officer Contact",
+  "privacySection15Body": "<p>For questions, requests, or complaints regarding the processing of your personal data, please contact:</p>\n<p><strong>Personal Data Protection Officer (DPO)</strong><br>\nPT Aglift Teknologi Indonesia<br>\nEmail: <a href=\"mailto:privacy@aglift.com\">privacy@aglift.com</a><br>\nAlternative Email: <a href=\"mailto:dpo@aglift.com\">dpo@aglift.com</a><br>\nWebsite: <a href=\"https://www.aglift.com\">www.aglift.com</a></p>\n\n<p>By using AGLIFT SISTEM, you confirm that you have read, understood, and agreed to the Privacy Policy set out in this document.</p>",
+  "termsIntro": "<p>Welcome to <strong>AGLIFT SISTEM</strong>. By accessing and using this application, you agree to and are bound by all of the terms and conditions set out below. Please read this document carefully before using our services.</p>",
+  "termsSection1Title": "1. Definitions",
+  "termsSection1Body": "<p>In this document, the following terms have the following meanings:</p>\n<ul>\n<li><strong>\"Platform\"</strong> refers to the AGLIFT SISTEM mobile application for Android and iOS, including all features, modules, and the server services (API) that support it.</li>\n<li><strong>\"Company\"</strong> or <strong>\"We\"</strong> refers to PT Aglift Teknologi Indonesia as the provider and operator of the Platform.</li>\n<li><strong>\"Customer Company\"</strong> refers to a business entity or organization that has a workspace on the Platform and provides accounts to Users.</li>\n<li><strong>\"User\"</strong> or <strong>\"you\"</strong> refers to any individual given an account to access and/or use the Platform, including but not limited to administrators, managers, approvers, ticket agents, and team members.</li>\n<li><strong>\"Workspace\"</strong> refers to the work space belonging to one Customer Company on the Platform. One User account may belong to more than one Workspace.</li>\n<li><strong>\"Financial Documents\"</strong> refers to Advance, Reimbursement, Petty Cash, and Settlement requests created through the Platform.</li>\n<li><strong>\"Data\"</strong> refers to all information entered, uploaded, processed, or stored through the Platform.</li>\n</ul>",
+  "termsSection2Title": "2. Scope of Services",
+  "termsSection2Body": "<p>AGLIFT SISTEM is a companion application to a company's internal work system that provides services including:</p>\n<ul>\n<li>Account access and Workspace selection;</li>\n<li>Management of projects, milestones, project members, and project discussions;</li>\n<li>Management of tasks and subtasks, including schedules and deadlines, comments, notes, and file attachments;</li>\n<li>Internal helpdesk tickets and their replies;</li>\n<li>Financial Document requests (Advance, Reimbursement, Petty Cash, and Settlement);</li>\n<li>A multi-level approval workflow for Financial Documents;</li>\n<li>In-app and push notifications;</li>\n<li>A work summary on the Home screen;</li>\n<li>Other features and modules according to the access rights granted by the Customer Company.</li>\n</ul>\n<p>We reserve the right to add, change, or discontinue certain features from time to time with reasonable notice to Users.</p>",
+  "termsSection3Title": "3. User Accounts",
+  "termsSection3Body": "<p><strong>3.1.</strong> User accounts are created and managed by the Customer Company's administrator. The app does not offer self-service account registration.</p>\n<p><strong>3.2.</strong> Each User is fully responsible for the confidentiality of their own account credentials (email and password). All activity carried out through a User's account, including submitting and approving Financial Documents, is deemed a valid action of that User.</p>\n<p><strong>3.3.</strong> Users must promptly notify Us and/or the Customer Company's administrator if they know of or suspect any unauthorized use of their account.</p>\n<p><strong>3.4.</strong> We and/or the Customer Company may suspend or deactivate the account of a User suspected of violating these terms without prior notice.</p>\n<p><strong>3.5.</strong> A User's access rights to each module are determined by the Customer Company's administrator. Menus and features that do not match the User's access rights will not be displayed.</p>",
+  "termsSection4Title": "4. User Rights and Obligations",
+  "termsSection4Body": "<p><strong>4.1. Users are entitled to:</strong></p>\n<ul>\n<li>Access and use the Platform's features according to the access rights granted by the Customer Company;</li>\n<li>Receive technical support in accordance with the service terms;</li>\n<li>Request an export of their data in accordance with the applicable procedure.</li>\n</ul>\n<p><strong>4.2. Users are obliged to:</strong></p>\n<ul>\n<li>Use the Platform only for lawful purposes and in accordance with applicable laws and regulations;</li>\n<li>Not take any action that may disrupt, damage, or endanger the integrity and security of the Platform;</li>\n<li>Not use the Platform to store, send, or distribute content that is unlawful, contains ethnic, religious, racial, or inter-group hatred (SARA), pornography, or other harmful content;</li>\n<li>Not reverse engineer, decompile, or otherwise attempt to access the Platform's source code;</li>\n<li>Not misuse work data, financial data, or the personal data of other Users accessed through the Platform for purposes outside the Customer Company's work needs;</li>\n<li>Ensure the accuracy and completeness of the data entered, including amounts, details, and account information in Financial Documents;</li>\n<li>Not upload files containing viruses or malicious code, or files that infringe the rights of others;</li>\n<li>Use the latest supported version of the app;</li>\n<li>Keep their account credentials safe and confidential.</li>\n</ul>",
+  "termsSection5Title": "5. Intellectual Property Rights",
+  "termsSection5Body": "<p><strong>5.1.</strong> All intellectual property rights in the Platform, including but not limited to source code, interface design, logos, trademarks, documentation, and other related materials, are the exclusive property of PT Aglift Teknologi Indonesia and are protected by applicable intellectual property laws in the Republic of Indonesia and internationally.</p>\n<p><strong>5.2.</strong> Use of the Platform does not give Users ownership of Our intellectual property. Users are granted a limited, non-exclusive, non-transferable, and revocable license to use the Platform while their account is active.</p>\n<p><strong>5.3.</strong> Reproducing, distributing, modifying, or creating derivative works of the Platform without Our written consent is strictly prohibited.</p>",
+  "termsSection6Title": "6. Service Availability, Maintenance, and App Updates",
+  "termsSection6Body": "<p><strong>6.1.</strong> We strive to provide the Platform service with an availability (uptime) of at least <strong>99.5%</strong> per month, excluding scheduled maintenance periods.</p>\n<p><strong>6.2.</strong> Scheduled maintenance will be announced to Users at least <strong>24 (twenty-four) hours</strong> in advance through a notice in the Platform or an official email.</p>\n<p><strong>6.3.</strong> We are not responsible for service disruptions caused by circumstances beyond Our control (force majeure), including but not limited to natural disasters, internet network outages, cyberattacks, government policies, or other extraordinary events.</p>\n<p><strong>6.4.</strong> To maintain security and compatibility, every new version of the app must be installed. If the installed version is older than the latest version, the app will display the <strong>Update Required</strong> screen and cannot be used until the User updates it through the official app store.</p>",
+  "termsSection7Title": "7. Financial Documents and Approvals",
+  "termsSection7Body": "<p><strong>7.1.</strong> Financial Document requests submitted through the Platform are subject to the Customer Company's internal policies, including rules on categories, amount limits, and supporting evidence. The Platform is a recording and approval tool; payments or fund disbursements are made by the Customer Company, not by Us.</p>\n<p><strong>7.2.</strong> Financial Documents with Draft status can still be edited or deleted by their creator. Once submitted, a Financial Document cannot be changed and will be processed through the approval workflow set by the Customer Company. Rejected documents can be copied into a new Draft to be corrected and resubmitted.</p>\n<p><strong>7.3.</strong> Users are responsible for the accuracy of the amounts, details, and account information submitted. Incorrect submissions may be subject to action in accordance with the Customer Company's policies.</p>\n<p><strong>7.4.</strong> An approval or rejection given by an approver through the Platform is recorded as a valid action of that approver and becomes part of the Financial Document's history.</p>\n<p><strong>7.5.</strong> Advances that have been paid are accounted for through a Settlement in accordance with the Customer Company's policies. Any difference between the Advance amount and the actual expenses is returned or paid in accordance with those policies.</p>",
+  "termsSection8Title": "8. Limitation of Liability",
+  "termsSection8Body": "<p><strong>8.1.</strong> The Platform is provided <strong>\"as is\"</strong> and <strong>\"as available\"</strong>. We make no warranties, express or implied, including but not limited to warranties of fitness for a particular purpose or non-infringement.</p>\n<p><strong>8.2.</strong> We are not liable for losses arising from decisions, approvals, or payments made by the Customer Company based on data entered by Users, or from a User's negligence in keeping their account confidential and their device secure.</p>\n<p><strong>8.3.</strong> We are not liable for any indirect, incidental, special, or consequential losses arising from the use of or inability to use the Platform.</p>",
+  "termsSection9Title": "9. Termination",
+  "termsSection9Body": "<p><strong>9.1.</strong> The Customer Company may stop using the Platform at any time by giving written notice in accordance with the service agreement. The Customer Company's administrator may deactivate a User's account at any time, for example when an employment relationship ends.</p>\n<p><strong>9.2.</strong> We may terminate or suspend the access of a User and/or Customer Company in the event of a material breach of these terms.</p>\n<p><strong>9.3.</strong> After termination, the Customer Company has <strong>30 (thirty) calendar days</strong> to request a data export. After that period, We may permanently delete all of the Customer Company's data from Our systems.</p>\n<p><strong>9.4.</strong> Users can stop using the Platform by choosing Logout and uninstalling the app from their device. Work data and Financial Documents that have been created remain stored as the Customer Company's work records in accordance with the Privacy Policy.</p>",
+  "termsSection10Title": "10. Indemnification",
+  "termsSection10Body": "<p>Users and Customer Companies agree to release, defend, and indemnify Us, including Our directors, employees, and affiliates, from and against any claims, demands, losses, liabilities, and costs (including legal fees) arising from or related to a User's breach of these terms and conditions or unauthorized use of the Platform.</p>",
+  "termsSection11Title": "11. Governing Law and Dispute Resolution",
+  "termsSection11Body": "<p><strong>11.1.</strong> These Terms and Conditions are governed by and construed in accordance with the laws of the Republic of Indonesia.</p>\n<p><strong>11.2.</strong> Any dispute arising from or related to these terms and conditions will first be resolved through amicable deliberation within <strong>30 (thirty) calendar days</strong>.</p>\n<p><strong>11.3.</strong> If deliberation does not result in a settlement, the dispute will be resolved through the Indonesian National Board of Arbitration (BANI) in Jakarta in accordance with the applicable rules.</p>",
+  "termsSection12Title": "12. Severability",
+  "termsSection12Body": "<p>If any provision of this document is declared invalid or unenforceable by a court or competent authority, the remaining provisions will remain in full force and effect.</p>",
+  "termsSection13Title": "13. Changes to the Terms and Conditions",
+  "termsSection13Body": "<p>We may change or update these Terms and Conditions at any time. Material changes will be communicated through a notice in the Platform or by email at least <strong>14 (fourteen) days</strong> before they take effect. Continued use of the Platform after the changes take effect is deemed acceptance of the updated terms and conditions.</p>",
+  "termsSection14Title": "14. Contact",
+  "termsSection14Body": "<p>For questions, clarifications, or correspondence regarding these Terms and Conditions, please contact:</p>\n<p><strong>PT Aglift Teknologi Indonesia</strong><br>\nEmail: <a href=\"mailto:legal@aglift.com\">legal@aglift.com</a><br>\nWebsite: <a href=\"https://www.aglift.com\">www.aglift.com</a></p>\n\n<p>By using AGLIFT SISTEM, you confirm that you have read, understood, and agreed to all of the Terms and Conditions set out in this document.</p>"
+}

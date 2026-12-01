@@ -1,0 +1,10 @@
+ws2_home
+ws2_approval AGLIFT_TAB=approval
+ws2_approval_hist AGLIFT_TAB=approval AGLIFT_APPROVAL_TAB=1
+ws2_mytask AGLIFT_TAB=mytask
+ws2_more AGLIFT_ROUTE=more
+ws2_projects AGLIFT_ROUTE=projects
+ws2_tickets AGLIFT_ROUTE=tickets
+ws2_finance AGLIFT_ROUTE=finance
+ws2_profile AGLIFT_TAB=account
+ws2_task_form AGLIFT_ROUTE=taskForm

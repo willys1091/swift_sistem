@@ -1,0 +1,10 @@
+dlg_logout AGLIFT_ACTION=logoutDialog
+dlg_confirm AGLIFT_ACTION=confirmDialog
+dlg_task_delete AGLIFT_ACTION=taskDeleteDialog
+dlg_logout_dark AGLIFT_ACTION=logoutDialog AGLIFT_THEME=dark
+dlg_task_delete_en AGLIFT_ACTION=taskDeleteDialog AGLIFT_LOCALE=en
+dlg_reject AGLIFT_TAB=approval AGLIFT_APPROVAL_REJECT=1
+dlg_reject AGLIFT_TAB=approval AGLIFT_APPROVAL_REJECT=1
+ticket_form AGLIFT_ROUTE=ticketForm
+project_form AGLIFT_ROUTE=projectForm
+task_form AGLIFT_ROUTE=taskForm
