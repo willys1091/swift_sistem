@@ -49,17 +49,17 @@ struct SettlementScreen: View {
                             text: $searchText,
                             decoration: InputDecoration(
                                 hintText: L10n.settlementSearchHint,
-                                hintStyle: TextStyle(fontSize: 15, color: AppColors.textDisabled),
+                                hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                                 border: InputBorder.none
                             ),
-                            style: TextStyle(fontSize: 15, color: fg),
+                            style: TextStyle(fontSize: AppFontSize.body, color: fg),
                             textInputAction: .search,
                             autofocus: true,
                             onSubmitted: { v in provider.setSearch(v.trimmingCharacters(in: .whitespacesAndNewlines)) }
                         )
                     } else {
                         Text(L10n.financeSettlement)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -108,7 +108,7 @@ private struct SettlementStatusFilterBar: View {
                     let active = value == provider.status
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: active ? .w700 : .w500,
                             color: active ? .white : (isDark ? Colors.white70 : AppColors.textSecondary)
                         ))
@@ -122,7 +122,7 @@ private struct SettlementStatusFilterBar: View {
                         ))
                         .animation(.easeOut(duration: 0.18), value: active)
                         .contentShape(Rectangle())
-                        .onTapGesture { provider.setStatus(value) }
+                        .pressable(haptic: .selection) { provider.setStatus(value) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                 }
@@ -171,7 +171,7 @@ private struct SettlementListBody: View {
 
     private var countLabel: some View {
         Text(L10n.settlementCount(provider.total))
-            .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
             .padding(EdgeInsets.fromLTRB(16, 4, 16, 8))
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -259,7 +259,7 @@ private struct SettlementCard: View {
         let fg = isDark ? Color.white : AppColors.textPrimary
         let muted = isDark ? Colors.white54 : AppColors.textSecondary
         GlassSurface(
-            padding: EdgeInsets.fromLTRB(14, 13, 14, 13),
+            padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
             borderRadius: .circular(14),
             onTap: onTap
         ) {
@@ -271,7 +271,7 @@ private struct SettlementCard: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 0) {
                         Text(settlement.code)
-                            .style(TextStyle(fontSize: 14.5, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                             .lineLimit(1)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(width: 8)
@@ -280,11 +280,11 @@ private struct SettlementCard: View {
                     Spacer().frame(height: 6)
                     HStack(spacing: 0) {
                         Text(L10n.settlementCreatedOn(settlementDate(settlement.createdAt)))
-                            .style(TextStyle(fontSize: 12, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                             .lineLimit(1)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Text(settlementMoney(settlement.price))
-                            .style(TextStyle(fontSize: 14, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                     }
                 }
             }
@@ -322,12 +322,12 @@ private struct SettlementDateHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title.uppercased())
-                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(kSettlementAccent), letterSpacing: 0.8))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(kSettlementAccent), letterSpacing: 0.8))
                 .fixedSize()
             if let count {
                 Spacer().frame(width: 8)
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).chipInk(kSettlementAccent)))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).chipInk(kSettlementAccent)))
                     .padding(.symmetric(horizontal: 6, vertical: 1))
                     .background(RoundedRectangle(cornerRadius: 20).fill(kSettlementAccent.withValues(alpha: 0.12)))
             }

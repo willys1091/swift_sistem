@@ -38,13 +38,13 @@ struct AuthTextField: View {
         let muted = isDark ? Self.mutedDark : Self.muted
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .style(TextStyle.googleFont(fontSize: 13, fontWeight: .w600, color: isDark ? Color.white.withValues(alpha: 0.75) : Self.labelColor, letterSpacing: 0.13))
+                .style(TextStyle.googleFont(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Color.white.withValues(alpha: 0.75) : Self.labelColor, letterSpacing: 0.13))
             Spacer().frame(height: 8)
             InputField(
                 text: $text,
                 decoration: InputDecoration(
                     hintText: hint,
-                    hintStyle: TextStyle.googleFont(fontSize: 15, color: glass.ink2),
+                    hintStyle: TextStyle.googleFont(fontSize: AppFontSize.body, color: glass.ink2),
                     prefixIcon: prefixIcon.map { AnyView(Icon($0, size: 20, color: focused ? focusColor : muted)) },
                     suffixIcon: isPassword ? AnyView(
                         IconButtonView(
@@ -60,7 +60,7 @@ struct AuthTextField: View {
                     fillColor: isDark
                         ? (focused ? AppColors.darkSurface : Color.white.withValues(alpha: 0.06))
                         : (focused ? AppColors.white : Self.fill),
-                    contentPadding: EdgeInsets(top: 17, leading: 16, bottom: 17, trailing: 16),
+                    contentPadding: EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16),
                     enabledBorder: .outline(radius: Self.radius, color: isDark ? Color.white.withValues(alpha: 0.10) : Self.border, width: 1),
                     focusedBorder: .outline(radius: Self.radius, color: focusColor, width: 1.5),
                     errorBorder: .outline(radius: Self.radius, color: AppColors.error, width: 1),
@@ -68,7 +68,7 @@ struct AuthTextField: View {
                     errorText: errorText,
                     errorStyle: TextStyle(color: isDark ? glass.accentInk(AppColors.error) : Color(hex: 0xFFC62828))
                 ),
-                style: TextStyle.googleFont(fontSize: 15, fontWeight: .w500, color: isDark ? Colors.white : AppColors.textPrimary),
+                style: TextStyle.googleFont(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Colors.white : AppColors.textPrimary),
                 keyboardType: keyboardType,
                 textInputAction: textInputAction,
                 obscureText: isPassword && obscure,

@@ -242,28 +242,28 @@ struct NotificationTile: View {
             Spacer().frame(width: dense ? 10 : 12)
             VStack(alignment: .leading, spacing: 0) {
                 Text(title)
-                    .style(TextStyle(fontSize: dense ? 13 : 14, fontWeight: unread ? .w700 : .w500, color: fg, height: 1.3))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: unread ? .w700 : .w500, color: fg, height: 1.3))
                     .lineLimit(2)
                 if let subtitle {
                     Spacer().frame(height: 2)
                     Text(subtitle)
-                        .style(TextStyle(fontSize: dense ? 11 : 12.5, color: muted))
+                        .style(TextStyle(fontSize: dense ? AppFontSize.caption : AppFontSize.small, color: muted))
                         .lineLimit(1)
                 }
                 Spacer().frame(height: dense ? 4 : 6)
                 HStack(spacing: 0) {
                     if let actor = n.actor {
                         NotificationActorAvatar(actor: actor)
-                        Spacer().frame(width: 5)
+                        Spacer().frame(width: 4)
                         Text(actor.name)
-                            .style(TextStyle(fontSize: 11, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: muted))
                             .lineLimit(1)
                         Text(" · ")
-                            .style(TextStyle(fontSize: 11, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: muted))
                             .fixedSize()
                     }
                     Text(time)
-                        .style(TextStyle(fontSize: 11, fontWeight: unread ? .w600 : .w400, color: unread ? AppGlass.of(colorScheme).accentInk(AppColors.primary) : muted))
+                        .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: unread ? .w600 : .w400, color: unread ? AppGlass.of(colorScheme).accentInk(AppColors.primary) : muted))
                         .fixedSize()
                 }
             }
@@ -273,7 +273,7 @@ struct NotificationTile: View {
                 Circle()
                     .fill(AppGlass.of(colorScheme).accentInk(AppColors.primary))
                     .frame(width: 8, height: 8)
-                    .padding(.top, 5)
+                    .padding(.top, 4)
             }
         }
 
@@ -281,13 +281,13 @@ struct NotificationTile: View {
             if dense {
                 InkWell(onTap: onTap) {
                     content
-                        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 11))
+                        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 10))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .background(unread ? AppColors.primary.withValues(alpha: isDark ? 0.08 : 0.04) : Color.clear)
             } else {
                 GlassSurface(
-                    padding: EdgeInsets.fromLTRB(14, 13, 14, 13),
+                    padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
                     width: .infinity,
                     borderRadius: .circular(14),
                     tint: unread ? AppColors.primary.withValues(alpha: isDark ? 0.12 : 0.05) : nil,

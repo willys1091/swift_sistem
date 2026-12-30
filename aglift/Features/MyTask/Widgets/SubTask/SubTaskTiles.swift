@@ -44,11 +44,11 @@ struct SubTaskTile: View {
                 let taskId = taskId
                 let subTask = subTask
                 Task { await subTaskToggleFromTile(vm, taskId, subTask) }
-            })
+            }, haptic: .light)
             VStack(alignment: .leading, spacing: 0) {
                 Text(subTask.title)
                     .style(TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         color: textColor,
                         decoration: isComplete ? .lineThrough : nil,
                         decorationColor: AppColors.textDisabled
@@ -62,10 +62,10 @@ struct SubTaskTile: View {
                             size: 10,
                             color: subTask.isOverdue ? AppGlass.of(colorScheme).accentInk(AppColors.error) : AppGlass.of(colorScheme).ink2
                         )
-                        Spacer().frame(width: 3)
+                        Spacer().frame(width: 2)
                         Text(dueLabel)
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 color: subTask.isOverdue ? AppGlass.of(colorScheme).textInk(AppColors.error) : AppGlass.of(colorScheme).ink2
                             ))
                     }
@@ -89,7 +89,7 @@ struct SubTaskTile: View {
                 )
                 .padding(.only(left: 6))
                 .contentShape(Rectangle())
-                .onTapGesture { onToggleExpand() }
+                .pressable { onToggleExpand() }
             }
         }
         // 6 atas-bawah: judul dua baris + tanggal lebih tinggi dari kotak centang
@@ -143,11 +143,11 @@ struct SubTaskChildTile: View {
                 let taskId = taskId
                 let subTask = subTask
                 Task { await subTaskToggleFromTile(vm, taskId, subTask) }
-            })
+            }, haptic: .light)
             VStack(alignment: .leading, spacing: 0) {
                 Text(subTask.title)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: textColor,
                         decoration: isComplete ? .lineThrough : nil,
                         decorationColor: AppColors.textDisabled
@@ -161,10 +161,10 @@ struct SubTaskChildTile: View {
                             size: 9,
                             color: subTask.isOverdue ? AppGlass.of(colorScheme).accentInk(AppColors.error) : AppGlass.of(colorScheme).ink2
                         )
-                        Spacer().frame(width: 3)
+                        Spacer().frame(width: 2)
                         Text(dueLabel)
                             .style(TextStyle(
-                                fontSize: 10,
+                                fontSize: AppFontSize.micro,
                                 color: subTask.isOverdue ? AppGlass.of(colorScheme).textInk(AppColors.error) : AppGlass.of(colorScheme).ink2
                             ))
                     }
@@ -188,7 +188,7 @@ struct SubTaskChildTile: View {
                 )
                 .padding(.only(left: 4))
                 .contentShape(Rectangle())
-                .onTapGesture { onToggleExpand() }
+                .pressable { onToggleExpand() }
             }
         }
         .padding(.fromLTRB(max(indentLeft - (dragHandle != nil ? 8 : 12), 0), 0, 14, 0))
@@ -259,11 +259,10 @@ struct SubTaskMemberPill: View {
             SubTaskMiniAvatar(name: member.name)
             Spacer().frame(width: 6)
             Text(member.name)
-                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
             Spacer().frame(width: 6)
             Icon(Icons.close_rounded, size: 14, color: AppGlass.of(colorScheme).chipInk(AppColors.primary))
-                .contentShape(Rectangle())
-                .onTapGesture { onRemove() }
+                .tapZone { onRemove() }
         }
         .padding(.symmetric(horizontal: 10, vertical: 6))
         .padding(1)
@@ -291,19 +290,19 @@ struct SubTaskMemberUserTile: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(member.name)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w600,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
                 if let email = member.email {
                     Text(email)
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).ink2))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Icon(Icons.add_circle_outline_rounded, size: 20, color: AppGlass.of(colorScheme).accentInk(AppColors.primary))
         }
-        .padding(.symmetric(horizontal: 14, vertical: 11))
+        .padding(.symmetric(horizontal: 14, vertical: 10))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 12)
@@ -317,7 +316,7 @@ struct SubTaskMemberUserTile: View {
                 )
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
         .padding(.only(bottom: 8))
     }
 }

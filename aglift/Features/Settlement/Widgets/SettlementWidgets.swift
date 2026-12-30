@@ -59,7 +59,7 @@ struct SettlementStatusPill: View {
     var body: some View {
         let color = settlementStatusColor(status)
         Text(settlementStatusLabel(status))
-            .style(TextStyle(fontSize: 11.5, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
+            .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
             .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
             .background(RoundedRectangle(cornerRadius: 20).fill(color.withValues(alpha: colorScheme == .dark ? 0.22 : 0.12)))
     }
@@ -89,12 +89,12 @@ struct SettlementEmptyState<Action: View>: View {
                 .background(Circle().fill(color.withValues(alpha: isDark ? 0.2 : 0.1)))
             Spacer().frame(height: 14)
             Text(title)
-                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                 .multilineTextAlignment(.center)
             if let message {
                 Spacer().frame(height: 6)
                 Text(message)
-                    .style(TextStyle(fontSize: 13, color: isDark ? Colors.white60 : AppColors.textSecondary, height: 1.4))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white60 : AppColors.textSecondary, height: 1.4))
                     .multilineTextAlignment(.center)
             }
             let actionView = action()

@@ -433,7 +433,7 @@ struct SubTaskSection: View {
                             .fill(AppColors.primary.withValues(alpha: 0.65))
                             .frame(width: 36, height: 2.5)
                     }
-                    .padding(.vertical, 3)
+                    .padding(.vertical, 2)
                     .opacity(isHovered ? 1 : 0)
                     .animation(.linear(duration: 0.18), value: isHovered)
                     .frame(maxWidth: .infinity)
@@ -472,12 +472,12 @@ struct SubTaskSection: View {
                     .background(RoundedRectangle(cornerRadius: 6).fill(AppColors.primary.withValues(alpha: 0.08)))
                 Spacer().frame(width: 8)
                 Text(L10n.subTaskAddChild)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w500, color: ink))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: ink))
                 Spacer(minLength: 0)
             }
             .padding(EdgeInsets(top: 8, leading: 16, bottom: 10, trailing: 16))
             .contentShape(Rectangle())
-            .onTapGesture { Task { await showCreateSheet(reffId: root.id) } }
+            .pressable { Task { await showCreateSheet(reffId: root.id) } }
         )
     }
 
@@ -574,14 +574,14 @@ struct SubTaskSection: View {
         let fg: Color = selected ? Color.white : (isDark ? Color.white.withValues(alpha: 0.55) : AppGlass.of(colorScheme).ink2)
         let bg: Color = selected ? AppColors.primary : (isDark ? Color.white.withValues(alpha: 0.06) : AppColors.primary.withValues(alpha: 0.06))
         return Text(label)
-            .style(TextStyle(fontSize: 11, fontWeight: .w600, color: fg))
+            .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: fg))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(Capsule().fill(bg))
             .animation(.linear(duration: 0.18), value: selected)
             .padding(.vertical, 8)
             .contentShape(Rectangle())
-            .onTapGesture { filter = value }
+            .pressable(haptic: .selection) { filter = value }
     }
 
     private func prefetchFiles(_ all: [SubTaskModel]) {
@@ -610,12 +610,12 @@ struct SubTaskSection: View {
                 Icon(Icons.checklist_rounded, size: 15, color: glass.ink2)
                 Spacer().frame(width: 6)
                 Text(L10n.subTasksTitle)
-                    .style(TextStyle(fontSize: 13, fontWeight: .w700, color: titleColor, letterSpacing: 0.3))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: titleColor, letterSpacing: 0.3))
                 if !all.isEmpty {
                     Spacer().frame(width: 6)
                     Text("\(doneCount)/\(totalCount)")
-                        .style(TextStyle(fontSize: 11, fontWeight: .w700, color: primaryInk))
-                        .padding(.horizontal, 7)
+                        .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: primaryInk))
+                        .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.primary.withValues(alpha: 0.12)))
                 }
@@ -629,23 +629,23 @@ struct SubTaskSection: View {
                         .padding(.vertical, 8)
                         .padding(.trailing, 12)
                         .contentShape(Rectangle())
-                        .onTapGesture {
+                        .pressable {
                             if allExpanded { collapseAll() } else { expandAll(all) }
                         }
                 }
                 Spacer(minLength: 0)
                 if canAddSubTask {
-                    HStack(spacing: 3) {
+                    HStack(spacing: 2) {
                         Icon(Icons.add_rounded, size: 14, color: primaryInk)
                         Text(L10n.subTaskAdd)
-                            .style(TextStyle(fontSize: 12, fontWeight: .w600, color: primaryInk))
+                            .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: primaryInk))
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(RoundedRectangle(cornerRadius: 8).fill(AppColors.primary.withValues(alpha: 0.1)))
                     .padding(.vertical, 8)
                     .contentShape(Rectangle())
-                    .onTapGesture { Task { await showCreateSheet() } }
+                    .pressable { Task { await showCreateSheet() } }
                 }
             }
             .padding((canAddSubTask || !parentIds.isEmpty)
@@ -712,7 +712,7 @@ struct SubTaskSection: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(borderColor, lineWidth: 1))
             } else if all.isEmpty {
                 Text(canViewSubTasks ? L10n.subTaskEmpty : L10n.accessDenied)
-                    .style(TextStyle(fontSize: 13, color: glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
                     .padding(16)
@@ -721,7 +721,7 @@ struct SubTaskSection: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(borderColor, lineWidth: 1))
             } else if visibleRoots.isEmpty && filter != 0 {
                 Text(filter == 1 ? L10n.subTaskNoActive : L10n.subTaskNoCompleted)
-                    .style(TextStyle(fontSize: 13, color: glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2))
                     .frame(maxWidth: .infinity)
                     .padding(16)
                     .padding(1)

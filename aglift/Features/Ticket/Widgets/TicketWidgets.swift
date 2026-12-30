@@ -114,13 +114,13 @@ struct TicketBadge: View {
         HStack(spacing: 0) {
             if let icon {
                 Icon(icon, size: 10, color: ink)
-                Spacer().frame(width: 3)
+                Spacer().frame(width: 2)
             }
             Text(label)
-                .style(TextStyle(fontSize: 10, fontWeight: .w700, color: ink, letterSpacing: 0.3))
+                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: ink, letterSpacing: 0.3))
                 .lineLimit(1)
         }
-        .padding(EdgeInsets.symmetric(horizontal: 7, vertical: 3))
+        .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
         .background(RoundedRectangle(cornerRadius: 6).fill(color.withValues(alpha: 0.12)))
     }
 }

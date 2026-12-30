@@ -122,7 +122,7 @@ private struct TaskInputTextBox: View {
                 text: $text,
                 decoration: InputDecoration(
                     hintText: hintText,
-                    hintStyle: TextStyle(fontSize: 14, color: AppColors.textDisabled),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                     filled: false,
                     contentPadding: .symmetric(horizontal: 12, vertical: 10),
                     border: InputBorder.none,
@@ -130,7 +130,7 @@ private struct TaskInputTextBox: View {
                     focusedBorder: InputBorder.none
                 ),
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? Color.white : AppColors.textPrimary
                 ),
                 textInputAction: .newline,
@@ -176,9 +176,7 @@ private struct TaskInputSendButton: View {
                 .boxShadow(color: color.withValues(alpha: 0.4), blurRadius: 8, offset: .offset(0, 3))
         )
         .contentShape(Circle())
-        .onTapGesture {
-            if !isSubmitting { onSubmit() }
-        }
+        .pressable(enabled: !isSubmitting) { onSubmit() }
     }
 }
 

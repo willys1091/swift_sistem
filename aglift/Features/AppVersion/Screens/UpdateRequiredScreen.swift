@@ -35,15 +35,15 @@ struct UpdateRequiredScreen: View {
                         )
                     Spacer().frame(height: 28)
                     Text(L10n.appVersionUpdateRequiredTitle)
-                        .style(TextStyle.googleFont(fontSize: 24, fontWeight: .w700, color: .white))
+                        .style(TextStyle.googleFont(fontSize: AppFontSize.display, fontWeight: .w700, color: .white))
                         .multilineTextAlignment(.center)
                     Spacer().frame(height: 12)
                     Text(payload.notes.isEmpty ? L10n.appVersionOutdatedMessage : payload.notes)
-                        .style(TextStyle.googleFont(fontSize: 15, color: Color.white.withValues(alpha: 0.85), height: 1.5))
+                        .style(TextStyle.googleFont(fontSize: AppFontSize.body, color: Color.white.withValues(alpha: 0.85), height: 1.5))
                         .multilineTextAlignment(.center)
                     Spacer().frame(height: 8)
                     Text(L10n.appVersionVersionInfo(currentVersion, payload.latestVersion))
-                        .style(TextStyle.googleFont(fontSize: 12, color: Color(.sRGB, red: 184 / 255, green: 210 / 255, blue: 236 / 255, opacity: 0.78)))
+                        .style(TextStyle.googleFont(fontSize: AppFontSize.small, color: Color(.sRGB, red: 184 / 255, green: 210 / 255, blue: 236 / 255, opacity: 0.78)))
                         .multilineTextAlignment(.center)
                     Spacer().frame(height: 36)
                     ElevatedButtonView(
@@ -58,7 +58,7 @@ struct UpdateRequiredScreen: View {
                         HStack(spacing: 8) {
                             Icon(Icons.download_rounded)
                             Text(L10n.appVersionUpdateNowButton)
-                                .style(TextStyle.elevatedButton.copyWith(fontSize: 16, color: Self.navy))
+                                .style(TextStyle.elevatedButton.copyWith(fontSize: AppFontSize.title, color: Self.navy))
                         }
                     }
                 }

@@ -67,15 +67,15 @@ private struct InboxHeader: View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.inboxTitle)
-                    .style(TextStyle(fontSize: 22, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                 Spacer().frame(height: 2)
                 Text(count == 0 ? L10n.inboxNoUnread : L10n.inboxUnreadCount(count))
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if count > 0 {
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 13, fontWeight: .w700, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: Colors.white))
                     .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 6))
                     .background(
                         RoundedRectangle(cornerRadius: 20)
@@ -112,7 +112,7 @@ private struct InboxEmailCard: View {
                 Circle()
                     .fill(LinearGradient(colors: [AppColors.primaryLight, AppColors.primaryDark], startPoint: .topLeading, endPoint: .bottomTrailing))
                 Text(email.fromName.isNotEmpty ? email.fromName[0].uppercased() : "?")
-                    .style(TextStyle(fontSize: 18, fontWeight: .w700, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: Colors.white))
             }
             .frame(width: 44, height: 44)
             Spacer().frame(width: 12)
@@ -120,23 +120,23 @@ private struct InboxEmailCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 0) {
                     Text(email.fromName)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Spacer().frame(width: 8)
                     Text(relativeTime(email.receivedAt))
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                         .fixedSize()
                 }
-                Spacer().frame(height: 3)
+                Spacer().frame(height: 2)
 
                 Text(email.subject)
-                    .style(TextStyle(fontSize: 13, fontWeight: .w600, color: isDark ? Colors.white.withValues(alpha: 0.85) : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white.withValues(alpha: 0.85) : AppColors.textPrimary))
                     .lineLimit(1)
                 Spacer().frame(height: 4)
 
                 Text(email.preview)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.4))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.4))
                     .lineLimit(2)
 
                 if email.attachments.isNotEmpty {
@@ -145,7 +145,7 @@ private struct InboxEmailCard: View {
                         Icon(Icons.attach_file_rounded, size: 12, color: AppGlass.of(isDark ? .dark : .light).ink2)
                         Spacer().frame(width: 4)
                         Text("\(email.attachments.count) lampiran")
-                            .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     }
                 }
             }
@@ -159,7 +159,7 @@ private struct InboxEmailCard: View {
         }
         }
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable(scale: true) { onTap() }
     }
 }
 
@@ -176,10 +176,10 @@ private struct InboxEmptyState: View {
             .frame(width: 80, height: 80)
             Spacer().frame(height: 16)
             Text("Inbox Kosong")
-                .style(TextStyle(fontSize: 16, fontWeight: .w600, color: AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: AppColors.textPrimary))
             Spacer().frame(height: 6)
             Text("Semua email sudah dibaca.")
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -195,7 +195,7 @@ private struct InboxErrorState: View {
             Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 20)
             TextButtonView(

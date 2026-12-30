@@ -78,7 +78,7 @@ struct ChangePasswordScreen: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(L10n.changePasswordIntro)
-                            .style(TextStyle(fontSize: 14, color: AppGlass.of(colorScheme).ink2, height: 1.45))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2, height: 1.45))
                         Spacer().frame(height: 24)
                         AuthTextField(
                             label: L10n.changePasswordCurrent,
@@ -164,7 +164,7 @@ private struct ChangePasswordErrorBanner: View {
             Icon(Icons.error_outline_rounded, size: 18, color: AppColors.error)
             Spacer().frame(width: 10)
             Text(message)
-                .style(TextStyle(fontSize: 13, fontWeight: .w500, color: isDark ? Color(hex: 0xFFEF9A9A) : Color(hex: 0xFFC62828), height: 1.3))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color(hex: 0xFFEF9A9A) : Color(hex: 0xFFC62828), height: 1.3))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(12)

@@ -274,7 +274,7 @@ private struct EditTaskSheetView: View {
         if let failure {
             Fluttertoast.showToast(
                 msg: failure,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: Colors.white
             )
         } else {
@@ -366,19 +366,19 @@ private struct EditTaskSheetView: View {
     private func listContent(_ isDark: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             titleSection(isDark)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             prioritySection(isDark)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             datesSection(isDark)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             descSection(isDark)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             categorySection(isDark)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             if perm.can(AppPermissions.taskLabels) {
                 VStack(alignment: .leading, spacing: 0) {
                     labelsSection(isDark)
-                    Spacer().frame(height: 18)
+                    Spacer().frame(height: 16)
                 }
             }
             memberSection(isDark)
@@ -394,12 +394,12 @@ private struct EditTaskSheetView: View {
                     text: $headingText,
                     decoration: InputDecoration(
                         hintText: L10n.editTaskTitleHint,
-                        hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(colorScheme).ink2),
+                        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                         fillColor: Colors.transparent,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                         enabledBorder: InputBorder.none
                     ),
-                    style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                     textCapitalization: .sentences,
                     autofocus: debugEnvFlag("AGLIFT_EDIT_FOCUS")
                 )
@@ -422,7 +422,7 @@ private struct EditTaskSheetView: View {
                         Spacer().frame(height: 4)
                         Text(PriorityUtils.labelOf(p))
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 fontWeight: isActive ? .w700 : .w500,
                                 color: isActive ? glass.chipInk(color) : glass.ink2
                             ))
@@ -445,7 +445,7 @@ private struct EditTaskSheetView: View {
                         .animation(.linear(duration: 0.18), value: isActive)
                     )
                     .contentShape(Rectangle())
-                    .onTapGesture { priority = p }
+                    .pressable(haptic: .selection) { priority = p }
                     .padding(.trailing, p != "high" ? 8 : 0)
                 }
             }
@@ -507,12 +507,12 @@ private struct EditTaskSheetView: View {
                     text: $descText,
                     decoration: InputDecoration(
                         hintText: L10n.editTaskDescHint,
-                        hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(colorScheme).ink2),
+                        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                         fillColor: Colors.transparent,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                         enabledBorder: InputBorder.none
                     ),
-                    style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                     textCapitalization: .sentences,
                     maxLines: 4,
                     minLines: 2
@@ -536,7 +536,7 @@ private struct EditTaskSheetView: View {
                     Spacer().frame(width: 8)
                     Text(selName ?? L10n.editTaskCategoryHint)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             color: selName != nil
                                 ? (isDark ? Colors.white : AppColors.textPrimary)
                                 : AppGlass.of(colorScheme).ink2
@@ -545,16 +545,15 @@ private struct EditTaskSheetView: View {
                     if selName != nil {
                         Icon(Icons.close_rounded, size: 16, color: AppGlass.of(colorScheme).ink2)
                             .padding(.leading, 8)
-                            .contentShape(Rectangle())
-                            .onTapGesture { categoryId = nil }
+                            .tapZone(AppTouch.min) { categoryId = nil }
                     } else {
                         Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppGlass.of(colorScheme).ink2)
                     }
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
             }
             .contentShape(Rectangle())
-            .onTapGesture { Task { await showCategoryPicker(isDark) } }
+            .pressable { Task { await showCategoryPicker(isDark) } }
         }
     }
 
@@ -590,15 +589,14 @@ private struct EditTaskSheetView: View {
                             Circle().fill(color).frame(width: 8, height: 8)
                             Spacer().frame(width: 6)
                             Text(lbl.labelName)
-                                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: ink))
+                                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: ink))
                             Spacer().frame(width: 6)
                             Icon(Icons.close_rounded, size: 13, color: ink.withValues(alpha: 0.7))
-                                .contentShape(Rectangle())
-                                .onTapGesture {
+                                .tapZone {
                                     if let i = labelIds.firstIndex(of: lbl.id) { labelIds.remove(at: i) }
                                 }
                         }
-                        .padding(EdgeInsets.fromLTRB(8, 5, 6, 5))
+                        .padding(EdgeInsets.fromLTRB(8, 4, 6, 4))
                         .padding(1.5)
                         .background(RoundedRectangle(cornerRadius: 20).fill(color.withValues(alpha: 0.12)))
                         .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(color.withValues(alpha: 0.45), lineWidth: 1.5))
@@ -611,7 +609,7 @@ private struct EditTaskSheetView: View {
                 EditSheetLoadingRow()
             } else if allLabels.isEmpty {
                 Text(L10n.editTaskNoLabel)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
             } else {
                 EditSheetInputBox(isDark: isDark) {
                     HStack(spacing: 0) {
@@ -622,7 +620,7 @@ private struct EditTaskSheetView: View {
                         Spacer().frame(width: 8)
                         Text(selectedLabels.isEmpty ? L10n.editTaskLabelHint : L10n.editTaskLabelAddMore)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 color: !selectedLabels.isEmpty
                                     ? AppGlass.of(colorScheme).ink2
                                     : AppGlass.of(colorScheme).ink2
@@ -630,10 +628,10 @@ private struct EditTaskSheetView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: AppGlass.of(colorScheme).ink2)
                     }
-                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
                 }
                 .contentShape(Rectangle())
-                .onTapGesture { Task { await showLabelPicker(isDark) } }
+                .pressable { Task { await showLabelPicker(isDark) } }
             }
         }
     }
@@ -694,17 +692,17 @@ private struct EditTaskSheetView: View {
                          color: showMemberSearch
                             ? AppGlass.of(colorScheme).sheetChipInk(AppColors.primary)
                             : AppGlass.of(colorScheme).ink2)
-                    Spacer().frame(width: 5)
+                    Spacer().frame(width: 4)
                     Text(showMemberSearch ? L10n.editTaskMembersClose : L10n.editTaskMembersAdd)
                         .style(TextStyle(
-                            fontSize: 11,
+                            fontSize: AppFontSize.caption,
                             fontWeight: .w600,
                             color: showMemberSearch
                                 ? AppGlass.of(colorScheme).sheetChipInk(AppColors.primary)
                                 : AppGlass.of(colorScheme).ink2
                         ))
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 5))
+                .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
                 .padding(1)
                 .background(
                     ZStack {
@@ -720,13 +718,13 @@ private struct EditTaskSheetView: View {
                     .animation(.linear(duration: 0.15), value: showMemberSearch)
                 )
                 .contentShape(Rectangle())
-                .onTapGesture { toggleMemberSearch() }
+                .pressable { toggleMemberSearch() }
             }
             Spacer().frame(height: 10)
 
             if effectiveMembers.isEmpty && !showMemberSearch {
                 Text(L10n.editTaskNoMember)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
             } else {
                 Wrap(spacing: 8, runSpacing: 8) {
                     ForEach(effectiveMembers, id: \.id) { m in
@@ -754,14 +752,14 @@ private struct EditTaskSheetView: View {
                         text: $memberQueryText,
                         decoration: InputDecoration(
                             hintText: L10n.editTaskMembersSearch,
-                            hintStyle: TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2),
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                             prefixIcon: AnyView(Icon(Icons.search_rounded, size: 16, color: AppGlass.of(colorScheme).ink2)),
                             fillColor: Colors.transparent,
-                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                             enabledBorder: InputBorder.none,
                             isDense: true
                         ),
-                        style: TextStyle(fontSize: 13, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         autofocus: true,
                         onChanged: { v in
                             memberQuery = v
@@ -775,7 +773,7 @@ private struct EditTaskSheetView: View {
                         .padding(EdgeInsets.all(12))
                 } else if available.isEmpty {
                     Text(memberQuery.isEmpty ? L10n.editTaskMembersAllAdded : L10n.editTaskMembersUserNotFound)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
                         .multilineTextAlignment(.center)
                         .padding(.vertical, 12)
                 } else {
@@ -797,13 +795,13 @@ private struct EditTaskSheetView: View {
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text(u.name)
                                                 .style(TextStyle(
-                                                    fontSize: 13,
+                                                    fontSize: AppFontSize.body,
                                                     fontWeight: .w500,
                                                     color: isDark ? Colors.white : AppColors.textPrimary
                                                 ))
                                             if let email = u.email {
                                                 Text(email)
-                                                    .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).ink2))
+                                                    .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).ink2))
                                             }
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -878,15 +876,15 @@ private struct CategoryPickerSheet: View {
                     text: $ctrlText,
                     decoration: InputDecoration(
                         hintText: L10n.editTaskCategorySearch,
-                        hintStyle: TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2),
+                        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                         prefixIcon: AnyView(Icon(Icons.search_rounded, size: 16, color: AppGlass.of(colorScheme).ink2)),
                         filled: true,
                         fillColor: glass.inset,
-                        contentPadding: EdgeInsets.symmetric(vertical: 11),
+                        contentPadding: EdgeInsets.symmetric(vertical: 10),
                         enabledBorder: .outline(radius: 12, color: border, width: 1),
                         isDense: true
                     ),
-                    style: TextStyle(fontSize: 13, color: isDark ? Colors.white : AppColors.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                     autofocus: true,
                     onChanged: { v in query = v }
                 )
@@ -899,7 +897,7 @@ private struct CategoryPickerSheet: View {
                         }
                         if filtered.isEmpty && !query.isEmpty {
                             Text(L10n.editTaskCategoryNotFound)
-                                .style(TextStyle(fontSize: 12, color: glass.ink2))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2))
                                 .multilineTextAlignment(.center)
                                 .frame(maxWidth: .infinity)
                                 .padding(EdgeInsets.all(16))
@@ -926,7 +924,7 @@ private struct CategoryPickerSheet: View {
                 Spacer().frame(width: 10)
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isSelected ? .w600 : .w400,
                         color: isSelected ? accent
                             : (isDark ? Colors.white : AppColors.textPrimary)
@@ -936,7 +934,7 @@ private struct CategoryPickerSheet: View {
                     Icon(Icons.check_rounded, size: 16, color: accent)
                 }
             }
-            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 11))
+            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 10))
         }
     }
 }
@@ -986,7 +984,7 @@ private struct LabelPickerSheet: View {
                 HStack(spacing: 0) {
                     Text(L10n.editTaskLabelTitle)
                         .style(TextStyle(
-                            fontSize: 15,
+                            fontSize: AppFontSize.title,
                             fontWeight: .w700,
                             color: isDark ? Colors.white : AppColors.textPrimary
                         ))
@@ -998,7 +996,7 @@ private struct LabelPickerSheet: View {
                         onPressed: { modal?.pop(selected) }
                     ) {
                         Text(L10n.done)
-                            .style(TextStyle(fontSize: 13, fontWeight: .w600))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                     }
                 }
                 Spacer().frame(height: 12)
@@ -1006,22 +1004,22 @@ private struct LabelPickerSheet: View {
                     text: $ctrlText,
                     decoration: InputDecoration(
                         hintText: L10n.editTaskLabelSearch,
-                        hintStyle: TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2),
+                        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                         prefixIcon: AnyView(Icon(Icons.search_rounded, size: 16, color: AppGlass.of(colorScheme).ink2)),
                         filled: true,
                         fillColor: glass.inset,
-                        contentPadding: EdgeInsets.symmetric(vertical: 11),
+                        contentPadding: EdgeInsets.symmetric(vertical: 10),
                         enabledBorder: .outline(radius: 12, color: glass.sep, width: 1),
                         isDense: true
                     ),
-                    style: TextStyle(fontSize: 13, color: isDark ? Colors.white : AppColors.textPrimary),
+                    style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                     autofocus: false,
                     onChanged: { v in query = v }
                 )
                 Spacer().frame(height: 8)
                 if filtered.isEmpty {
                     Text(L10n.editTaskLabelNotFound)
-                        .style(TextStyle(fontSize: 12, color: glass.ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2))
                         .multilineTextAlignment(.center)
                         .padding(EdgeInsets.all(24))
                 } else {
@@ -1063,7 +1061,7 @@ private struct LabelPickerSheet: View {
                 Spacer().frame(width: 12)
                 Text(lbl.labelName)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isSelected ? .w600 : .w400,
                         color: isSelected
                             ? AppGlass.of(colorScheme).accentInk(color)
@@ -1087,7 +1085,7 @@ private struct LabelPickerSheet: View {
                 }
                 .frame(width: 20, height: 20)
             }
-            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 11))
+            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 10))
         }
     }
 }
@@ -1279,14 +1277,14 @@ private struct EditSheetHeader: View {
             TextButtonView(onPressed: onCancel) {
                 Text(L10n.cancel)
                     .style(TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         color: AppGlass.of(colorScheme).ink2
                     ))
             }
             .frame(minWidth: 64, minHeight: 48)
             Text(L10n.editTaskSheetTitle)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
@@ -1294,7 +1292,7 @@ private struct EditSheetHeader: View {
                 .frame(maxWidth: .infinity)
             EditSheetFilledButton(
                 foregroundColor: Colors.white,
-                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 radius: 10,
                 onPressed: onSave
             ) {
@@ -1302,7 +1300,7 @@ private struct EditSheetHeader: View {
                     CircularProgressIndicator(color: Colors.white, strokeWidth: 2, size: 16)
                 } else {
                     Text(L10n.save)
-                        .style(TextStyle(fontSize: 13, fontWeight: .w600))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                 }
             }
         }
@@ -1342,7 +1340,7 @@ private struct EditSheetErrorBanner: View {
             Icon(Icons.error_outline_rounded, size: 15, color: AppGlass.of(colorScheme).chipInk(AppColors.error))
             Spacer().frame(width: 8)
             Text(message)
-                .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 10))
@@ -1366,7 +1364,7 @@ private struct EditSheetLabel: View {
     var body: some View {
         Text(text)
             .style(TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: .w600,
                 color: AppGlass.of(colorScheme).ink2
             ))
@@ -1402,21 +1400,21 @@ private struct EditSheetDateCard: View {
             HStack(spacing: 0) {
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 10,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w600,
                         color: hasValue ? ink : glass.ink2
                     ))
                 Spacer(minLength: 0)
-                Spacer().frame(height: 13)
+                Spacer().frame(height: 12)
             }
             Spacer().frame(height: 4)
             HStack(spacing: 0) {
                 Icon(Icons.calendar_today_rounded, size: 12,
                      color: hasValue ? ink : AppGlass.of(colorScheme).ink2)
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text(value.map { formatter.format($0) } ?? L10n.projectPickDate)
                     .style(TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.small,
                         fontWeight: hasValue ? .w600 : .w400,
                         color: hasValue
                             ? (isDark ? Colors.white : AppColors.textPrimary)
@@ -1427,7 +1425,7 @@ private struct EditSheetDateCard: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(EdgeInsets.all(11))
+        .padding(EdgeInsets.all(10))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 12)
@@ -1443,7 +1441,7 @@ private struct EditSheetDateCard: View {
                 )
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -1457,15 +1455,15 @@ private struct EditSheetTimeCard: View {
     var body: some View {
         HStack(spacing: 0) {
             Icon(Icons.access_time_rounded, size: 12, color: AppGlass.of(colorScheme).sheetChipInk(AppColors.primary))
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Text(text)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
         }
-        .padding(.horizontal, 11)
+        .padding(.horizontal, 10)
         .padding(1)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .background(
@@ -1477,7 +1475,7 @@ private struct EditSheetTimeCard: View {
                 .strokeBorder(AppColors.primary.withValues(alpha: 0.4), lineWidth: 1)
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label) \(text)")
         .accessibilityAddTraits(.isButton)
@@ -1505,14 +1503,13 @@ private struct EditSheetMemberChip: View {
             Spacer().frame(width: 6)
             Text(member.name.components(separatedBy: " ").first ?? "")
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w500,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
             Spacer().frame(width: 6)
             Icon(Icons.close_rounded, size: 13, color: AppGlass.of(colorScheme).ink2)
-                .contentShape(Rectangle())
-                .onTapGesture { onRemove() }
+                .tapZone { onRemove() }
         }
         .padding(EdgeInsets.fromLTRB(4, 4, 8, 4))
         .padding(1)
@@ -1553,7 +1550,7 @@ private struct EditSheetLoadingRow: View {
             CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 14)
             Spacer().frame(width: 10)
             Text(L10n.loading)
-                .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
             Spacer(minLength: 0)
         }
     }

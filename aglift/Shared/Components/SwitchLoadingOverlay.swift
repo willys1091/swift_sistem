@@ -29,14 +29,14 @@ private struct SkeletonScreen: View {
 
                 VStack(alignment: .leading, spacing: 0) {
                     Bone(height: 116, radius: 20)
-                    Spacer().frame(height: 22)
+                    Spacer().frame(height: 20)
                     Bone(height: 13, width: 96, radius: 6)
                     Spacer().frame(height: 12)
                     HStack(spacing: 12) {
                         Bone(height: 90, radius: 14)
                         Bone(height: 90, radius: 14)
                     }
-                    Spacer().frame(height: 22)
+                    Spacer().frame(height: 20)
                     Bone(height: 13, width: 120, radius: 6)
                     Spacer().frame(height: 12)
                     SkeletonCard()

@@ -69,10 +69,10 @@ private struct ProjectDeleteDialog: View {
         let isDark = colorScheme == .dark
         AlertDialogView(backgroundColor: AppGlass.of(colorScheme).dialog, radius: 16) {
             Text(L10n.projectDeleteConfirmTitle)
-                .style(TextStyle(fontSize: 16, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
         } content: {
             Text(L10n.projectDeleteConfirmBody)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2, height: 1.5))
         } actions: {
             ProjectDialogTextButton(onPressed: { modal?.pop() }) {
                 Text(L10n.cancel).style(TextStyle(color: AppGlass.of(colorScheme).ink2))
@@ -141,7 +141,7 @@ struct ProjectSectionLabel: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 13, fontWeight: .w600, color: isDark ? Colors.white70 : AppColors.textSecondary))
+            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white70 : AppColors.textSecondary))
     }
 }
 
@@ -179,7 +179,7 @@ struct ProjectInfoRow: View {
             Icon(icon, size: 18, color: isDark ? glass.accentInk(AppColors.primary) : AppColors.primary.withValues(alpha: 0.7))
             Spacer().frame(width: 12)
             Text(label)
-                .style(TextStyle(fontSize: 13, color: glass.ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2))
                 .fixedSize(horizontal: true, vertical: false)
             Spacer().frame(width: 12)
             Group {
@@ -187,7 +187,7 @@ struct ProjectInfoRow: View {
                     valueWidget
                 } else {
                     Text(value ?? "")
-                        .style(TextStyle(fontSize: 13, fontWeight: .w600, color: valueColor ?? glass.ink))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: valueColor ?? glass.ink))
                         .multilineTextAlignment(.trailing)
                         .lineLimit(2)
                 }
@@ -196,7 +196,7 @@ struct ProjectInfoRow: View {
         }
         .padding(.vertical, 12)
         if let onTap {
-            row.contentShape(Rectangle()).onTapGesture(perform: onTap)
+            row.contentShape(Rectangle()).pressable(action: onTap)
         } else {
             row
         }
@@ -219,9 +219,9 @@ struct ProjectDeadlineChip: View {
                 Icon(Icons.warning_amber_rounded, size: 12, color: .white)
                 Spacer().frame(width: 4)
             }
-            Text(label).style(TextStyle(fontSize: 11.5, fontWeight: .w600, color: .white)).fixedSize()
+            Text(label).style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: .white)).fixedSize()
         }
-        .padding(EdgeInsets.symmetric(horizontal: 8 + borderWidth, vertical: 3 + borderWidth))
+        .padding(EdgeInsets.symmetric(horizontal: 8 + borderWidth, vertical: 2 + borderWidth))
         .background(RoundedRectangle(cornerRadius: 8).fill(isLate ? Colors.red.withValues(alpha: 0.25) : Color.white.withValues(alpha: 0.15)))
         .overlay {
             if isLate {
@@ -245,10 +245,10 @@ struct ProjectEmptyTab: View {
                 .background(Circle().fill(AppColors.primary.withValues(alpha: 0.08)))
             Spacer().frame(height: 16)
             Text(label)
-                .style(TextStyle(fontSize: 16, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
             Spacer().frame(height: 8)
             Text(desc)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
                 .multilineTextAlignment(.center)
         }
         .padding(32)
@@ -267,7 +267,7 @@ struct ProjectMenuEntry: View {
             Icon(icon, size: 16, color: AppGlass.of(isDark ? .dark : .light).accentInk(color))
             Spacer().frame(width: 10)
             Text(label)
-                .style(TextStyle(fontSize: 13, fontWeight: .w500, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? .white : AppColors.textPrimary))
         }
     }
 }

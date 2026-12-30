@@ -44,9 +44,9 @@ struct EditActivitySheet: View {
         } else {
             isSaving = false
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating,
-                margin: EdgeInsets(top: 5, leading: 15, bottom: 10, trailing: 15),
+                margin: EdgeInsets(top: 5, leading: 15, bottom: 10, trailing: 15), // luar-skala: margin bawaan SnackBar mengambang Material
                 radius: 4
             ) {
                 Text(provider.actionError ??
@@ -68,7 +68,7 @@ struct EditActivitySheet: View {
                 .frame(maxWidth: .infinity, alignment: .center)
             Text(title)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
@@ -78,14 +78,14 @@ struct EditActivitySheet: View {
                 text: $text,
                 decoration: InputDecoration(
                     hintText: item.isComment ? L10n.taskWriteComment : L10n.taskWriteNote,
-                    hintStyle: TextStyle(fontSize: 14, color: AppColors.textDisabled),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                     contentPadding: .symmetric(horizontal: 12, vertical: 10),
                     border: InputBorder.none,
                     enabledBorder: .outline(radius: 12, color: scheme.inputBorder, width: 1),
                     focusedBorder: .outline(radius: 12, color: isDark ? AppColors.primaryLight : AppColors.primary, width: 1.5)
                 ),
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ),
                 maxLines: 8,
@@ -110,7 +110,7 @@ struct EditActivitySheet: View {
                 ) {
                     Text(L10n.cancel)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             color: isDark ? Colors.white70 : AppColors.textSecondary
                         ))
                 }
@@ -119,7 +119,7 @@ struct EditActivitySheet: View {
                 ElevatedButtonView(
                     backgroundColor: AppColors.primary,
                     radius: 10,
-                    padding: .symmetric(vertical: 13),
+                    padding: .symmetric(vertical: 12),
                     elevation: 0,
                     onPressed: isSaving ? nil : { Task { await save() } }
                 ) {
@@ -129,7 +129,7 @@ struct EditActivitySheet: View {
                     } else {
                         Text(L10n.save)
                             .style(TextStyle(
-                                fontSize: 14,
+                                fontSize: AppFontSize.body,
                                 fontWeight: .w600,
                                 color: Colors.white
                             ))
@@ -162,7 +162,7 @@ private struct EditActivityOutlinedButton<Label: View>: View {
         } label: {
             label()
                 .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: enabled ? scheme.primary : Color(hex: 0x611D1B20)))
-                .padding(.symmetric(vertical: 13))
+                .padding(.symmetric(vertical: 12))
                 .frame(maxWidth: .infinity, minHeight: 40)
                 .overlay(
                     RoundedRectangle(cornerRadius: 10)

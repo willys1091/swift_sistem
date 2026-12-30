@@ -65,11 +65,11 @@ struct ApprovalScreen: View {
     private func header(isDark: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(L10n.approvalTitle)
-                .style(TextStyle(fontSize: 22, fontWeight: .w800, color: isDark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w800, color: isDark ? Colors.white : AppColors.textPrimary))
                 .padding(.horizontal, 4)
             Spacer().frame(height: 4)
             Text(L10n.approvalSubtitle)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .padding(.horizontal, 4)
             Spacer().frame(height: 14)
             // Tab bar segmented; 40 + 8.5 = tinggi baris tab sebelumnya.
@@ -85,7 +85,7 @@ struct ApprovalScreen: View {
                         if provider.pendingCount > 0 {
                             Spacer().frame(width: 6)
                             Text("\(provider.pendingCount)")
-                                .style(TextStyle(fontSize: 10, fontWeight: .w700, color: Colors.white))
+                                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: Colors.white))
                                 .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 1))
                                 .background(RoundedRectangle(cornerRadius: 8).fill(AppColors.primary))
                         }
@@ -180,11 +180,11 @@ private struct ApprovalRejectDialog: View {
     var body: some View {
         AlertDialogView(radius: 16) {
             Text(L10n.approvalRejectTitle)
-                .style(TextStyle(fontSize: 17, fontWeight: .w700))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700))
         } content: {
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.approvalRejectReasonLabel)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 Spacer().frame(height: 8)
                 InputField(
                     text: $text,
@@ -285,7 +285,7 @@ private struct ApprovalCard: View {
                         ApprovalModuleBadge(module: item.module, label: item.moduleLabel)
                         Spacer(minLength: 0)
                         Text(AppDateFormatter.relativeTime(item.requestedAt))
-                            .style(TextStyle(fontSize: 11, color: glass.ink2))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: glass.ink2))
                         if !item.isPending {
                             Spacer().frame(width: 8)
                             ApprovalStatusBadge(status: item.status)
@@ -294,12 +294,12 @@ private struct ApprovalCard: View {
                     Spacer().frame(height: 10)
 
                     Text(item.title)
-                        .style(TextStyle(fontSize: 15, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
 
                     if let description = item.description, !description.isEmpty {
                         Spacer().frame(height: 4)
                         Text(description)
-                            .style(TextStyle(fontSize: 13, color: glass.ink2))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2))
                             .lineLimit(2)
                             .truncationMode(.tail)
                     }
@@ -307,9 +307,9 @@ private struct ApprovalCard: View {
 
                     HStack(spacing: 0) {
                         requesterAvatar
-                        Spacer().frame(width: 7)
+                        Spacer().frame(width: 6)
                         Text(item.requestedByName)
-                            .style(TextStyle(fontSize: 12, color: glass.ink2))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2))
                     }
 
                     if showActions {
@@ -323,7 +323,7 @@ private struct ApprovalCard: View {
                                 onPressed: { onReject?(item.id) }
                             ) {
                                 Text(L10n.approvalReject)
-                                    .style(TextStyle(fontSize: 13, fontWeight: .w600))
+                                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                             }
                             .frame(maxWidth: .infinity)
                             Spacer().frame(width: 10)
@@ -335,7 +335,7 @@ private struct ApprovalCard: View {
                                 onPressed: { onApprove?(item.id) }
                             ) {
                                 Text(L10n.approvalApprove)
-                                    .style(TextStyle(fontSize: 13, fontWeight: .w600))
+                                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                             }
                             .frame(maxWidth: .infinity)
                         }
@@ -353,7 +353,7 @@ private struct ApprovalCard: View {
     private var requesterAvatar: some View {
         // Inisial selalu ada; foto menutupinya bila berhasil dimuat (dulu lingkaran kosong bila fotonya gagal dimuat).
         let initial = Text(!item.requestedByName.isEmpty ? String(item.requestedByName.first!).uppercased() : "?")
-            .style(TextStyle.titleMedium.copyWith(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+            .style(TextStyle.titleMedium.copyWith(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
         return ZStack {
             Circle().fill(AppColors.primary.withValues(alpha: 0.15))
             if let avatar = item.requestedByAvatar {
@@ -425,7 +425,7 @@ struct ApprovalModuleBadge: View {
             Icon(icon, size: 12, color: ink)
             Spacer().frame(width: 4)
             Text(resolvedLabel)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: ink))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: ink))
         }
         .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 4))
         .background(RoundedRectangle(cornerRadius: 8).fill(color.withValues(alpha: 0.12)))
@@ -445,11 +445,11 @@ private struct ApprovalStatusBadge: View {
 
         HStack(spacing: 0) {
             Icon(icon, size: 11, color: ink)
-            Spacer().frame(width: 3)
+            Spacer().frame(width: 2)
             Text(label)
-                .style(TextStyle(fontSize: 10, fontWeight: .w600, color: ink))
+                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w600, color: ink))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 7, vertical: 3))
+        .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
         .background(RoundedRectangle(cornerRadius: 8).fill(color.withValues(alpha: 0.12)))
     }
 }

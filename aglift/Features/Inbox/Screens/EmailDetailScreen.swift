@@ -29,7 +29,7 @@ struct EmailDetailScreen: View {
                             HStack(spacing: 8) {
                                 Icon(Icons.open_in_new_rounded, size: 16, color: AppGlass.of(colorScheme).accentInk(AppColors.primary))
                                 Text(L10n.inboxSynology)
-                                    .style(TextStyle(fontSize: 13, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.primary)))
+                                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.primary)))
                             }
                         }
                         .frame(minHeight: 48)
@@ -69,7 +69,7 @@ private struct EmailHeaderCard: View {
         GlassSurface(padding: .all(20), borderRadius: .circular(16)) {
         VStack(alignment: .leading, spacing: 0) {
             Text(email.subject)
-                .style(TextStyle(fontSize: 17, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary, height: 1.3))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary, height: 1.3))
             Spacer().frame(height: 16)
 
             HStack(spacing: 0) {
@@ -77,16 +77,16 @@ private struct EmailHeaderCard: View {
                     Circle()
                         .fill(LinearGradient(colors: [AppColors.primaryLight, AppColors.primaryDark], startPoint: .topLeading, endPoint: .bottomTrailing))
                     Text(email.fromName.isNotEmpty ? email.fromName[0].uppercased() : "?")
-                        .style(TextStyle(fontSize: 17, fontWeight: .w700, color: Colors.white))
+                        .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: Colors.white))
                 }
                 .frame(width: 42, height: 42)
                 Spacer().frame(width: 12)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(email.fromName)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
                     Spacer().frame(height: 2)
                     Text(email.fromEmail)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -99,7 +99,7 @@ private struct EmailHeaderCard: View {
                 Icon(Icons.schedule_rounded, size: 14, color: AppColors.textDisabled)
                 Spacer().frame(width: 6)
                 Text(DateFormat("EEEE, d MMMM yyyy — HH:mm", "id_ID").format(email.receivedAt))
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .fixedSize(horizontal: true, vertical: false)
             }
         }
@@ -141,7 +141,7 @@ private struct EmailAttachmentsSection: View {
                 Icon(Icons.attach_file_rounded, size: 14, color: AppGlass.of(isDark ? .dark : .light).ink2)
                 Spacer().frame(width: 6)
                 Text(L10n.inboxAttachmentCount(attachments.count))
-                    .style(TextStyle(fontSize: 13, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
             }
             Spacer().frame(height: 12)
             Wrap(spacing: 8, runSpacing: 8) {
@@ -151,7 +151,7 @@ private struct EmailAttachmentsSection: View {
                         Icon(iconForFile(file), size: 15, color: color)
                         Spacer().frame(width: 6)
                         Text(file)
-                            .style(TextStyle(fontSize: 12, fontWeight: .w500, color: color))
+                            .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: color))
                     }
                     .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 8))
                     .padding(1)
@@ -172,7 +172,7 @@ private struct EmailBodySection: View {
     var body: some View {
         GlassSurface(padding: .all(20), width: .infinity, borderRadius: .circular(16)) {
             Text(bodyText)
-                .style(TextStyle(fontSize: 14, color: isDark ? Colors.white.withValues(alpha: 0.85) : AppColors.textPrimary, height: 1.7))
+                .style(TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white.withValues(alpha: 0.85) : AppColors.textPrimary, height: 1.7))
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }

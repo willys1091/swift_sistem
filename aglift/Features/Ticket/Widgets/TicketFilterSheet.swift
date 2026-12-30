@@ -45,12 +45,12 @@ private struct TicketFilterSheetView: View {
                 .padding(.top, 12)
             HStack(spacing: 0) {
                 Text(L10n.filterTitle)
-                    .style(TextStyle(fontSize: 18, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                 Spacer(minLength: 0)
                 if draft.activeCount > 0 {
                     Text(L10n.filterActiveCount(draft.activeCount))
-                        .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
-                        .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 5))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+                        .padding(EdgeInsets.symmetric(horizontal: 8 + 1, vertical: 4 + 1))
                         .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.primary.withValues(alpha: 0.12)))
                         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(AppColors.primary.withValues(alpha: 0.3), lineWidth: 1))
                         .padding(.trailing, 8)
@@ -83,9 +83,9 @@ private struct TicketFilterSheetView: View {
                 onPressed: apply
             ) {
                 Text(L10n.filterApply)
-                    .style(TextStyle(fontSize: 15, fontWeight: .w700))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
             }
-            .padding(EdgeInsets.fromLTRB(20, 13, 20, bottomPad + 16))
+            .padding(EdgeInsets.fromLTRB(20, 12 + 1, 20, bottomPad + 16))
             .background(
                 VStack(spacing: 0) {
                     Rectangle()
@@ -117,7 +117,7 @@ private struct SectionTitle: View {
 
     var body: some View {
         Text(title)
-            .style(TextStyle(fontSize: 13, fontWeight: .w700, color: isDark ? Colors.white70 : AppColors.textSecondary, letterSpacing: 0.3))
+            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? Colors.white70 : AppColors.textSecondary, letterSpacing: 0.3))
             .padding(.bottom, 10)
     }
 }
@@ -181,7 +181,7 @@ private struct FilterChip: View {
                 Spacer().frame(width: 6)
             }
             Text(label)
-                .style(TextStyle(fontSize: 13, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(color) : AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(color) : AppGlass.of(isDark ? .dark : .light).ink2))
         }
         .padding(EdgeInsets.symmetric(horizontal: 15.5, vertical: 9.5))
         .background(
@@ -195,7 +195,7 @@ private struct FilterChip: View {
                 .animation(.linear(duration: 0.18), value: isActive)
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(haptic: .selection, action: onTap)
     }
 }
 
@@ -240,9 +240,9 @@ private struct DateRangeSection: View {
                 Spacer(minLength: 0)
                 if hasRange {
                     Text(L10n.delete)
-                        .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).sheetAccentInk(AppColors.error)))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).sheetAccentInk(AppColors.error)))
                         .contentShape(Rectangle())
-                        .onTapGesture { onChange(draft.copyWith(from: nil, to: nil)) }
+                        .pressable { onChange(draft.copyWith(from: nil, to: nil)) }
                 }
             }
             HStack(spacing: 0) {
@@ -289,14 +289,14 @@ private struct DateTile: View {
         let hasValue = value != nil
         HStack(spacing: 0) {
             Icon(Icons.calendar_today_rounded, size: 14, color: hasValue ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2)
-            Spacer().frame(width: 7)
+            Spacer().frame(width: 6)
             VStack(alignment: .leading, spacing: 0) {
                 Text(label)
-                    .style(TextStyle(fontSize: 10, fontWeight: .w600, color: hasValue ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w600, color: hasValue ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
                 Spacer().frame(height: 2)
                 Text(value ?? L10n.filterPickDate)
                     .style(TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.small,
                         fontWeight: hasValue ? .w600 : .w400,
                         color: hasValue ? (isDark ? .white : AppColors.textPrimary) : AppGlass.of(isDark ? .dark : .light).ink2
                     ))
@@ -316,7 +316,7 @@ private struct DateTile: View {
                 .animation(.linear(duration: 0.18), value: hasValue)
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(action: onTap)
     }
 }
 
@@ -338,7 +338,7 @@ private struct SortSection: View {
                     let (value, label) = opt
                     let isActive = draft.sort == value
                     Text(label)
-                        .style(TextStyle(fontSize: 13, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
                         .padding(EdgeInsets.symmetric(horizontal: 15.5, vertical: 9.5))
                         .background(
                             RoundedRectangle(cornerRadius: 20)
@@ -351,7 +351,7 @@ private struct SortSection: View {
                                 .animation(.linear(duration: 0.18), value: isActive)
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture { onChange(draft.copyWith(sort: value)) }
+                        .pressable(haptic: .selection) { onChange(draft.copyWith(sort: value)) }
                 }
             }
             Spacer().frame(height: 12)
@@ -388,7 +388,7 @@ private struct OrderBtn: View {
             Icon(icon, size: 14, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2)
             Spacer().frame(width: 6)
             Text(label)
-                .style(TextStyle(fontSize: 12, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: isActive ? .w700 : .w500, color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2))
         }
         .padding(EdgeInsets.symmetric(horizontal: 1.5, vertical: 11.5))
         .frame(maxWidth: .infinity)
@@ -403,7 +403,7 @@ private struct OrderBtn: View {
                 .animation(.linear(duration: 0.18), value: isActive)
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(haptic: .selection, action: onTap)
     }
 }
 

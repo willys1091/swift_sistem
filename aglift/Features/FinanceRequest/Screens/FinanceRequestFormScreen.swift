@@ -184,7 +184,7 @@ struct FinanceRequestFormScreen: View {
             anchor: categoryFrame,
             items: options.categories.map { category in
                 PopupMenuItemData(value: category.id) {
-                    Text(category.name).style(TextStyle(fontSize: 15)).lineLimit(1)
+                    Text(category.name).style(TextStyle(fontSize: AppFontSize.body)).lineLimit(1)
                 }
             },
             minWidth: categoryFrame.width,
@@ -199,7 +199,7 @@ struct FinanceRequestFormScreen: View {
             anchor: currencyFrame,
             items: options.currencies.map { currency in
                 PopupMenuItemData(value: currency.id) {
-                    Text(currency.code.isEmpty ? currency.symbol : currency.code).style(TextStyle(fontSize: 15))
+                    Text(currency.code.isEmpty ? currency.symbol : currency.code).style(TextStyle(fontSize: AppFontSize.body))
                 }
             },
             minWidth: currencyFrame.width,
@@ -307,7 +307,7 @@ struct FinanceRequestFormScreen: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 12.5, fontWeight: .w600, color: isDark ? Colors.white60 : AppColors.textSecondary))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: isDark ? Colors.white60 : AppColors.textSecondary))
             Spacer().frame(height: 6)
             HStack(spacing: 0) {
                 ForEach(Array(items.enumerated()), id: \.offset) { index, item in
@@ -315,7 +315,7 @@ struct FinanceRequestFormScreen: View {
                     let selected = item.0 == value
                     Text(item.1)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w700,
                             color: selected ? Colors.white : (isDark ? Colors.white70 : AppColors.textSecondary)
                         ))
@@ -332,7 +332,7 @@ struct FinanceRequestFormScreen: View {
                                 .animation(.linear(duration: 0.16), value: selected)
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture { if enabled { onChanged(item.0) } }
+                        .pressable(haptic: .selection, enabled: enabled) { onChanged(item.0) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : [.isButton])
                         .accessibilityAction { if enabled { onChanged(item.0) } }
@@ -364,7 +364,7 @@ struct FinanceRequestFormScreen: View {
                         backgroundColor: Colors.transparent,
                         flexibleSpace: AnyView(GlassBarBackground()),
                         title: {
-                            Text(title).style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            Text(title).style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                         },
                         leading: {
                             IconButtonView(icon: Icons.close_rounded, size: 22, color: fg, tooltip: L10n.close, onPressed: close)
@@ -517,7 +517,7 @@ struct FinanceRequestFormScreen: View {
                             FinanceFormPickerField(
                                 label: L10n.financeRequestAmount,
                                 value: L10n.financeRequestAmountFromDetails,
-                                valueStyle: TextStyle(fontSize: 13, color: isDark ? Colors.white60 : AppColors.textSecondary),
+                                valueStyle: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white60 : AppColors.textSecondary),
                                 valueLineLimit: nil,
                                 icon: nil,
                                 trailing: nil,
@@ -650,7 +650,7 @@ struct FinanceRequestFormScreen: View {
                 if let error {
                     Spacer().frame(height: 14)
                     Text(error)
-                        .style(TextStyle(fontSize: 13, color: AppColors.error))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.error))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(12)
                         .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.error.withValues(alpha: 0.1)))
@@ -674,7 +674,7 @@ struct FinanceRequestFormScreen: View {
             if busy {
                 CircularProgressIndicator(color: .white, strokeWidth: 2.4, size: 22)
             } else {
-                Text(L10n.save).style(TextStyle(fontSize: 15, fontWeight: .w700))
+                Text(L10n.save).style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
             }
         }
         .padding(EdgeInsets.fromLTRB(16, 10, 16, 12))
@@ -725,7 +725,7 @@ private struct FinanceFormPickerField: View {
             onTap: onTap
         ) {
             Text(value ?? "")
-                .style(valueStyle ?? (dropdown ? TextStyle.titleMedium.copyWith(fontFamily: .w400, color: MaterialScheme.of(colorScheme).onSurface) : TextStyle(fontSize: 15, color: isDark ? .white : AppColors.textPrimary)))
+                .style(valueStyle ?? (dropdown ? TextStyle.titleMedium.copyWith(fontFamily: .w400, color: MaterialScheme.of(colorScheme).onSurface) : TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary)))
                 .lineLimit(valueLineLimit)
         }
     }

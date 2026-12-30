@@ -277,7 +277,7 @@ private struct BottomSheetContainer<Content: View>: View {
                 Capsule()
                     .fill(MaterialScheme.of(colorScheme).onSurfaceVariant.opacity(0.4))
                     .frame(width: 32, height: 4)
-                    .padding(.vertical, 22)
+                    .padding(.vertical, 22) // luar-skala: pegangan lembar Material, (48 - 4) / 2
             }
             content()
         }

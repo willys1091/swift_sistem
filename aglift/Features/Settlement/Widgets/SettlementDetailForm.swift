@@ -107,7 +107,7 @@ private struct SettlementDetailFormSheet: View {
                     SettlementSheetHandle()
                         .padding(.bottom, 14)
                     Text(detail == nil ? L10n.settlementDetailFormAdd : L10n.settlementDetailFormEdit)
-                        .style(TextStyle(fontSize: 18, fontWeight: .w800, color: fg))
+                        .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: fg))
                     Spacer().frame(height: 16)
                     SettlementPickerField(
                         label: L10n.settlementDetailCategory,
@@ -182,7 +182,7 @@ private struct SettlementDetailFormSheet: View {
                     if let error {
                         Spacer().frame(height: 14)
                         Text(error)
-                            .style(TextStyle(fontSize: 13, color: AppColors.error))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.error))
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(12)
                             .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.error.withValues(alpha: 0.1)))
@@ -198,7 +198,7 @@ private struct SettlementDetailFormSheet: View {
                         if saving {
                             CircularProgressIndicator(color: .white, strokeWidth: 2.4, size: 22)
                         } else {
-                            Text(L10n.save).style(TextStyle(fontSize: 15, fontWeight: .w700))
+                            Text(L10n.save).style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
                         }
                     }
                 }
@@ -224,7 +224,7 @@ private struct SettlementDetailFormSheet: View {
             anchor: categoryFrame,
             items: provider.categories.map { category in
                 PopupMenuItemData(value: category.id) {
-                    Text(category.name).style(TextStyle(fontSize: 15))
+                    Text(category.name).style(TextStyle(fontSize: AppFontSize.body))
                 }
             },
             minWidth: categoryFrame.width,
@@ -320,7 +320,7 @@ private struct SettlementPickerField: View {
             onTap: enabled ? onTap : nil
         ) {
             Text(value)
-                .style(dropdown ? TextStyle.titleMedium.copyWith(fontFamily: .w400, color: MaterialScheme.of(colorScheme).onSurface) : TextStyle(fontSize: 15, color: isDark ? .white : AppColors.textPrimary))
+                .style(dropdown ? TextStyle.titleMedium.copyWith(fontFamily: .w400, color: MaterialScheme.of(colorScheme).onSurface) : TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary))
                 .lineLimit(1)
         }
     }

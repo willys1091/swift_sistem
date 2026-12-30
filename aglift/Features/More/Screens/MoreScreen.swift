@@ -54,7 +54,7 @@ struct MoreScreen: View {
                         ForEach(Array(sections.enumerated()), id: \.offset) { i, section in
                             if i > 0 { Spacer().frame(height: 20) }
                             Text(section.0)
-                                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
+                                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
                             Spacer().frame(height: 12)
                             MenuGrid(items: section.1)
                         }

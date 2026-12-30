@@ -131,7 +131,7 @@ struct SubTaskSwipeActionTile: View {
             Icon(icon, size: 22, color: .white)
             Spacer().frame(height: 4)
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: .white))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: .white))
         }
     }
 

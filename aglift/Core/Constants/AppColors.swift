@@ -28,6 +28,12 @@ enum AppColors {
     static let error = Color(hex: 0xFFE53935)
     static let info = Color(hex: 0xFF2196F3)
 
+    // Varian kuat: latar pesan berteks putih (snackbar, toast, spanduk).
+    // Kontras teks putih >= 4,5:1 (success biasa hanya 2,8:1, error 4,2:1).
+    static let successStrong = Color(hex: 0xFF388E3C)
+    static let warningStrong = Color(hex: 0xFFF57C00)
+    static let errorStrong = Color(hex: 0xFFD32F2F)
+
     static let white = Color(hex: 0xFFFFFFFF)
     static let black = Color(hex: 0xFF000000)
     static let grey100 = Color(hex: 0xFFF5F5F5)

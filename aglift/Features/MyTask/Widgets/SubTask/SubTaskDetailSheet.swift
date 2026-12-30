@@ -65,7 +65,7 @@ struct SubTaskDetailSheet: View {
             if !mounted { return }
             guard let localPath else {
                 ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                    backgroundColor: AppColors.error,
+                    backgroundColor: AppColors.errorStrong,
                     behavior: .floating
                 ) {
                     Text(L10n.filesOpenError).style(nil)
@@ -97,7 +97,7 @@ struct SubTaskDetailSheet: View {
         let (ok, err) = await prov.deleteSubTaskFile(taskId, subTask.id, file.id)
         if !ok && mounted {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(err ?? L10n.filesErrorDelete).style(nil)
@@ -167,7 +167,7 @@ struct SubTaskDetailSheet: View {
                             Spacer().frame(width: 12)
                             Text(sub.title)
                                 .style(TextStyle(
-                                    fontSize: 17,
+                                    fontSize: AppFontSize.heading,
                                     fontWeight: .w600,
                                     color: textColor,
                                     decoration: isComplete ? .lineThrough : nil,
@@ -183,7 +183,7 @@ struct SubTaskDetailSheet: View {
                                             .fill(AppColors.primary.withValues(alpha: 0.1))
                                     )
                                     .contentShape(Rectangle())
-                                    .onTapGesture { modal?.pop("edit") }
+                                    .pressable { modal?.pop("edit") }
                             }
                         }
 
@@ -195,7 +195,7 @@ struct SubTaskDetailSheet: View {
                             SubTaskSectionLabel(label: L10n.subTaskDescription, color: labelColor)
                             Spacer().frame(height: 8)
                             HtmlText(description, style: TextStyle(
-                                    fontSize: 14,
+                                    fontSize: AppFontSize.body,
                                     color: isDark ? Color.white.withValues(alpha: 0.75) : AppGlass.of(colorScheme).ink2,
                                     height: 1.5
                                 ))
@@ -256,7 +256,7 @@ struct SubTaskDetailSheet: View {
                                 SubTaskMiniAvatar(name: addedBy.name, size: 26)
                                 Spacer().frame(width: 10)
                                 Text(addedBy.name)
-                                    .style(TextStyle(fontSize: 13, color: textColor))
+                                    .style(TextStyle(fontSize: AppFontSize.body, color: textColor))
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer().frame(height: 20)
@@ -317,10 +317,10 @@ struct SubTaskDetailSheet: View {
                 .strokeBorder(borderColor, lineWidth: 1.8)
                 .animation(.linear(duration: 0.2), value: isComplete)
         )
-        .padding(.only(top: 3))
+        .padding(.only(top: 2))
         .subTaskOnTap(provider.isTaskLocked(taskId)
             || !AccessRules(perm: perm, entity: entityProvider).canToggleSubTask(provider.taskFor(taskId), subTask)
-            ? nil : lockedByChildren ? { subTaskShowChildrenHint() } : { toggleStatus() })
+            ? nil : lockedByChildren ? { subTaskShowChildrenHint() } : { toggleStatus() }, haptic: .light)
     }
 
     @ViewBuilder
@@ -338,7 +338,7 @@ struct SubTaskDetailSheet: View {
                 if !files.isEmpty {
                     Spacer().frame(width: 6)
                     Text("\(files.count)")
-                        .style(TextStyle(fontSize: 10, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+                        .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
                         .padding(.symmetric(horizontal: 6, vertical: 1))
                         .background(
                             RoundedRectangle(cornerRadius: 8)
@@ -351,7 +351,7 @@ struct SubTaskDetailSheet: View {
                     CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 11)
                     Spacer().frame(width: 8)
                     Text(L10n.filesUploading)
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).accentInk(AppColors.primary)))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).accentInk(AppColors.primary)))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.only(top: 6))
@@ -372,14 +372,14 @@ struct SubTaskDetailSheet: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(L10n.filesEmptySubTask)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 fontWeight: .w500,
                                 color: AppGlass.of(colorScheme).ink2
                             ))
                         Spacer().frame(height: 2)
                         Text(L10n.filesEmptySubTaskDesc)
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 color: AppGlass.of(colorScheme).ink2
                             ))
                     }
@@ -447,7 +447,7 @@ private struct SubTaskSectionLabel: View {
     var body: some View {
         Text(label)
             .style(TextStyle(
-                fontSize: 11,
+                fontSize: AppFontSize.caption,
                 fontWeight: .w700,
                 color: color,
                 letterSpacing: 0.5
@@ -466,12 +466,12 @@ private struct SubTaskDetailMemberChip: View {
             Spacer().frame(width: 6)
             Text(member.name)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: AppGlass.of(colorScheme).chipInk(AppColors.primary)
                 ))
         }
-        .padding(.fromLTRB(6, 5, 10, 5))
+        .padding(.fromLTRB(6, 4, 10, 4))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 20)
@@ -506,9 +506,9 @@ private struct SubTaskDateChip: View {
             Spacer().frame(width: 6)
             VStack(alignment: .leading, spacing: 0) {
                 Text(label)
-                    .style(TextStyle(fontSize: 10, color: color))
+                    .style(TextStyle(fontSize: AppFontSize.micro, color: color))
                 Text(value)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: color))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: color))
             }
         }
         .padding(.symmetric(horizontal: 12, vertical: 8))

@@ -22,7 +22,7 @@ struct SettlementDetailScreen: View {
                     flexibleSpace: AnyView(GlassBarBackground()),
                     title: {
                         Text(settlement?.code ?? L10n.financeSettlement)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                             .lineLimit(1)
                     },
                     leading: {
@@ -73,10 +73,10 @@ struct SettlementDetailScreen: View {
                             Spacer().frame(height: 14)
                             SettlementAdvanceCard(advance: advance)
                         }
-                        Spacer().frame(height: 22)
+                        Spacer().frame(height: 20)
                         HStack(spacing: 0) {
                             Text("\(L10n.settlementDetails) (\(provider.details.count))")
-                                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: fg))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             if settlement.isDraft {
                                 TextButtonView(
@@ -162,7 +162,7 @@ struct SettlementDetailScreen: View {
                 Icon(Icons.hourglass_top_rounded, size: 18, color: kSettlementAdvanceColor)
                 Spacer().frame(width: 10)
                 Text(L10n.settlementAwaitingApproval)
-                    .style(TextStyle(fontSize: 13.5, fontWeight: .w600, color: kSettlementAdvanceColor))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: kSettlementAdvanceColor))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
@@ -348,11 +348,13 @@ private struct SettlementBarButton: View {
                         Icon(icon, size: 18, color: fg)
                         Spacer().frame(width: 6)
                         Text(label)
-                            .style(TextStyle(fontSize: 14.5, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                             .lineLimit(1)
                     }
                 }
             }
+            // Isi samping 8, sama dengan tombol bilah di rincian pengajuan (lihat FinanceRequestBarButton).
+            .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(
                 RoundedRectangle(cornerRadius: 12)
@@ -397,19 +399,19 @@ private struct SettlementSummaryCard: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Text(L10n.settlementCreatedOn(settlementDate(settlement.createdAt)))
-                    .style(TextStyle(fontSize: 12.5, color: Color.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: Color.white))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text(settlementStatusLabel(settlement.status))
-                    .style(TextStyle(fontSize: 11.5, fontWeight: .w700, color: .white))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: .white))
                     .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
                     .background(RoundedRectangle(cornerRadius: 20).fill(Color.black.withValues(alpha: 0.18)))
             }
             Spacer().frame(height: 12)
             Text(L10n.settlementActualAmount)
-                .style(TextStyle(fontSize: 12.5, color: Color.white))
+                .style(TextStyle(fontSize: AppFontSize.small, color: Color.white))
             Spacer().frame(height: 2)
             Text(settlementMoney(actual))
-                .style(TextStyle(fontSize: 26, fontWeight: .w800, color: .white))
+                .style(TextStyle(fontSize: AppFontSize.hero, fontWeight: .w800, color: .white))
             if let advance, let diff, let diffLabel {
                 Spacer().frame(height: 14)
                 Rectangle().fill(Color.white.withValues(alpha: 0.18)).frame(height: 1)
@@ -423,10 +425,10 @@ private struct SettlementSummaryCard: View {
             if settlement.copyReff != nil {
                 Spacer().frame(height: 10)
                 Text(L10n.settlementCopiedFrom)
-                    .style(TextStyle(fontSize: 12, color: Color.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: Color.white))
             }
         }
-        .padding(EdgeInsets.fromLTRB(18, 16, 18, 16))
+        .padding(EdgeInsets.fromLTRB(16, 16, 16, 16))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 18)
@@ -445,10 +447,10 @@ private struct SettlementSummaryRow: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 13.5, color: color))
+                .style(TextStyle(fontSize: AppFontSize.body, color: color))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(value)
-                .style(TextStyle(fontSize: 14, fontWeight: bold ? .w800 : .w600, color: color))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: bold ? .w800 : .w600, color: color))
         }
     }
 }
@@ -469,17 +471,17 @@ private struct SettlementAdvanceCard: View {
             Spacer().frame(width: 12)
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.settlementAdvance.uppercased())
-                    .style(TextStyle(fontSize: 10.5, fontWeight: .w700, color: muted, letterSpacing: 0.8))
-                Spacer().frame(height: 3)
+                    .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: muted, letterSpacing: 0.8))
+                Spacer().frame(height: 2)
                 Text(advance.itemName.isEmpty ? advance.code : advance.itemName)
-                    .style(TextStyle(fontSize: 14.5, fontWeight: .w700, color: fg))
-                Spacer().frame(height: 3)
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
+                Spacer().frame(height: 2)
                 Text("\(advance.code) · \(settlementDate(advance.purchaseDate))")
-                    .style(TextStyle(fontSize: 12, color: muted))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                 if let description = advance.description, !description.isEmpty {
                     Spacer().frame(height: 6)
                     Text(description)
-                        .style(TextStyle(fontSize: 12.5, color: muted, height: 1.35))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: muted, height: 1.35))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -494,16 +496,16 @@ private struct SettlementNoDetails: View {
 
     var body: some View {
         let isDark = colorScheme == .dark
-        GlassSurface(padding: EdgeInsets.symmetric(horizontal: 16, vertical: 22), borderRadius: .circular(14)) {
+        GlassSurface(padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20), borderRadius: .circular(14)) {
         VStack(spacing: 0) {
             Icon(Icons.receipt_long_rounded, size: 28, color: kSettlementAccent.withValues(alpha: 0.8))
             Spacer().frame(height: 8)
             Text(L10n.settlementNoDetails)
-                .style(TextStyle(fontSize: 14, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
             if isDraft {
                 Spacer().frame(height: 4)
                 Text(L10n.settlementNoDetailsHint)
-                    .style(TextStyle(fontSize: 12.5, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white54 : AppColors.textSecondary))
                     .multilineTextAlignment(.center)
             }
         }
@@ -546,18 +548,18 @@ private struct SettlementDetailTile: View {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .top, spacing: 0) {
                             Text(detail.remarks)
-                                .style(TextStyle(fontSize: 14, fontWeight: .w600, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: fg))
                                 .lineLimit(2)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer().frame(width: 8)
                             Text(settlementMoney(detail.amount))
-                                .style(TextStyle(fontSize: 13.5, fontWeight: .w700, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                                 .lineLimit(1)
                                 .fixedSize(horizontal: true, vertical: false)
                         }
                         Spacer().frame(height: hasActions ? 6 : 3)
                         Text(subtitle)
-                            .style(TextStyle(fontSize: 12, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                             .lineLimit(1)
                             .padding(.trailing, hasActions ? CGFloat(actionCount) * 48 - 14 : 0)
                     }

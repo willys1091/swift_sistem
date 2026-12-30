@@ -203,7 +203,7 @@ struct ProjectFormScreen: View {
         }
         ScaffoldMessenger.shared.showSnackBar(
             SnackBar(
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColors.successStrong,
                 behavior: .floating,
                 margin: EdgeInsets.all(16),
                 radius: 12
@@ -293,7 +293,7 @@ struct ProjectFormScreen: View {
                     flexibleSpace: AnyView(GlassBarBackground()),
                     title: {
                         Text(isEdit ? L10n.projectEdit : L10n.projectCreate)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                     },
                     leading: {
                         IconButtonView(
@@ -456,7 +456,7 @@ private struct StepInfo: View {
                     InputField(
                         text: $nameCtrl,
                         decoration: formInputDecoration(hintText: L10n.projectNameHint, horizontal: 14, isDark: isDark),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         textCapitalization: .words,
                         cursorColor: formCursorColor(isDark)
                     )
@@ -470,7 +470,7 @@ private struct StepInfo: View {
                     InputField(
                         text: $codeCtrl,
                         decoration: formInputDecoration(hintText: L10n.projectCodeHint, horizontal: 14, isDark: isDark),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         textCapitalization: .characters,
                         cursorColor: formCursorColor(isDark)
                     )
@@ -504,7 +504,7 @@ private struct StepInfo: View {
                     FieldLabel(label: L10n.projectDeadlineLabel, isDark: isDark)
                     Spacer(minLength: 0)
                     Text(L10n.projectNoDeadline)
-                        .style(TextStyle(fontSize: 12, color: isDark ? Colors.white60 : AppColors.textSecondary))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white60 : AppColors.textSecondary))
                     Spacer().frame(width: 4)
                     FormMaterialSwitch(
                         value: withoutDeadline,
@@ -533,7 +533,7 @@ private struct StepInfo: View {
                     InputField(
                         text: $summaryCtrl,
                         decoration: formInputDecoration(hintText: L10n.projectSummaryHint, horizontal: 14, isDark: isDark, multiline: true),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         textCapitalization: .sentences,
                         maxLines: 3,
                         minLines: 2,
@@ -549,7 +549,7 @@ private struct StepInfo: View {
                     InputField(
                         text: $notesCtrl,
                         decoration: formInputDecoration(hintText: L10n.projectNoteHint, horizontal: 14, isDark: isDark, multiline: true),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         textCapitalization: .sentences,
                         maxLines: 3,
                         minLines: 2,
@@ -598,7 +598,7 @@ private struct StepBudget: View {
                                     isDark: isDark,
                                     prefixIcon: Icons.payments_outlined
                                 ),
-                                style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                                style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                                 keyboardType: .numberWithOptions,
                                 cursorColor: formCursorColor(isDark)
                             )
@@ -613,7 +613,7 @@ private struct StepBudget: View {
                             InputField(
                                 text: $currencyCtrl,
                                 decoration: formInputDecoration(hintText: "IDR", horizontal: 14, isDark: isDark),
-                                style: TextStyle(fontSize: 14, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary),
+                                style: TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary),
                                 textCapitalization: .characters,
                                 maxLength: 3,
                                 cursorColor: formCursorColor(isDark)
@@ -637,14 +637,14 @@ private struct StepBudget: View {
                             prefixIcon: Icons.schedule_rounded,
                             suffix: AnyView(
                                 Text(L10n.hoursUnit)
-                                    .style(TextStyle.bodyLarge.copyWith(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                                    .style(TextStyle.bodyLarge.copyWith(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                                     .opacity(hoursSuffixVisible ? 1 : 0)
                                     .animation(.timingCurve(0.4, 0.0, 0.2, 1.0, duration: 0.167), value: hoursSuffixVisible)
                                     .padding(.trailing, 8)
                                     .allowsHitTesting(hoursSuffixVisible)
                             )
                         ),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         keyboardType: .numberWithOptions,
                         cursorColor: formCursorColor(isDark),
                         focus: $hoursFocused
@@ -657,7 +657,7 @@ private struct StepBudget: View {
                     Icon(Icons.info_outline_rounded, size: 15, color: AppColors.info)
                     Spacer().frame(width: 8)
                     Text(L10n.projectBudgetOptionalHint(L10n.skip))
-                        .style(TextStyle(fontSize: 12, color: AppColors.info))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppColors.info))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(EdgeInsets.all(12))
@@ -712,7 +712,7 @@ private struct StepMembers: View {
                             isDark: isDark,
                             prefixIcon: Icons.search_rounded
                         ),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         cursorColor: formCursorColor(isDark),
                         onChanged: onQueryChanged
                     )
@@ -740,7 +740,7 @@ private struct StepMembers: View {
             Group {
                 if !canAdd {
                     Text(L10n.accessDenied)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if provider.isLoadingAvailable {
@@ -748,7 +748,7 @@ private struct StepMembers: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if available.isEmpty {
                     Text(query.isEmpty ? L10n.subTaskNoMembers : L10n.editTaskMembersUserNotFound)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ScrollView(.vertical, showsIndicators: false) {
@@ -785,14 +785,14 @@ private struct MemberChip: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(name)
-                .style(TextStyle.labelLarge.copyWith(fontSize: 12, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+                .style(TextStyle.labelLarge.copyWith(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
                 .lineLimit(1)
                 .fixedSize()
                 .padding(.horizontal, 8)
             Icon(Icons.close_rounded, size: 14, color: AppGlass.of(colorScheme).chipInk(AppColors.primary))
                 .frame(width: 32, height: 28)
                 .contentShape(Rectangle())
-                .onTapGesture(perform: onDeleted)
+                .pressable(action: onDeleted)
         }
         .frame(height: 28)
         .background(RoundedRectangle(cornerRadius: 8).fill(AppColors.primary.withValues(alpha: 0.1)))
@@ -810,7 +810,7 @@ private struct MemberTile: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(formMemberInitials(member.name))
-                .style(TextStyle(fontSize: 14, fontWeight: .w700, color: isSelected ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isSelected ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
                 .frame(width: 36, height: 36)
                 .background(
                     Circle().fill(
@@ -825,13 +825,13 @@ private struct MemberTile: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(member.name)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w600,
                         color: isSelected ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : (isDark ? Colors.white : AppColors.textPrimary)
                     ))
                 if let email = member.email {
                     Text(email)
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -859,7 +859,7 @@ private struct MemberTile: View {
                 .animation(.linear(duration: 0.2), value: isSelected)
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(action: onTap)
     }
 }
 
@@ -945,10 +945,10 @@ private struct StepCircle: View {
                 content.modifier(AnimatedSquareFrame(side: isActive ? 50 : 34))
             }
 
-            Spacer().frame(height: 5)
+            Spacer().frame(height: 4)
             Text(stepLabel(index))
                 .style(TextStyle(
-                    fontSize: 10,
+                    fontSize: AppFontSize.micro,
                     fontWeight: index == current ? .w700 : .w400,
                     color: index == current
                         ? AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)
@@ -957,7 +957,7 @@ private struct StepCircle: View {
                 .fixedSize()
             if meta.skippable {
                 Text("(\(L10n.optional.lowercased()))")
-                    .style(TextStyle(fontSize: 9, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.micro, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .fixedSize()
             }
         }
@@ -993,7 +993,7 @@ private struct StepLine: View {
         }
         .animation(.linear(duration: 0.35), value: filled)
         .frame(height: 2)
-        .padding(.bottom, 18)
+        .padding(.bottom, 16)
     }
 }
 
@@ -1019,7 +1019,7 @@ private struct BottomNav: View {
                 ) {
                     Icon(Icons.arrow_back_ios_new_rounded, size: 13)
                 } label: {
-                    Text(L10n.back).style(TextStyle(fontSize: 13))
+                    Text(L10n.back).style(TextStyle(fontSize: AppFontSize.body))
                 }
             } else {
                 Spacer().frame(width: 4)
@@ -1036,7 +1036,7 @@ private struct BottomNav: View {
                     onPressed: onSkip
                 ) {
                     Text(L10n.skip)
-                        .style(TextStyle(fontSize: 13, fontWeight: .w500))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500))
                         .frame(minWidth: 40)
                 }
                 .frame(minHeight: 48)
@@ -1066,7 +1066,7 @@ private struct BottomNav: View {
                                 ? (isUpdate ? L10n.updateAndContinue : L10n.createAndContinue)
                                 : L10n.next
                 )
-                .style(TextStyle(fontSize: 14, fontWeight: .w600))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
             }
         }
         .padding(EdgeInsets.fromLTRB(16, 12, 16, 12))
@@ -1133,7 +1133,7 @@ private struct FormFilledIconButton<IconContent: View, Label: View>: View {
             }
             .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: fg))
             .iconTheme(color: fg, size: 18)
-            .padding(EdgeInsets.symmetric(horizontal: 18, vertical: 12))
+            .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 12))
             .frame(minWidth: 64, minHeight: 40)
             .background(
                 RoundedRectangle(cornerRadius: 12)
@@ -1174,10 +1174,10 @@ private struct StepTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title)
-                .style(TextStyle(fontSize: 16, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
             Spacer().frame(height: 4)
             Text(subtitle)
-                .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
         }
     }
 }
@@ -1188,7 +1188,7 @@ private struct FieldLabel: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 13, fontWeight: .w600, color: isDark ? Colors.white70 : AppColors.textSecondary))
+            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white70 : AppColors.textSecondary))
     }
 }
 
@@ -1221,12 +1221,12 @@ private struct DateBtn: View {
             Spacer().frame(width: 8)
             Text(text)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     color: hasValue ? (isDark ? Colors.white : AppColors.textPrimary) : AppGlass.of(isDark ? .dark : .light).ink2
                 ))
             Spacer(minLength: 0)
         }
-        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 12)
@@ -1241,7 +1241,7 @@ private struct DateBtn: View {
                 )
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(action: onTap)
     }
 }
 
@@ -1258,9 +1258,9 @@ private struct TimeBtn: View {
             Icon(Icons.access_time_rounded, size: 15, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary))
             Spacer().frame(width: 6)
             Text(label)
-                .style(TextStyle(fontSize: 13, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+        .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 12)
@@ -1268,7 +1268,7 @@ private struct TimeBtn: View {
                 .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(AppColors.primary.withValues(alpha: 0.4), lineWidth: 1))
         )
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(action: onTap)
     }
 }
 
@@ -1280,7 +1280,7 @@ private struct ErrorBanner: View {
             Icon(Icons.error_outline_rounded, size: 16, color: AppColors.error)
             Spacer().frame(width: 8)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppColors.error))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.error))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(EdgeInsets.all(12))
@@ -1361,10 +1361,10 @@ private func formInputDecoration(
     suffix: AnyView? = nil
 ) -> InputDecoration {
     let scheme = isDark ? MaterialScheme.dark : MaterialScheme.light
-    let vertical: CGFloat = 13
+    let vertical: CGFloat = 12
     return InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
+        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
         prefixIcon: prefixIcon.map { AnyView(Icon($0, size: 18, color: AppGlass.of(isDark ? .dark : .light).ink2)) },
         suffixIcon: suffix,
         filled: true,

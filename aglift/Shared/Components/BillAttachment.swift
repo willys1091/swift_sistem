@@ -70,7 +70,7 @@ private struct BillSourceSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, 14)
             Text(L10n.financeBillAdd)
-                .style(TextStyle(fontSize: 18, fontWeight: .w800, color: isDark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: isDark ? Colors.white : AppColors.textPrimary))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Spacer().frame(height: 16)
             BillSourceOption(
@@ -116,10 +116,10 @@ private struct BillSourceOption: View {
                 Spacer().frame(width: 14)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(label)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
                     Spacer().frame(height: 2)
                     Text(subtitle)
-                        .style(TextStyle(fontSize: 12, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white54 : AppColors.textSecondary))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Icon(Icons.chevron_right_rounded, color: isDark ? Colors.white38 : AppColors.textDisabled)
@@ -267,7 +267,7 @@ struct BillAttachmentField: View {
 
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 12.5, fontWeight: .w600, color: isDark ? Colors.white60 : AppColors.textSecondary))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: isDark ? Colors.white60 : AppColors.textSecondary))
             Spacer().frame(height: 6)
             InkWell(radius: 12, onTap: onTap) {
                 HStack(spacing: 0) {
@@ -280,11 +280,11 @@ struct BillAttachmentField: View {
                     Spacer().frame(width: 12)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(state.title)
-                            .style(TextStyle(fontSize: 14, fontWeight: .w600, color: state.hasFile ? fg : AppGlass.of(colorScheme).textInk(accent)))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: state.hasFile ? fg : AppGlass.of(colorScheme).textInk(accent)))
                             .lineLimit(1)
                         Spacer().frame(height: 2)
                         Text(state.subtitle)
-                            .style(TextStyle(fontSize: 12, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                             .lineLimit(2)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -334,11 +334,11 @@ struct BillAttachmentField: View {
             }
             if let error {
                 Text(error)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).sheetAccentInk(AppColors.error)))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).sheetAccentInk(AppColors.error)))
                     .padding(EdgeInsets.fromLTRB(12, 6, 12, 0))
             } else if removedNotice && picked == nil {
                 Text(L10n.financeBillRemovedNotice)
-                    .style(TextStyle(fontSize: 12, color: muted))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                     .padding(EdgeInsets.fromLTRB(12, 6, 12, 0))
             }
         }
@@ -360,7 +360,7 @@ struct BillAttachmentTile: View {
         let color = AppGlass.of(colorScheme).accentInk(billColor(ext, accent))
         // Kartu kaca yang sama dengan kartu lain di layar detail (dulu kotak pekat).
         // Padding 15 = 14 + garis tepi 1 yang dulu, supaya ukuran kartunya tetap.
-        GlassSurface(padding: EdgeInsets.all(15), borderRadius: .circular(14), onTap: { Task { await openBillUrl(url) } }) {
+        GlassSurface(padding: EdgeInsets.all(14), borderRadius: .circular(14), onTap: { Task { await openBillUrl(url) } }) {
             HStack(spacing: 0) {
                 Icon(billIcon(ext), size: 21, color: color)
                     .frame(width: 40, height: 40)
@@ -368,14 +368,14 @@ struct BillAttachmentTile: View {
                 Spacer().frame(width: 12)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(L10n.financeBill.uppercased())
-                        .style(TextStyle(fontSize: 10.5, fontWeight: .w700, color: muted, letterSpacing: 0.8))
-                    Spacer().frame(height: 3)
+                        .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: muted, letterSpacing: 0.8))
+                    Spacer().frame(height: 2)
                     Text(L10n.financeBillView)
-                        .style(TextStyle(fontSize: 14.5, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                     if !ext.isEmpty {
                         Spacer().frame(height: 2)
                         Text(ext.uppercased())
-                            .style(TextStyle(fontSize: 12, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

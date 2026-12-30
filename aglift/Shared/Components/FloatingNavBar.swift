@@ -219,7 +219,7 @@ private struct NavIcon: View {
                     .overlay(alignment: .topTrailing) {
                         if badge > 0 {
                             Text(badge > 99 ? "99+" : "\(badge)")
-                                .style(TextStyle(fontSize: 9, fontWeight: .w700, color: .white, letterSpacing: 0, height: 1.2))
+                                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: .white, letterSpacing: 0, height: 1.2))
                                 .padding(.horizontal, 4)
                                 .padding(.vertical, 1)
                                 .padding(1.2)

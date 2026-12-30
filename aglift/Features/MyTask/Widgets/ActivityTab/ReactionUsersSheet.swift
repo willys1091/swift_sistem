@@ -52,7 +52,7 @@ struct ActivityReactionUsersSheet: View {
                 Spacer().frame(width: 10)
                 Text(isLike ? L10n.reactionLikedByCount(count) : L10n.reactionDislikedByCount(count))
                     .style(TextStyle(
-                        fontSize: 15,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? Colors.white : AppColors.textPrimary
                     ))
@@ -73,19 +73,19 @@ struct ActivityReactionUsersSheet: View {
             } else if error {
                 Text(L10n.reactionLoadFailed)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Color.white.withValues(alpha: 0.4) : AppGlass.of(colorScheme).ink2,
                         decoration: .underline
                     ))
                     .multilineTextAlignment(.center)
                     .contentShape(Rectangle())
-                    .onTapGesture { Task { await fetch() } }
+                    .pressable { Task { await fetch() } }
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.symmetric(vertical: 24))
             } else if users.isEmpty {
                 Text(L10n.reactionNoReactions)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Color.white.withValues(alpha: 0.4) : AppGlass.of(colorScheme).ink2
                     ))
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -106,7 +106,7 @@ struct ActivityReactionUsersSheet: View {
                                     Spacer().frame(width: 12)
                                     Text(name)
                                         .style(TextStyle(
-                                            fontSize: 14,
+                                            fontSize: AppFontSize.body,
                                             fontWeight: .w500,
                                             color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary
                                         ))

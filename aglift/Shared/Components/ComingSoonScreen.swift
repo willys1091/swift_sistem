@@ -29,10 +29,10 @@ struct ComingSoonScreen: View {
                         )
                     Spacer().frame(height: 16)
                     Text(L10n.financeModuleComingSoon)
-                        .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                     Spacer().frame(height: 6)
                     Text(message)
-                        .style(TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.5))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.textSecondary, height: 1.5))
                         .multilineTextAlignment(.center)
                 }
                 .padding(.all(40))

@@ -73,7 +73,7 @@ private struct AppEnvironmentModifier: ViewModifier {
             .environment(deps.notification)
             .environment(deps.router)
             .environment(\.locale, Locale(identifier: deps.locale.languageCode == "en" ? "en_US" : "id_ID"))
-            .font(AppFont.inter(14))
+            .font(AppFont.inter(AppFontSize.body))
     }
 }
 

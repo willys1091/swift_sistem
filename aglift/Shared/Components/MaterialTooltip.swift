@@ -150,7 +150,7 @@ private struct TooltipBubble: View {
                 return normalized - size.width / 2
             }()
             Text(message)
-                .style(TextStyle.bodyMedium.copyWith(fontSize: 14, color: isDark ? Colors.black : Colors.white))
+                .style(TextStyle.bodyMedium.copyWith(fontSize: AppFontSize.body, color: isDark ? Colors.black : Colors.white))
                 .padding(.symmetric(horizontal: 16, vertical: 4))
                 .frame(minHeight: 32)
                 .background(

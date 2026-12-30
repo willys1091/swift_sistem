@@ -49,7 +49,7 @@ struct FaqScreen: View {
                             enabledBorder: .outline(radius: 12, color: borderColor, width: 1),
                             isDense: true
                         ),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         textInputAction: .search,
                         onChanged: { v in query = v.trimmingCharacters(in: .whitespacesAndNewlines) }
                     )
@@ -100,7 +100,7 @@ private struct FaqCard: View {
                 Spacer().frame(width: 12)
                 Text(entry.question)
                     .style(TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w600,
                         color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary,
                         height: 1.35
@@ -116,19 +116,19 @@ private struct FaqCard: View {
             }
             .padding(EdgeInsets.fromLTRB(14, 12, 12, 12))
             .contentShape(Rectangle())
-            .onTapGesture(perform: onTap)
+            .pressable(action: onTap)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { onTap() }
             FaqAnimatedSize(animation: .easeInOutCubic(0.32)) {
                 if expanded {
                     HtmlText(entry.answer, style: TextStyle(
-                        fontSize: 13.5,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Color.white.withValues(alpha: 0.7) : AppColors.textSecondary,
                         height: 1.55
                     ))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(EdgeInsets.fromLTRB(58, 0, 16, 14))
+                    .padding(EdgeInsets.fromLTRB(56, 0, 16, 14))
                 }
             }
         }
@@ -178,7 +178,7 @@ private struct FaqEmptyResult: View {
             Icon(Icons.search_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 12)
             Text(message)
-                .style(TextStyle(fontSize: 14, color: AppColors.textSecondary))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.textSecondary))
                 .multilineTextAlignment(.center)
         }
         .padding(40)

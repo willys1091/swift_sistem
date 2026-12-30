@@ -8,9 +8,9 @@ enum CustomSnackbar {
     static func show(message: String, type: SnackbarType = .info, duration: Double = 3) {
         let (color, icon): (Color, IconData) = {
             switch type {
-            case .success: return (Colors.green700, Icons.check_circle_rounded)
-            case .error: return (Colors.red700, Icons.error_rounded)
-            case .warning: return (Colors.orange700, Icons.warning_rounded)
+            case .success: return (AppColors.successStrong, Icons.check_circle_rounded)
+            case .error: return (AppColors.errorStrong, Icons.error_rounded)
+            case .warning: return (AppColors.warningStrong, Icons.warning_rounded)
             case .info: return (AppColors.primary, Icons.info_rounded)
             }
         }()

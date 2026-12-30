@@ -31,7 +31,7 @@ final class ConnectivityMonitor {
         isOffline = offline
         if !canShowSnackbar { return }
         ScaffoldMessenger.shared.clearSnackBars()
-        ScaffoldMessenger.shared.showSnackBar(SnackBar(backgroundColor: offline ? Colors.red700 : Colors.green700, duration: offline ? 10 : 3) {
+        ScaffoldMessenger.shared.showSnackBar(SnackBar(backgroundColor: offline ? AppColors.errorStrong : AppColors.successStrong, duration: offline ? 10 : 3) {
             HStack(spacing: 12) {
                 Icon(offline ? Icons.wifi_off_rounded : Icons.wifi_rounded, size: 20, color: .white)
                 Text(offline ? L10n.noInternetSnackbar : L10n.internetRestored)

@@ -285,7 +285,7 @@ struct MyTaskScreen: View {
                     Color.clear.frame(width: 0, height: 0)
                 } else {
                     Text(L10n.tasksDisplayed(provider.total))
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -447,10 +447,10 @@ private struct SectionHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title.uppercased())
-                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(colorScheme).sheetAccentInk(color), letterSpacing: 0.8))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(colorScheme).sheetAccentInk(color), letterSpacing: 0.8))
             Spacer().frame(width: 8)
             Text("\(count)")
-                .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).sheetChipInk(color)))
+                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).sheetChipInk(color)))
                 .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 1))
                 .background(RoundedRectangle(cornerRadius: 20).fill(color.withValues(alpha: colorScheme == .dark ? 0.12 : 0.08)))
             Spacer().frame(width: 10)
@@ -473,14 +473,14 @@ private struct TitleSection: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(L10n.myTask)
                 .style(TextStyle(
-                    fontSize: 22,
+                    fontSize: AppFontSize.display,
                     fontWeight: .w700,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
             if provider.total > 0 {
                 Spacer().frame(height: 2)
                 Text(L10n.tasksFound(provider.total))
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -505,7 +505,7 @@ private struct SqBtn: View {
                 lineWidth: 1
             ))
             .contentShape(Rectangle())
-            .onTapGesture { onTap() }
+            .pressable { onTap() }
     }
 }
 
@@ -538,14 +538,14 @@ private struct FilterBtn: View {
             ))
             if count > 0 {
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 9, fontWeight: .w800, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w800, color: Colors.white))
                     .frame(width: 17, height: 17)
                     .background(Circle().fill(AppColors.primary))
                     .offset(x: 5, y: -5)
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -637,9 +637,9 @@ private struct ActiveFilterPills: View {
         let shape = RoundedRectangle(cornerRadius: 16)
         return HStack(spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
                 .fixedSize()
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Icon(Icons.close_rounded, size: 13, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary))
         }
         .padding(.horizontal, 10 + 1)
@@ -647,7 +647,7 @@ private struct ActiveFilterPills: View {
         .background(shape.fill(AppColors.primary.withValues(alpha: isDark ? 0.18 : 0.08)))
         .overlay(shape.strokeBorder(AppColors.primary.withValues(alpha: 0.3), lineWidth: 1))
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -662,7 +662,8 @@ private struct StatusFilter: View {
     @State private var scrollPosition = ScrollPosition(edge: .leading)
 
     var body: some View {
-        let fontSize = 13.0 - (2.0 * compactFactor)
+        // Label cip kolom: badan (14) saat lapang, mengecil ke keterangan (11) saat kepala dipadatkan.
+        let fontSize = AppFontSize.body - ((AppFontSize.body - AppFontSize.caption) * compactFactor)
         let iconSize = 14.0 - (2.0 * compactFactor)
         let hPad = 14.0 - (4.0 * compactFactor)
 
@@ -734,15 +735,15 @@ private struct StatusFilter: View {
                 ))
                 .fixedSize()
             if let count {
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text("\(count)")
                     .style(TextStyle(
-                        fontSize: 9,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w700,
                         color: isActive ? Colors.white : activeColor
                     ))
                     .fixedSize()
-                    .padding(EdgeInsets.symmetric(horizontal: 5, vertical: 1))
+                    .padding(EdgeInsets.symmetric(horizontal: 4, vertical: 1))
                     .background(RoundedRectangle(cornerRadius: 8).fill(
                         isActive ? Color.white.withValues(alpha: 0.25) : activeColor.withValues(alpha: 0.12)
                     ))
@@ -769,7 +770,7 @@ private struct StatusFilter: View {
                 ))
         }
         .contentShape(Rectangle())
-        .onTapGesture { onSelect(value) }
+        .pressable(haptic: .selection) { onSelect(value) }
     }
 }
 
@@ -868,14 +869,14 @@ private struct StickyToolbar: View {
                     text: $searchText,
                     decoration: InputDecoration(
                         hintText: L10n.searchTask,
-                        hintStyle: TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                        hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
                         filled: false,
                         contentPadding: EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: searchText.isEmpty ? 4 : 0),
                         border: InputBorder.none,
                         isDense: true
                     ),
                     style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Colors.white : AppColors.textPrimary
                     ),
                     focus: $searchFocused,
@@ -920,10 +921,10 @@ private struct EmptyState: View {
                 .background(Circle().fill(AppColors.primary.withValues(alpha: 0.08)))
             Spacer().frame(height: 16)
             Text(hasFilter ? L10n.noResultsFound : L10n.noTasksYet)
-                .style(TextStyle(fontSize: 16, fontWeight: .w600, color: colorScheme == .dark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: colorScheme == .dark ? Colors.white : AppColors.textPrimary))
             Spacer().frame(height: 6)
             Text(hasFilter ? L10n.noResultsFilterSubtitle : L10n.noTasksYetSubtitle)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2, height: 1.5))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 20)
             if hasFilter {
@@ -944,7 +945,7 @@ private struct EmptyState: View {
                     Icon(Icons.add_rounded, size: 18, color: Colors.white)
                     Spacer().frame(width: 8)
                     Text(L10n.createNewTask)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w600, color: Colors.white))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: Colors.white))
                 }
                 .padding(EdgeInsets.symmetric(horizontal: 24, vertical: 12))
                 .background(
@@ -961,7 +962,7 @@ private struct EmptyState: View {
                         )
                 )
                 .contentShape(Rectangle())
-                .onTapGesture { onCreateTask() }
+                .pressable { onCreateTask() }
             }
         }
         .padding(.all(40))
@@ -979,7 +980,7 @@ private struct ErrorState: View {
             Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 20)
             TextButtonView(

@@ -133,7 +133,7 @@ struct SubTaskFileItem: View {
                     }
                     Text(file.displayName)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w500,
                             color: file.isQueued
                                 ? AppColors.textDisabled
@@ -166,7 +166,7 @@ struct SubTaskFileItem: View {
                 if let meta = subTaskFileMeta(file) {
                     Spacer().frame(height: 2)
                     Text(meta)
-                        .style(TextStyle(fontSize: 11, color: glass.ink2))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: glass.ink2))
                         .lineLimit(1)
                 }
             }
@@ -256,7 +256,7 @@ struct SubTaskFileCard: View {
                 }
                 Text(file.displayName)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w500,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
@@ -274,7 +274,7 @@ struct SubTaskFileCard: View {
             .padding(.fromLTRB(10, 8, 6, 4))
             if let meta = subTaskFileMeta(file) {
                 Text(meta)
-                    .style(TextStyle(fontSize: 11, color: glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.caption, color: glass.ink2))
                     .lineLimit(1)
                     .padding(.fromLTRB(10, 0, 10, 8))
             }
@@ -301,8 +301,8 @@ struct SubTaskExtBadge: View {
 
     var body: some View {
         Text(ext.count > 4 ? String(ext.prefix(4)) : ext)
-            .style(TextStyle(fontSize: 9, fontWeight: .w800, color: AppGlass.of(colorScheme).chipInk(color), letterSpacing: 0.3))
-            .padding(.symmetric(horizontal: 5, vertical: 2))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w800, color: AppGlass.of(colorScheme).chipInk(color), letterSpacing: 0.3))
+            .padding(.symmetric(horizontal: 4, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 4).fill(color.withValues(alpha: 0.12)))
     }
 }
@@ -314,8 +314,8 @@ struct SubTaskStBadge: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 9, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
-            .padding(.symmetric(horizontal: 5, vertical: 2))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
+            .padding(.symmetric(horizontal: 4, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 5).fill(color.withValues(alpha: 0.12)))
             .padding(.only(left: 6))
     }
@@ -357,15 +357,14 @@ struct SubTaskFileChip: View {
             Spacer().frame(width: 4)
             SubTaskMaxWidthLayout(maxWidth: 110) {
                 Text(name)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w500, color: ink))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: ink))
                     .lineLimit(1)
             }
             Spacer().frame(width: 2)
             Icon(Icons.close_rounded, size: 14, color: ink.withValues(alpha: 0.7))
-                .contentShape(Rectangle())
-                .onTapGesture { onRemove() }
+                .tapZone { onRemove() }
         }
-        .padding(.fromLTRB(8, 5, 4, 5))
+        .padding(.fromLTRB(8, 4, 4, 4))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 20)
@@ -443,11 +442,11 @@ struct SubTaskAddFileSheet: View {
                     .frame(maxWidth: .infinity)
                 Spacer().frame(height: 16)
                 Text(L10n.filesAddFile)
-                    .style(TextStyle(fontSize: 15, fontWeight: .w700, color: textColor))
+                    .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: textColor))
                 Spacer().frame(height: 20)
                 if let error {
                     Text(error)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.all(12))
                         .background(
@@ -461,7 +460,7 @@ struct SubTaskAddFileSheet: View {
                         CircularProgressIndicator(color: AppColors.primary)
                         Spacer().frame(height: 12)
                         Text(L10n.filesUploading)
-                            .style(TextStyle(fontSize: 13, color: subColor))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: subColor))
                     }
                     .padding(.symmetric(vertical: 20))
                     .frame(maxWidth: .infinity)
@@ -510,14 +509,14 @@ struct SubTaskPickOption: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
                     Spacer().frame(height: 2)
                     Text(subtitle)
                         .style(TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.small,
                             color: AppGlass.of(colorScheme).ink2
                         ))
                 }

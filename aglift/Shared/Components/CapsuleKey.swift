@@ -91,13 +91,13 @@ struct CapsuleKey: View {
             HStack(spacing: 0) {
                 if let lead {
                     lead
-                    Spacer().frame(width: 7)
+                    Spacer().frame(width: 6)
                 }
                 Text(label ?? "")
-                    .style(TextStyle(fontSize: compact ? 12.5 : 13.5, fontWeight: .w600, color: colors.ink, height: 1.25))
+                    .style(TextStyle(fontSize: compact ? AppFontSize.small : AppFontSize.body, fontWeight: .w600, color: colors.ink, height: 1.25))
                     .lineLimit(1)
                 if let trailingIcon {
-                    Spacer().frame(width: 3)
+                    Spacer().frame(width: 2)
                     Icon(trailingIcon, size: iconSize - 2, color: colors.ink.withValues(alpha: 0.6))
                 }
             }

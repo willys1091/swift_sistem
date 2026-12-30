@@ -17,11 +17,11 @@ struct CompletedBar: View {
                 Icon(Icons.check_circle_rounded, size: 17, color: isDark ? Color(hex: 0xFF34D399) : Color(hex: 0xFF059669))
                 Spacer().frame(width: 8)
                 Text(title)
-                    .style(fontSize: 13, fontWeight: .w600, color: glass.ink)
+                    .style(fontSize: AppFontSize.body, fontWeight: .w600, color: glass.ink)
             }
             .padding(.vertical, 4)
             Text(note)
-                .style(TextStyle(fontSize: 13, color: glass.ink2, height: 1.35))
+                .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2, height: 1.35))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.trailing, 8)
             if let actionLabel {

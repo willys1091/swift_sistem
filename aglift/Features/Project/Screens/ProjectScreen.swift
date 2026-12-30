@@ -88,12 +88,12 @@ struct ProjectScreen: View {
                         text: $searchText,
                         decoration: InputDecoration(
                             hintText: L10n.searchProject,
-                            hintStyle: TextStyle(fontSize: 15, color: AppGlass.of(colorScheme).ink2),
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                             border: InputBorder.none,
                             enabledBorder: .outline(radius: 12, color: scheme.inputBorder, width: 1),
                             focusedBorder: .outline(radius: 12, color: isDark ? AppColors.primaryLight : AppColors.primary, width: 1.5)
                         ),
-                        style: TextStyle(fontSize: 15, color: isDark ? .white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary),
                         autofocus: true,
                         onChanged: { v in onSearchChanged(v) }
                     )
@@ -101,7 +101,7 @@ struct ProjectScreen: View {
                     .padding(.trailing, 16)
                 } else {
                     Text(L10n.projects)
-                        .style(TextStyle(fontSize: 17, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                        .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                 }
             },
             leading: {
@@ -168,7 +168,7 @@ private struct FilterButton: View {
                 .overlay(alignment: .topTrailing) {
                     if count > 0 {
                         Text(String(count))
-                            .style(TextStyle(fontSize: 9, fontWeight: .w800, color: .white))
+                            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w800, color: .white))
                             .frame(width: 16, height: 16)
                             .background(Circle().fill(AppColors.primary))
                             .offset(x: 6, y: -5)
@@ -218,7 +218,7 @@ private struct ProjectListBody: View {
                         VStack(alignment: .leading, spacing: 0) {
                             ActiveFilterPills(filter: provider.filter, isDark: isDark)
                             Text(L10n.projectCount(provider.total))
-                                .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                                 .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 8))
                         }
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
@@ -356,11 +356,11 @@ private struct ActiveFilterPills: View {
     private func pill(label: String, onRemove: @escaping () -> Void) -> some View {
         HStack(spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
-            Spacer().frame(width: 5)
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
+            Spacer().frame(width: 4)
             Icon(Icons.close_rounded, size: 13, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 11, vertical: 6))
+        .padding(EdgeInsets.symmetric(horizontal: 10 + 1, vertical: 4 + 1))
         .background(
             ZStack {
                 RoundedRectangle(cornerRadius: 16)
@@ -371,7 +371,7 @@ private struct ActiveFilterPills: View {
         )
         .frame(maxHeight: .infinity)
         .contentShape(Rectangle())
-        .onTapGesture(perform: onRemove)
+        .pressable(action: onRemove)
     }
 }
 
@@ -478,13 +478,13 @@ private struct ProjectCard: View {
                         Spacer().frame(height: 6)
 
                         Text(project.projectName)
-                            .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                            .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                             .lineLimit(2)
 
                         if let summary = project.projectSummary, !htmlToPlainText(summary).isEmpty {
                             Spacer().frame(height: 4)
                             Text(htmlToPlainText(summary))
-                                .style(TextStyle(fontSize: 12, color: isDark ? Colors.white60 : AppColors.textSecondary, height: 1.4))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white60 : AppColors.textSecondary, height: 1.4))
                                 .lineLimit(2)
                         }
 
@@ -501,7 +501,7 @@ private struct ProjectCard: View {
                             .frame(maxWidth: .infinity)
                             Spacer().frame(width: 8)
                             Text("\(pct)%" as String)
-                                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(progressColor)))
+                                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(progressColor)))
                         }
 
                         Spacer().frame(height: 10)
@@ -513,9 +513,9 @@ private struct ProjectCard: View {
                                     size: 12,
                                     color: project.isOverdue ? glass.textInk(AppColors.error) : glass.ink2
                                 )
-                                Spacer().frame(width: 3)
+                                Spacer().frame(width: 2)
                                 Text(DateFormat("d MMM yyyy", L10n.localeIdentifier).format(deadline))
-                                    .style(TextStyle(fontSize: 11, color: project.isOverdue ? glass.textInk(AppColors.error) : glass.ink2))
+                                    .style(TextStyle(fontSize: AppFontSize.caption, color: project.isOverdue ? glass.textInk(AppColors.error) : glass.ink2))
                             }
                             Spacer(minLength: 0)
                             if !project.members.isEmpty {
@@ -529,7 +529,7 @@ private struct ProjectCard: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture {
+        .pressable(scale: true) {
             AppRouter.shared.push(ProjectDetailScreen(projectId: project.id))
         }
     }
@@ -645,10 +645,10 @@ private struct DuplicateSheet: View {
                     Spacer().frame(height: 20)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(L10n.projectDuplicateTitle)
-                            .style(TextStyle(fontSize: 16, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                            .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                         Spacer().frame(height: 4)
                         Text(L10n.projectDuplicateSubtitle)
-                            .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                         Spacer().frame(height: 16)
 
                         CopyOption(isDark: isDark, label: L10n.projectCopyMembers, value: copyMembers) { v in
@@ -697,7 +697,7 @@ private struct DuplicateSheet: View {
                                 CircularProgressIndicator(color: .white, strokeWidth: 2, size: 20)
                             } else {
                                 Text(L10n.projectDuplicate)
-                                    .style(TextStyle(fontSize: 14, fontWeight: .w700))
+                                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
                             }
                         }
                     }
@@ -761,7 +761,7 @@ private struct CopyOption: View {
                     .frame(width: 20, height: 20)
                 Spacer().frame(width: 10)
                 Text(label)
-                    .style(TextStyle(fontSize: 14, color: isDark ? .white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary))
             }
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -810,9 +810,9 @@ private struct Badge: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color), letterSpacing: 0.3))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color), letterSpacing: 0.3))
             .lineLimit(1)
-            .padding(EdgeInsets.symmetric(horizontal: 7, vertical: 3))
+            .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 6).fill(color.withValues(alpha: 0.12)))
     }
 }
@@ -831,7 +831,7 @@ private struct MemberAvatars: View {
             }
             if extra > 0 {
                 Text("+" + String(extra))
-                    .style(TextStyle(fontSize: 9, fontWeight: .w700, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: isDark ? Colors.white54 : AppColors.textSecondary))
                     .frame(width: 24, height: 24)
                     .background(
                         ZStack {
@@ -859,7 +859,7 @@ private struct MiniAvatar: View {
 
     var body: some View {
         let initialsText = Text(initials)
-            .style(TextStyle(fontSize: 9, fontWeight: .w800, color: .white))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w800, color: .white))
         Group {
             if let avatar, !avatar.isEmpty {
                 CachedNetworkImage(imageUrl: avatar, placeholder: { initialsText }, errorWidget: { initialsText })
@@ -892,11 +892,11 @@ private struct EmptyState: View {
                 .background(Circle().fill(AppColors.primary.withValues(alpha: 0.08)))
             Spacer().frame(height: 16)
             Text(filtered ? L10n.projectEmptyFiltered : L10n.projectEmpty)
-                .style(TextStyle(fontSize: 16, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 8)
             Text(filtered ? L10n.projectEmptyFilteredSubtitle : L10n.projectEmptySubtitle)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 20)
             if filtered {
@@ -915,16 +915,16 @@ private struct EmptyState: View {
                     Icon(Icons.add_rounded, size: 18, color: .white)
                     Spacer().frame(width: 6)
                     Text(L10n.projectCreate)
-                        .style(TextStyle(fontSize: 13, fontWeight: .w700, color: .white))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: .white))
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 20, vertical: 11))
+                .padding(EdgeInsets.symmetric(horizontal: 20, vertical: 10))
                 .background(
                     RoundedRectangle(cornerRadius: 24)
                         .fill(LinearGradient(colors: [AppColors.primary, AppColors.primaryDark], startPoint: .leading, endPoint: .trailing))
                         .boxShadow(color: AppColors.primary.withValues(alpha: 0.35), blurRadius: 12, offset: .offset(0, 4))
                 )
                 .contentShape(Rectangle())
-                .onTapGesture {
+                .pressable {
                     AppRouter.shared.push(ProjectFormScreen())
                 }
             }
@@ -943,7 +943,7 @@ private struct ErrorState: View {
             Icon(Icons.error_outline_rounded, size: 48, color: AppColors.error)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 16)
             TextButtonView(

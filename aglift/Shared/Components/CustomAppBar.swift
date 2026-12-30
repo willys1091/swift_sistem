@@ -92,12 +92,12 @@ private struct AppBarTitle: View {
         if showBack {
             titleText
         } else {
-            HStack(spacing: 9) {
+            HStack(spacing: 8) {
                 Image("logo")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 18, height: 18)
-                    .padding(5)
+                    .padding(4)
                     .padding(1)
                     .background(Circle().fill(Color.white))
                     .overlay(Circle().strokeBorder(isDark ? Color.clear : AppColors.grey200, lineWidth: 1))

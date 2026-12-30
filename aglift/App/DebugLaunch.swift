@@ -208,7 +208,7 @@ enum DebugLaunch {
                     CustomSnackbar.show(message: L10n.approvalApproved, type: .success)
                     quickAdd()
                 case "toast":
-                    Fluttertoast.showToast(msg: L10n.ticketReplyEmptyValidation, backgroundColor: AppColors.error, textColor: .white)
+                    Fluttertoast.showToast(msg: L10n.ticketReplyEmptyValidation, backgroundColor: AppColors.errorStrong, textColor: .white)
                 case "goLogin":
                     AppRouter.shared.setRoot(.login)
                 case "taskDeleteDialog":

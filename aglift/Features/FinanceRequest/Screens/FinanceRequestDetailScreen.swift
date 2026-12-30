@@ -26,7 +26,7 @@ struct FinanceRequestDetailScreen: View {
                     flexibleSpace: AnyView(GlassBarBackground()),
                     title: {
                         Text(item?.code ?? kind.title)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                     },
                     leading: {
                         IconButtonView(icon: Icons.arrow_back_ios_new_rounded, size: 20, color: fg, tooltip: L10n.back) {
@@ -91,10 +91,10 @@ struct FinanceRequestDetailScreen: View {
                             BillAttachmentTile(url: billUrl, accent: AppColors.primary)
                         }
                         if item.isDetail {
-                            Spacer().frame(height: 22)
+                            Spacer().frame(height: 20)
                             HStack(spacing: 0) {
                                 Text("\(L10n.settlementDetails) (\(item.details.count))")
-                                    .style(TextStyle(fontSize: 15, fontWeight: .w700, color: fg))
+                                    .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: fg))
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 if item.isDraft {
                                     TextButtonView(
@@ -131,9 +131,9 @@ struct FinanceRequestDetailScreen: View {
                             }
                         }
                         if !item.timeline.isEmpty {
-                            Spacer().frame(height: 22)
+                            Spacer().frame(height: 20)
                             Text(L10n.financeRequestApprovals)
-                                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: fg))
                             Spacer().frame(height: 8)
                             FinanceRequestApprovalTimeline(steps: item.timeline)
                         }
@@ -220,7 +220,7 @@ struct FinanceRequestDetailScreen: View {
                 Icon(Icons.hourglass_top_rounded, size: 18, color: Color(hex: 0xFFF57C00))
                 Spacer().frame(width: 10)
                 Text(L10n.settlementAwaitingApproval)
-                    .style(TextStyle(fontSize: 13.5, fontWeight: .w600, color: Color(hex: 0xFFF57C00)))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: Color(hex: 0xFFF57C00)))
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
@@ -491,12 +491,14 @@ private struct FinanceRequestBarButton: View {
                         Icon(icon, size: 18, color: fg)
                         Spacer().frame(width: 6)
                         Text(label)
-                            .style(TextStyle.labelLarge.copyWith(fontSize: 14.5, fontWeight: .w700, color: fg))
+                            .style(TextStyle.labelLarge.copyWith(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                             .lineLimit(1)
                     }
                 }
             }
-            .padding(.horizontal, 24)
+            // Isi samping 8 (bukan 24 bawaan Material): label tombol sempit ("Hapus", lebar 1 dari 3)
+            // tidak lagi terpotong di layar sempit; di layar lebar tampilan sama (label di tengah).
+            .padding(.horizontal, 8)
             .frame(maxWidth: .infinity, minHeight: 48, maxHeight: 48)
             .background(
                 RoundedRectangle(cornerRadius: 12)
@@ -524,34 +526,34 @@ private struct FinanceRequestSummaryCard: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Text(L10n.settlementCreatedOn(settlementDate(item.createdAt)))
-                    .style(TextStyle(fontSize: 12.5, color: Color.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: Color.white))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if item.isUrgent {
                     Text(L10n.financeRequestUrgencyUrgent)
-                        .style(TextStyle(fontSize: 11.5, fontWeight: .w700, color: .white))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: .white))
                         .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
                         .background(RoundedRectangle(cornerRadius: 20).fill(AppColors.error.withValues(alpha: 0.9)))
                     Spacer().frame(width: 6)
                 }
                 Text(settlementStatusLabel(item.status))
-                    .style(TextStyle(fontSize: 11.5, fontWeight: .w700, color: .white))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: .white))
                     .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
                     .background(RoundedRectangle(cornerRadius: 20).fill(Color.black.withValues(alpha: 0.18)))
             }
             Spacer().frame(height: 12)
             Text(item.displayTitle)
-                .style(TextStyle(fontSize: 14, fontWeight: .w600, color: Color.white))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: Color.white))
                 .lineLimit(2)
             Spacer().frame(height: 4)
             Text(financeMoney(amount, symbol: item.currencySymbol))
-                .style(TextStyle(fontSize: 26, fontWeight: .w800, color: .white))
+                .style(TextStyle(fontSize: AppFontSize.hero, fontWeight: .w800, color: .white))
             if item.copyReff != nil {
                 Spacer().frame(height: 10)
                 Text(L10n.financeRequestCopiedFrom)
-                    .style(TextStyle(fontSize: 12, color: Color.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: Color.white))
             }
         }
-        .padding(EdgeInsets.fromLTRB(18, 16, 18, 16))
+        .padding(EdgeInsets.fromLTRB(16, 16, 16, 16))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 18)
@@ -586,12 +588,12 @@ private struct FinanceRequestInfoCard: View {
                     Icon(row.icon, size: 18, color: AppGlass.of(colorScheme).accentInk(item.kind.accent))
                     Spacer().frame(width: 10)
                     Text(row.label)
-                        .style(TextStyle(fontSize: 12.5, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white54 : AppColors.textSecondary))
                         .frame(width: 120, alignment: .leading)
                     Spacer().frame(width: 8)
                     Text(row.value)
                         .style(TextStyle(
-                            fontSize: 13.5,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
@@ -676,17 +678,17 @@ private struct FinanceRequestApprovalTimeline: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(step.userName ?? "—")
                             .style(TextStyle(
-                                fontSize: 13.5,
+                                fontSize: AppFontSize.body,
                                 fontWeight: .w600,
                                 color: isDark ? .white : AppColors.textPrimary
                             ))
                         Spacer().frame(height: 2)
                         Text(statusLine(step))
-                            .style(TextStyle(fontSize: 12, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white54 : AppColors.textSecondary))
                         if let remarks = step.remarks, !remarks.isEmpty {
                             Spacer().frame(height: 4)
                             Text(remarks)
-                                .style(TextStyle(fontSize: 12.5, color: isDark ? Colors.white70 : AppColors.textPrimary))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white70 : AppColors.textPrimary))
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -719,16 +721,16 @@ private struct FinanceRequestNoDetails: View {
 
     var body: some View {
         let isDark = colorScheme == .dark
-        GlassSurface(padding: EdgeInsets.symmetric(horizontal: 16, vertical: 22), borderRadius: .circular(14)) {
+        GlassSurface(padding: EdgeInsets.symmetric(horizontal: 16, vertical: 20), borderRadius: .circular(14)) {
         VStack(spacing: 0) {
             Icon(Icons.receipt_long_rounded, size: 28, color: accent.withValues(alpha: 0.8))
             Spacer().frame(height: 8)
             Text(L10n.settlementNoDetails)
-                .style(TextStyle(fontSize: 14, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? .white : AppColors.textPrimary))
             if isDraft {
                 Spacer().frame(height: 4)
                 Text(L10n.financeRequestAmountFromDetails)
-                    .style(TextStyle(fontSize: 12.5, color: isDark ? Colors.white54 : AppColors.textSecondary))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: isDark ? Colors.white54 : AppColors.textSecondary))
                     .multilineTextAlignment(.center)
             }
         }
@@ -770,18 +772,18 @@ private struct FinanceRequestDetailTile: View {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(alignment: .top, spacing: 0) {
                             Text(detail.remarks)
-                                .style(TextStyle(fontSize: 14, fontWeight: .w600, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: fg))
                                 .lineLimit(2)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer().frame(width: 8)
                             Text(financeMoney(detail.amount, symbol: symbol))
-                                .style(TextStyle(fontSize: 13.5, fontWeight: .w700, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                                 .lineLimit(1)
                                 .fixedSize(horizontal: true, vertical: false)
                         }
                         Spacer().frame(height: editable ? 6 : 3)
                         Text(subtitle)
-                            .style(TextStyle(fontSize: 12, color: muted))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                             .lineLimit(1)
                             .padding(.trailing, editable ? 48 - 14 : 0)
                     }

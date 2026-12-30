@@ -41,12 +41,13 @@ struct SegmentedTabBar<Label: View>: View {
             ForEach(0..<count, id: \.self) { i in
                 let t = warp.map { $0.labelDistance(i, barValue: tabValue) } ?? min(abs(tabValue - CGFloat(i)), 1)
                 Button {
+                    AppHaptics.play(.selection)
                     onTap(i)
                 } label: {
                     // Yang tidak muat diperkecil, tidak dipotong.
                     label(i)
                         .replaceDefaultTextStyle(TextStyle.titleSmall.copyWith(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: t < 0.5 ? .w700 : .w500,
                             color: Color.lerp(activeInk, glass.ink2, Double(t))
                         ))

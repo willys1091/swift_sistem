@@ -111,7 +111,7 @@ struct TaskDetailScreen: View {
         guard mounted() else { return }
         if let err = provider.detailError {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(err).style(nil)
@@ -237,7 +237,7 @@ struct TaskDetailScreen: View {
                     Spacer().frame(width: 8)
                     Text(task.taskShortCode ?? L10n.taskDetailFallbackTitle)
                         .style(TextStyle(
-                            fontSize: 16,
+                            fontSize: AppFontSize.title,
                             fontWeight: .w700,
                             color: isDark ? Colors.white : AppColors.textPrimary
                         ))
@@ -400,7 +400,7 @@ struct TaskDetailScreen: View {
         }
         .frame(width: 40, height: 40)
         .contentShape(Circle())
-        .onTapGesture {
+        .pressable {
             withAnimation(.flutterEaseOut(0.4)) {
                 switch index {
                 case 0: detailPosition.scrollTo(edge: .top)
@@ -625,7 +625,7 @@ struct TaskDetailScreen: View {
     private func buildHeading(_ task: TaskModel, isDark: Bool) -> some View {
         Text(task.heading)
             .style(TextStyle(
-                fontSize: 20,
+                fontSize: AppFontSize.display,
                 fontWeight: .w700,
                 color: isDark ? Colors.white : AppColors.textPrimary,
                 height: 1.3,
@@ -759,7 +759,7 @@ struct TaskDetailScreen: View {
         if ok { return }
 
         ScaffoldMessenger.shared.showSnackBar(SnackBar(
-            backgroundColor: AppColors.error,
+            backgroundColor: AppColors.errorStrong,
             behavior: .floating,
             duration: 2
         ) {
@@ -934,7 +934,7 @@ struct TaskDetailScreen: View {
             Spacer().frame(height: 8)
             GlassSurface(padding: .all(14), width: .infinity, borderRadius: .circular(14)) {
                 HtmlText(description, style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? Colors.white.withValues(alpha: 0.82) : AppColors.textPrimary,
                     height: 1.65
                 ), linkColor: isDark ? AppColors.primaryLight : AppColors.primary)
@@ -952,15 +952,15 @@ struct TaskDetailScreen: View {
                 Spacer().frame(width: 6)
                 Text(L10n.taskMembers)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w700,
                         color: isDark ? Colors.white.withValues(alpha: 0.7) : AppGlass.of(colorScheme).ink2,
                         letterSpacing: 0.3
                     ))
                 Spacer().frame(width: 6)
                 Text("\(task.members.count)")
-                    .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
-                    .padding(.symmetric(horizontal: 7, vertical: 2))
+                    .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.primary)))
+                    .padding(.symmetric(horizontal: 6, vertical: 2))
                     .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.primary.withValues(alpha: 0.12)))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -989,7 +989,7 @@ struct TaskDetailScreen: View {
             showCommentInput = false
             commentFocused = false
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColors.successStrong,
                 behavior: .floating,
                 duration: 2
             ) {
@@ -997,7 +997,7 @@ struct TaskDetailScreen: View {
             })
         } else {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(provider.actionError ?? L10n.taskCommentFailed).style(nil)
@@ -1015,7 +1015,7 @@ struct TaskDetailScreen: View {
             noteText = ""
             showNoteInput = false
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColors.successStrong,
                 behavior: .floating,
                 duration: 2
             ) {
@@ -1023,7 +1023,7 @@ struct TaskDetailScreen: View {
             })
         } else {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(provider.actionError ?? L10n.taskNoteFailed).style(nil)
@@ -1139,7 +1139,7 @@ private struct StatusDropdownBadge: View {
 
         if !ok {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating,
                 duration: 2
             ) {
@@ -1315,7 +1315,7 @@ private struct StatusMenuOverlay: View {
                 Spacer().frame(width: 10)
                 Text(PriorityUtils.columnLabel(col.name))
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isActive ? .w700 : .w400,
                         color: isActive
                             ? (isDark ? Colors.white : AppColors.textPrimary)
@@ -1411,7 +1411,7 @@ private struct FilesTab: View {
         let (ok, err) = await provider.deleteTaskFile(taskId, file.id)
         if !ok {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(err ?? L10n.filesErrorDelete).style(nil)
@@ -1453,7 +1453,7 @@ private struct FilesTab: View {
         guard mounted() else { return }
         guard let localPath else {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(L10n.filesOpenError).style(nil)
@@ -1555,7 +1555,7 @@ private struct FilesTab: View {
                         .frame(width: 16, height: 16)
                     Spacer().frame(width: 10)
                     Text(L10n.filesUploading)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.primary)))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.primary)))
                 }
                 .padding(.symmetric(horizontal: 16, vertical: 10))
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1587,7 +1587,7 @@ private struct AddAttachmentFab: View {
                 Spacer().frame(width: 8)
                 Text(label)
                     .style(TextStyle.labelLarge.copyWith(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w600,
                         color: Colors.white
                     ))
@@ -1616,13 +1616,13 @@ private struct FileDeleteDialog: View {
         AlertDialogView(backgroundColor: AppGlass.of(colorScheme).dialog, radius: 16) {
             Text(L10n.delete)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
         } content: {
             Text(L10n.filesDeleteConfirm)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
         } actions: {
             TextButtonView(onPressed: { modal?.pop(false) }) {
                 Text(L10n.cancel).style(TextStyle(color: AppGlass.of(colorScheme).ink2))
@@ -1649,7 +1649,7 @@ private struct FilesEmptyState: View {
             Spacer().frame(height: 16)
             Text(L10n.filesEmpty)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w600,
                     color: isDark ? Colors.white54 : AppColors.textSecondary
                 ))
@@ -1659,7 +1659,7 @@ private struct FilesEmptyState: View {
                     .padding(.top, 4)
             } else {
                 Text(L10n.filesEmptyDesc)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                     .multilineTextAlignment(.center)
             }
         }
@@ -1678,7 +1678,7 @@ private struct FilesErrorState: View {
             Icon(onRetry == nil ? Icons.lock_outline_rounded : Icons.cloud_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             if let onRetry {
                 Spacer().frame(height: 20)
@@ -1792,7 +1792,7 @@ private struct FileCard: View {
     private var titleRow: some View {
         HStack(alignment: .center, spacing: 0) {
             Text(file.displayName)
-                .style(TextStyle(fontSize: 13, fontWeight: .w600, color: titleColor))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: titleColor))
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1820,15 +1820,15 @@ private struct FileCard: View {
     private var infoColumn: some View {
         VStack(alignment: .leading, spacing: 0) {
             titleRow
-            Spacer().frame(height: 3)
+            Spacer().frame(height: 2)
             Text(metaText)
-                .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 .lineLimit(1)
                 .truncationMode(.tail)
             if let description = file.description, !description.isEmpty {
                 Spacer().frame(height: 4)
                 Text(description)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
                     .lineLimit(2)
                     .truncationMode(.tail)
             }
@@ -1882,7 +1882,7 @@ private struct FileBadge: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 10, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(color)))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(color)))
             .padding(.symmetric(horizontal: 6, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 6).fill(color.withValues(alpha: 0.12)))
             .padding(.leading, 6)
@@ -1959,7 +1959,7 @@ private struct AddExternalLinkSheet: View {
                 Spacer().frame(height: 16)
                 Text(L10n.filesAddLink)
                     .style(TextStyle(
-                        fontSize: 16,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? Colors.white : AppColors.textPrimary
                     ))
@@ -1990,7 +1990,7 @@ private struct AddExternalLinkSheet: View {
                 if let error {
                     Spacer().frame(height: 8)
                     Text(error)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error)))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error)))
                 }
                 Spacer().frame(height: 20)
                 SheetSaveButton(isBusy: isBusy) {
@@ -2017,7 +2017,7 @@ private struct SheetSaveButton: View {
                 } else {
                     Text(L10n.save)
                         .style(TextStyle.elevatedButton.copyWith(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: Colors.white
                         ))
@@ -2087,7 +2087,7 @@ private struct AddTaskFileSheet: View {
                 Spacer().frame(height: 16)
                 Text(L10n.filesAddAttachment)
                     .style(TextStyle(
-                        fontSize: 16,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? Colors.white : AppColors.textPrimary
                     ))
@@ -2098,7 +2098,7 @@ private struct AddTaskFileSheet: View {
                             .frame(width: 20, height: 20)
                         Spacer().frame(width: 12)
                         Text(L10n.filesUploading)
-                            .style(TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.symmetric(vertical: 20))
@@ -2130,7 +2130,7 @@ private struct AddTaskFileSheet: View {
                 if let error {
                     Spacer().frame(height: 8)
                     Text(error)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error)))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error)))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -2155,13 +2155,13 @@ private struct PickOption: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? Colors.white : AppColors.textPrimary
                         ))
                     Spacer().frame(height: 2)
                     Text(desc)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 }
                 .fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: 0)
@@ -2192,20 +2192,20 @@ private struct SheetField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
             Spacer().frame(height: 6)
             InputField(
                 text: $text,
                 decoration: InputDecoration(
                     hintText: hint,
-                    hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
                     filled: true,
                     fillColor: isDark ? Colors.white.withValues(alpha: 0.05) : AppColors.background,
                     contentPadding: .symmetric(horizontal: 14, vertical: 10),
                     border: .outline(radius: 12, color: nil, width: 0)
                 ),
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ),
                 keyboardType: keyboardType,

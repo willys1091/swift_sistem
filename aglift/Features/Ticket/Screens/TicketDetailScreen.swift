@@ -25,7 +25,7 @@ struct TicketDetailScreen: View {
         if text.isEmpty {
             Fluttertoast.showToast(
                 msg: L10n.ticketReplyEmptyValidation,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: .white
             )
             return
@@ -40,7 +40,7 @@ struct TicketDetailScreen: View {
         } else {
             Fluttertoast.showToast(
                 msg: err ?? L10n.ticketReplyFailed,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: .white
             )
         }
@@ -138,7 +138,7 @@ struct TicketDetailScreen: View {
             title: {
                 Text(L10n.ticketDetailTitle)
                     .style(TextStyle(
-                        fontSize: 17,
+                        fontSize: AppFontSize.heading,
                         fontWeight: .w700,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
@@ -236,13 +236,13 @@ private struct DeleteReplyDialog: View {
         AlertDialogView(backgroundColor: AppGlass.of(isDark ? .dark : .light).dialog, radius: 16) {
             Text(L10n.ticketReplyDelete)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
         } content: {
             Text(L10n.ticketReplyDeleteConfirm)
-                .style(TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
         } actions: {
             TextButtonView(onPressed: { modal?.pop(false) }) {
                 Text(L10n.cancel)
@@ -281,7 +281,7 @@ private struct ChangeStatusSheet: View {
             Spacer().frame(height: 14)
             Text(L10n.ticketChangeStatus)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
@@ -327,7 +327,7 @@ private struct ChangeStatusSheet: View {
     private func title(_ s: String, selected: Bool, color: Color) -> some View {
         Text(ticketStatusLabel(s))
             .style(TextStyle(
-                fontSize: 14,
+                fontSize: AppFontSize.body,
                 fontWeight: selected ? .w700 : .w500,
                 color: selected
                     ? color
@@ -360,10 +360,10 @@ private struct EditReplySheet: View {
         VStack(alignment: .leading, spacing: 0) {
             TicketSheetHandle(isDark: isDark)
                 .frame(maxWidth: .infinity)
-            Spacer().frame(height: 18)
+            Spacer().frame(height: 16)
             Text(L10n.ticketReplyEdit)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
@@ -377,7 +377,7 @@ private struct EditReplySheet: View {
                     border: .outline(radius: 12, color: nil, width: 0)
                 ),
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? .white : AppColors.textPrimary
                 ),
                 maxLines: 5,
@@ -393,7 +393,7 @@ private struct EditReplySheet: View {
                 onPressed: submit
             ) {
                 Text(L10n.save)
-                    .style(TextStyle(fontSize: 14, fontWeight: .w700))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
             }
         }
         .padding(EdgeInsets.fromLTRB(20, 12, 20, 24 + safeBottom))
@@ -428,23 +428,23 @@ private struct TicketInfoCard: View {
                 HStack(spacing: 0) {
                     Text(ticketStatusLabel(ticket.status))
                         .style(TextStyle(
-                            fontSize: 10,
+                            fontSize: AppFontSize.micro,
                             fontWeight: .w700,
                             color: statusInk,
                             letterSpacing: 0.3
                         ))
                     if onTapStatus != nil {
-                        Spacer().frame(width: 3)
+                        Spacer().frame(width: 2)
                         Icon(Icons.expand_more_rounded, size: 13, color: statusInk)
                     }
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 7, vertical: 3))
+                .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
                 .background(
                     RoundedRectangle(cornerRadius: 6)
                         .fill(statusColor.withValues(alpha: 0.12))
                 )
                 .contentShape(Rectangle())
-                .onTapGesture { onTapStatus?() }
+                .pressable(enabled: onTapStatus != nil) { onTapStatus?() }
                 Spacer().frame(width: 6)
                 TicketBadge(
                     label: ticketPriorityLabel(ticket.priority),
@@ -456,7 +456,7 @@ private struct TicketInfoCard: View {
             Spacer().frame(height: 12)
             Text(ticket.subject)
                 .style(TextStyle(
-                    fontSize: 17,
+                    fontSize: AppFontSize.heading,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary,
                     height: 1.35
@@ -529,11 +529,11 @@ private struct InfoRow: View {
             Icon(icon, size: 16, color: AppGlass.of(isDark ? .dark : .light).ink2)
             Spacer().frame(width: 10)
             Text(label)
-                .style(TextStyle(fontSize: 12.5, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 .frame(width: 76, alignment: .leading)
             Text(value)
                 .style(TextStyle(
-                    fontSize: 12.5,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: muted
                         ? AppGlass.of(isDark ? .dark : .light).ink2
@@ -563,7 +563,7 @@ private struct TagsSection: View {
                     Spacer().frame(width: 6)
                     Text(L10n.ticketTags)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w700,
                             color: isDark ? Colors.white70 : AppColors.textSecondary
                         ))
@@ -590,8 +590,8 @@ private struct TagChip: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(kTicketAccent)))
-            .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 5))
+            .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(kTicketAccent)))
+            .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
             .padding(1)
             .background(
                 RoundedRectangle(cornerRadius: 20)
@@ -620,14 +620,14 @@ private struct RepliesSection: View {
             HStack(spacing: 0) {
                 Text(L10n.ticketReplies)
                     .style(TextStyle(
-                        fontSize: 15,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
                 Spacer().frame(width: 8)
                 if !provider.replies.isEmpty {
                     Text("\(provider.replies.count)")
-                        .style(TextStyle(fontSize: 11, fontWeight: .w700, color: (isDark ? AppGlass.dark.sheetChipInk(kTicketAccent) : AppGlass.onLightGlass(kTicketAccent, maxLuminance: 0.10))))
+                        .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: (isDark ? AppGlass.dark.sheetChipInk(kTicketAccent) : AppGlass.onLightGlass(kTicketAccent, maxLuminance: 0.10))))
                         .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 2))
                         .background(
                             RoundedRectangle(cornerRadius: 10)
@@ -673,13 +673,13 @@ private struct RepliesEmpty: View {
             Spacer().frame(height: 10)
             Text(L10n.ticketRepliesEmpty)
                 .style(TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     fontWeight: .w700,
                     color: isDark ? Colors.white70 : AppColors.textSecondary
                 ))
             Spacer().frame(height: 4)
             Text(L10n.ticketRepliesEmptyDesc)
-                .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.4))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.4))
                 .multilineTextAlignment(.center)
         }
         .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 28))
@@ -731,11 +731,11 @@ private struct ReplyBubble: View {
             VStack(alignment: .leading, spacing: 0) {
                 if !isMine {
                     Text(name)
-                        .style(TextStyle(fontSize: 12.5, fontWeight: .w700, color: nameColor))
-                    Spacer().frame(height: 3)
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: nameColor))
+                    Spacer().frame(height: 2)
                 }
                 // Gelembung sendiri berisi biru aksen: tautan biru tidak terlihat di atasnya.
-                HtmlText(reply.message, style: TextStyle(fontSize: 13.5, color: textColor, height: 1.4), linkColor: isMine ? .white : nil)
+                HtmlText(reply.message, style: TextStyle(fontSize: AppFontSize.body, color: textColor, height: 1.4), linkColor: isMine ? .white : nil)
                 if let createdAt = reply.createdAt {
                     Spacer().frame(height: 4)
                     Text(
@@ -743,10 +743,10 @@ private struct ReplyBubble: View {
                             ? "\(DateFormat("d MMM, HH:mm", locale).format(createdAt))  ·  \(L10n.ticketReplyEdited)"
                             : DateFormat("d MMM, HH:mm", locale).format(createdAt)
                     )
-                    .style(TextStyle(fontSize: 10, color: metaColor, italic: isEdited))
+                    .style(TextStyle(fontSize: AppFontSize.micro, color: metaColor, italic: isEdited))
                 }
             }
-            .padding(EdgeInsets.fromLTRB(12, 9, 12, 10))
+            .padding(EdgeInsets.fromLTRB(12, 8, 12, 10))
             .padding(isMine ? 0 : 1)
             .background(shape.fill(bubbleColor))
             .overlay {
@@ -880,13 +880,13 @@ private struct ReplyComposer: View {
                 text: $text,
                 decoration: InputDecoration(
                     hintText: L10n.ticketReplyHint,
-                    hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(colorScheme).ink2),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                     filled: false,
                     contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     border: InputBorder.none
                 ),
                 style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     color: isDark ? .white : AppColors.textPrimary
                 ),
                 textCapitalization: .sentences,
@@ -929,9 +929,7 @@ private struct ReplyComposer: View {
                 )
             )
             .contentShape(Circle())
-            .onTapGesture {
-                if !isSending { onSend() }
-            }
+            .pressable(enabled: !isSending) { onSend() }
         }
         .padding(EdgeInsets.fromLTRB(12, 8, 12, 8))
         .frame(maxWidth: .infinity)
@@ -955,7 +953,7 @@ private struct CenteredMessage: View {
             Icon(icon, size: 48, color: color)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
         }
         .padding(40)

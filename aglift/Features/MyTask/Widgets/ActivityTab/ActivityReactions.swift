@@ -21,11 +21,11 @@ struct ActivityReactionCount: View {
 
         HStack(alignment: .center, spacing: 0) {
             Icon(icon, size: 11, color: fg)
-            Spacer().frame(width: 3)
+            Spacer().frame(width: 2)
             Text("\(count)")
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: fg))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: fg))
         }
-        .padding(.symmetric(horizontal: 6, vertical: 3))
+        .padding(.symmetric(horizontal: 6, vertical: 2))
         .background(RoundedRectangle(cornerRadius: 20).fill(bg))
     }
 }
@@ -74,7 +74,7 @@ struct ActivityReactionButton: View {
                     }
                     Spacer().frame(width: 6)
                     Text(label)
-                        .style(TextStyle(fontSize: 13, fontWeight: .w600, color: fg))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: fg))
                 }
                 .padding(.symmetric(vertical: 10))
                 .frame(maxWidth: .infinity, alignment: .center)
@@ -89,7 +89,7 @@ struct ActivityReactionButton: View {
                             .frame(width: 1, height: 28)
                         InkWell(onTap: onTapCount) {
                             Text("\(count)")
-                                .style(TextStyle(fontSize: 13, fontWeight: .w700, color: fg))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                                 .padding(.symmetric(horizontal: 12, vertical: 10))
                         }
                     }

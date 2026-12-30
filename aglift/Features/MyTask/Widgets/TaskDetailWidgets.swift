@@ -7,7 +7,7 @@ struct TaskSectionLabel: View {
     var body: some View {
         Text(label)
             .style(TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: .w700,
                 color: isDark ? Colors.white70 : AppColors.textSecondary,
                 letterSpacing: 0.3
@@ -25,15 +25,15 @@ struct TaskDetailBadge: View {
         let ink = AppGlass.of(colorScheme).chipInk(color)
         HStack(alignment: .center, spacing: 0) {
             Icon(icon, size: 12, color: ink)
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             TaskConstrainedBox(maxWidth: 200) {
                 Text(label)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: ink))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: ink))
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
         }
-        .padding(.horizontal, 11)
+        .padding(.horizontal, 10)
         .padding(1)
         .frame(height: 30)
         .background(Capsule().fill(color.withValues(alpha: 0.1)))
@@ -67,12 +67,12 @@ struct TaskInfoRow: View {
             Icon(icon, size: 18, color: isDark ? AppGlass.of(colorScheme).accentInk(AppColors.primary) : AppColors.primary.withValues(alpha: 0.7))
             Spacer().frame(width: 12)
             Text(label)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .fixedSize(horizontal: true, vertical: false)
             Spacer().frame(width: 12)
             Text(value)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     fontWeight: .w600,
                     color: valueColor.map { AppGlass.of(colorScheme).textInk($0) } ?? (isDark ? Color.white : AppColors.textPrimary)
                 ))
@@ -103,8 +103,8 @@ struct TaskOverdueBadge: View {
 
     var body: some View {
         Text(L10n.sectionOverdue)
-            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
-            .padding(.symmetric(horizontal: 7, vertical: 3))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
+            .padding(.symmetric(horizontal: 6, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 6).fill(AppColors.error.withValues(alpha: 0.1)))
     }
 }
@@ -114,8 +114,8 @@ struct TaskTodayBadge: View {
 
     var body: some View {
         Text(L10n.dueToday)
-            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(Color(hex: 0xFFF57C00))))
-            .padding(.symmetric(horizontal: 7, vertical: 3))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(Color(hex: 0xFFF57C00))))
+            .padding(.symmetric(horizontal: 6, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 6).fill(AppColors.warning.withValues(alpha: 0.1)))
     }
 }
@@ -127,8 +127,8 @@ struct TaskStatusBadge: View {
 
     var body: some View {
         Text(label)
-            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
-            .padding(.symmetric(horizontal: 7 + 1, vertical: 3 + 1))
+            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
+            .padding(.symmetric(horizontal: 6 + 1, vertical: 2 + 1))
             .background(RoundedRectangle(cornerRadius: 6).fill(color.withValues(alpha: 0.1)))
             .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(color.withValues(alpha: 0.3), lineWidth: 1))
     }
@@ -146,14 +146,14 @@ struct TaskMemberTile: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(member.name)
                     .style(TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w600,
                         color: isDark ? Color.white : AppColors.textPrimary
                     ))
                 if let email = member.email, !email.isEmpty {
                     Spacer().frame(height: 2)
                     Text(email)
-                        .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }

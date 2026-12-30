@@ -46,7 +46,7 @@ struct ActivityTabBody: View {
 
         if !ok && mounted() {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating,
                 margin: EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16),
                 radius: 12
@@ -161,7 +161,7 @@ struct ActivityTabBody: View {
                     Spacer().frame(width: 6)
                     Text(L10n.taskActivity)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w700,
                             color: isDark
                                 ? Color.white.withValues(alpha: 0.7)
@@ -347,7 +347,7 @@ private struct ActivityAccessDenied: View {
                 Spacer().frame(height: 12)
                 Text(L10n.accessDenied)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark
                             ? Color.white.withValues(alpha: 0.45)
                             : AppGlass.of(isDark ? .dark : .light).ink2,
@@ -372,7 +372,7 @@ private struct ActivityDateSeparator: View {
                 .frame(maxWidth: .infinity)
             Text(label)
                 .style(TextStyle(
-                    fontSize: 11,
+                    fontSize: AppFontSize.caption,
                     fontWeight: .w600,
                     color: isDark
                         ? Color.white.withValues(alpha: 0.35)
@@ -410,7 +410,7 @@ private struct ActivityEmpty: View {
                 Spacer().frame(height: 12)
                 Text(message)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark
                             ? Color.white.withValues(alpha: 0.45)
                             : AppGlass.of(isDark ? .dark : .light).ink2,
@@ -476,7 +476,7 @@ private struct ActivityShimmer: View {
                         RoundedRectangle(cornerRadius: 4)
                             .fill(Colors.white)
                             .frame(width: 90, height: 10)
-                        Spacer().frame(height: 5)
+                        Spacer().frame(height: 4)
                         RoundedRectangle(cornerRadius: 4)
                             .fill(Colors.white)
                             .frame(width: 60, height: 8)
@@ -487,7 +487,7 @@ private struct ActivityShimmer: View {
                     .fill(Colors.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 10)
-                Spacer().frame(height: 5)
+                Spacer().frame(height: 4)
                 RoundedRectangle(cornerRadius: 4)
                     .fill(Colors.white)
                     .frame(maxWidth: isLong ? .infinity : 180)
@@ -496,7 +496,7 @@ private struct ActivityShimmer: View {
             .padding(.fromLTRB(10, 12, 14, 12))
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.leading, 3)
+        .padding(.leading, 3) // luar-skala: ruang strip kiri 3 px (Flutter: Border(left: 3))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(alignment: .leading) {
             UnevenRoundedRectangle(topLeadingRadius: 12, bottomLeadingRadius: 12)

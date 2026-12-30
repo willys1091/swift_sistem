@@ -114,7 +114,7 @@ struct SwipeActivityTile<Content: View>: View {
                                     .fill(indicatorColor.withValues(alpha: 0.30))
                                     .frame(width: 3)
                                     .padding(.vertical, 6)
-                                    .padding(.leading, 3)
+                                    .padding(.leading, 3) // luar-skala: Flutter Positioned(left: 3)
                                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                             }
                             if onDelete != nil {
@@ -137,7 +137,7 @@ struct SwipeActivityTile<Content: View>: View {
             Icon(icon, size: 22, color: Colors.white)
             Spacer().frame(height: 4)
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: Colors.white))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: Colors.white))
         }
     }
 

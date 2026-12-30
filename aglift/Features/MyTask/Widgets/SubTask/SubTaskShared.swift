@@ -43,14 +43,14 @@ struct SubTaskDateCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 10,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w600,
                         color: hasValue ? AppGlass.of(colorScheme).chipInk(AppColors.primary) : AppGlass.of(colorScheme).ink2
                     ))
                 Spacer().frame(height: 2)
                 Text(hasValue ? displayFmt.format(value!) : L10n.subTaskPickDate)
                     .style(TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.small,
                         fontWeight: hasValue ? .w600 : .w400,
                         color: hasValue
                             ? (isDark ? .white : AppColors.textPrimary)
@@ -61,8 +61,7 @@ struct SubTaskDateCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if let onClear {
                 Icon(Icons.close_rounded, size: 14, color: AppColors.textDisabled)
-                    .contentShape(Rectangle())
-                    .onTapGesture { onClear() }
+                    .tapZone(AppTouch.min) { onClear() }
             }
         }
         .padding(.symmetric(horizontal: 12, vertical: 10))
@@ -81,13 +80,13 @@ struct SubTaskDateCard: View {
                 )
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
 func subTaskShowError(_ provider: MyTaskViewModel, _ fallback: String) {
     ScaffoldMessenger.shared.showSnackBar(SnackBar(
-        backgroundColor: AppColors.error,
+        backgroundColor: AppColors.errorStrong,
         behavior: .floating
     ) {
         Text(provider.actionError ?? fallback).style(nil)
@@ -109,9 +108,9 @@ func subTaskShowChildrenHint() {
 
 extension View {
     @ViewBuilder
-    func subTaskOnTap(_ action: (() -> Void)?) -> some View {
+    func subTaskOnTap(_ action: (() -> Void)?, haptic: AppHaptic? = nil) -> some View {
         if let action {
-            contentShape(Rectangle()).onTapGesture { action() }
+            contentShape(Rectangle()).pressable(haptic: haptic, action: action)
         } else {
             self
         }

@@ -67,7 +67,7 @@ struct TicketScreen: View {
                     } else {
                         Text(L10n.ticket)
                             .style(TextStyle(
-                                fontSize: 17,
+                                fontSize: AppFontSize.heading,
                                 fontWeight: .w700,
                                 color: isDark ? .white : AppColors.textPrimary
                             ))
@@ -107,14 +107,14 @@ struct TicketScreen: View {
 
     private func searchField(_ isDark: Bool) -> some View {
         let scheme = MaterialScheme.of(colorScheme)
-        let fieldStyle = TextStyle(fontSize: 15, color: isDark ? .white : AppColors.textPrimary)
+        let fieldStyle = TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary)
         let lineHeight = 15 * AppFont.ascentDescentRatio
         let vPad = max(14, (48 - lineHeight) / 2)
         return InputField(
             text: $searchText,
             decoration: InputDecoration(
                 hintText: L10n.searchTicket,
-                hintStyle: TextStyle(fontSize: 15, color: AppGlass.of(colorScheme).ink2),
+                hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
                 contentPadding: EdgeInsets(top: vPad, leading: 16, bottom: vPad, trailing: 16),
                 border: InputBorder.none,
                 enabledBorder: .outline(radius: 12, color: scheme.inputBorder, width: 1),
@@ -168,7 +168,7 @@ private struct TicketFilterButton: View {
                 .overlay(alignment: .topTrailing) {
                     if count > 0 {
                         Text(String(count))
-                            .style(TextStyle(fontSize: 9, fontWeight: .w800, color: .white))
+                            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w800, color: .white))
                             .frame(width: 16, height: 16)
                             .background(Circle().fill(AppColors.primary))
                             .offset(x: 6, y: -5)
@@ -306,7 +306,7 @@ private struct TicketListBody: View {
     private var header: some View {
         TicketActiveFilterPills(filter: provider.filter, isDark: isDark)
         Text(L10n.ticketCount(provider.total))
-            .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
             .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 8))
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -348,12 +348,12 @@ private struct TicketDateHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title.uppercased())
-                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(kTicketAccent), letterSpacing: 0.8))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(kTicketAccent), letterSpacing: 0.8))
                 .fixedSize()
             if let count {
                 Spacer().frame(width: 8)
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).chipInk(kTicketAccent)))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).chipInk(kTicketAccent)))
                     .padding(.symmetric(horizontal: 6, vertical: 1))
                     .background(RoundedRectangle(cornerRadius: 20).fill(kTicketAccent.withValues(alpha: 0.12)))
             }
@@ -415,14 +415,14 @@ private struct TicketStatusChips: View {
             }
             Spacer().frame(width: 6)
             Text(label)
-                .style(TextStyle(fontSize: 13, fontWeight: .w600, color: isActive ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isActive ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
                 .fixedSize()
             if isActive, let count {
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 9, fontWeight: .w700, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: Colors.white))
                     .fixedSize()
-                    .padding(EdgeInsets.symmetric(horizontal: 5, vertical: 1))
+                    .padding(EdgeInsets.symmetric(horizontal: 4, vertical: 1))
                     .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.withValues(alpha: 0.20)))
             }
         }
@@ -437,7 +437,7 @@ private struct TicketStatusChips: View {
                 ))
         }
         .contentShape(Rectangle())
-        .onTapGesture {
+        .pressable(haptic: .selection) {
             if isActive { return }
             provider.applyFilter(provider.filter.copyWith(status: value))
         }
@@ -509,11 +509,11 @@ private struct TicketActiveFilterPills: View {
     private func pillView(label: String, onRemove: @escaping () -> Void) -> some View {
         HStack(spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
-            Spacer().frame(width: 5)
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
+            Spacer().frame(width: 4)
             Icon(Icons.close_rounded, size: 13, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 5))
+        .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 16)
@@ -524,7 +524,7 @@ private struct TicketActiveFilterPills: View {
                 .strokeBorder(AppColors.primary.withValues(alpha: 0.3), lineWidth: 1)
         )
         .contentShape(RoundedRectangle(cornerRadius: 16))
-        .onTapGesture(perform: onRemove)
+        .pressable(action: onRemove)
     }
 }
 
@@ -578,7 +578,7 @@ private struct TicketCard: View {
                 Spacer(minLength: 0)
                 Text("#\(ticket.ticketNumber)")
                     .style(TextStyle(
-                        fontSize: 11.5,
+                        fontSize: AppFontSize.small,
                         fontWeight: .w700,
                         color: subtle,
                         letterSpacing: 0.2
@@ -588,7 +588,7 @@ private struct TicketCard: View {
             Spacer().frame(height: 10)
             Text(ticket.subject)
                 .style(TextStyle(
-                    fontSize: 14.5,
+                    fontSize: AppFontSize.body,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary,
                     height: 1.3
@@ -614,9 +614,9 @@ private struct TicketCard: View {
                 HStack(spacing: 0) {
                     if let createdAt = ticket.createdAt {
                         Icon(Icons.schedule_rounded, size: 12, color: subtle)
-                        Spacer().frame(width: 3)
+                        Spacer().frame(width: 2)
                         Text(DateFormat("d MMM", locale).format(createdAt))
-                            .style(TextStyle(fontSize: 11, color: subtle))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: subtle))
                             .fixedSize()
                     }
                     if let creator = ticket.user {
@@ -626,11 +626,11 @@ private struct TicketCard: View {
                             size: 22,
                             imageUrl: creator.avatar
                         )
-                        Spacer().frame(width: 5)
+                        Spacer().frame(width: 4)
                         TicketMaxWidth(maxWidth: 72) {
                             Text(creator.name.split(separator: " ", omittingEmptySubsequences: false).first.map(String.init) ?? "")
                                 .style(TextStyle(
-                                    fontSize: 11.5,
+                                    fontSize: AppFontSize.small,
                                     fontWeight: .w600,
                                     color: isDark ? Colors.white70 : AppColors.textPrimary
                                 ))
@@ -699,9 +699,9 @@ private struct TicketPriorityTag: View {
             Circle()
                 .fill(color)
                 .frame(width: 7, height: 7)
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Text(ticketPriorityLabel(priority))
-                .style(TextStyle(fontSize: 11.5, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(color)))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(color)))
                 .fixedSize()
         }
     }
@@ -746,7 +746,7 @@ private struct TicketTypeChip: View {
             Spacer().frame(width: 4)
             TicketMaxWidth(maxWidth: 120) {
                 Text(label)
-                    .style(TextStyle(fontSize: 11, fontWeight: .w600, color: fg))
+                    .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: fg))
                     .lineLimit(1)
             }
         }
@@ -765,12 +765,12 @@ private struct TicketTagPill: View {
     var body: some View {
         TicketMaxWidth(maxWidth: 130) {
             Text(label)
-                .style(TextStyle(fontSize: 10.5, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(kTicketAccent)))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: AppGlass.of(colorScheme).chipInk(kTicketAccent)))
                 .lineLimit(1)
         }
         .frame(height: 24 - 2 * (4 + 1), alignment: .topLeading)
         .clipped()
-        .padding(EdgeInsets.symmetric(horizontal: 9, vertical: 4))
+        .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 4))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 20)
@@ -790,7 +790,7 @@ private struct TicketMoreChip: View {
     var body: some View {
         Text("+\(count)")
             .style(TextStyle(
-                fontSize: 10.5,
+                fontSize: AppFontSize.caption,
                 fontWeight: .w700,
                 color: isDark ? Colors.white54 : AppColors.textSecondary
             ))
@@ -810,9 +810,9 @@ private struct TicketGroupChip: View {
         let fg = isDark ? Colors.white60 : AppColors.textSecondary
         HStack(spacing: 0) {
             Icon(Icons.folder_open_rounded, size: 12, color: fg)
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Text(name)
-                .style(TextStyle(fontSize: 11, fontWeight: .w600, color: fg))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w600, color: fg))
                 .lineLimit(1)
         }
         .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 4))
@@ -841,13 +841,13 @@ private struct TicketEmptyState: View {
             Spacer().frame(height: 16)
             Text(L10n.ticketNoTickets)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
             Spacer().frame(height: 8)
             Text(L10n.ticketNoTicketsSubtitle)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
                 .multilineTextAlignment(.center)
             if AccessRules(perm: perm, entity: entityProvider).canAddTicket {
                 Spacer().frame(height: 20)
@@ -855,9 +855,9 @@ private struct TicketEmptyState: View {
                     Icon(Icons.add_rounded, size: 18, color: .white)
                     Spacer().frame(width: 6)
                     Text(L10n.ticketCreate)
-                        .style(TextStyle(fontSize: 13, fontWeight: .w700, color: .white))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: .white))
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 20, vertical: 11))
+                .padding(EdgeInsets.symmetric(horizontal: 20, vertical: 10))
                 .background(
                     RoundedRectangle(cornerRadius: 24)
                         .fill(LinearGradient(
@@ -872,7 +872,7 @@ private struct TicketEmptyState: View {
                         )
                 )
                 .contentShape(RoundedRectangle(cornerRadius: 24))
-                .onTapGesture {
+                .pressable {
                     AppRouter.shared.push(TicketFormScreen())
                 }
             }
@@ -891,7 +891,7 @@ private struct TicketErrorState: View {
             Icon(Icons.error_outline_rounded, size: 48, color: AppColors.error)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 16)
             TicketTextButton(onPressed: onRetry) {

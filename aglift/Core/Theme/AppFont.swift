@@ -167,9 +167,9 @@ struct TextStyle: Equatable {
     static let titleSmall = TextStyle(fontSize: 14, fontWeight: .w500, fontFamily: .w500, letterSpacing: 0.1, height: 1.43)
     static let headlineSmall = TextStyle(fontSize: 24, fontWeight: .w400, fontFamily: .w400, letterSpacing: 0, height: 1.33)
     static let headlineMedium = TextStyle(fontSize: 28, fontWeight: .w400, fontFamily: .w400, letterSpacing: 0, height: 1.29)
-    static let appBarTitle = TextStyle(fontSize: 18, fontWeight: .w600, fontFamily: .w600, letterSpacing: 0, height: AppFont.ascentDescentRatio)
-    static let elevatedButton = TextStyle(fontSize: 15, fontWeight: .w600, fontFamily: .w600, letterSpacing: 0, height: AppFont.ascentDescentRatio)
-    static let inputHint = TextStyle(fontSize: 14, fontWeight: .w400, fontFamily: .w400)
+    static let appBarTitle = TextStyle(fontSize: AppFontSize.heading, fontWeight: .w600, fontFamily: .w600, letterSpacing: 0, height: AppFont.ascentDescentRatio)
+    static let elevatedButton = TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, fontFamily: .w600, letterSpacing: 0, height: AppFont.ascentDescentRatio)
+    static let inputHint = TextStyle(fontSize: AppFontSize.body, fontWeight: .w400, fontFamily: .w400)
 }
 
 private struct DefaultTextStyleKey: EnvironmentKey {

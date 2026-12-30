@@ -22,7 +22,7 @@ struct CenteredRefreshIndicator<Content: View>: View {
                     Circle()
                         .fill(colorScheme == .dark ? AppColors.darkSurface : Color.white)
                         .boxShadow(color: .black.withValues(alpha: 0.12), blurRadius: 12, offset: .offset(0, 4))
-                    CircularProgressIndicator(color: color, strokeWidth: 2.5, size: 22)
+                    CircularProgressIndicator(color: color, strokeWidth: 2.5, size: 24)
                 }
                 .frame(width: 48, height: 48)
                 .allowsHitTesting(false)

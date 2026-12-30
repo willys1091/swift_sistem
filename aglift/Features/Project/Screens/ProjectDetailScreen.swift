@@ -293,7 +293,7 @@ struct ProjectDetailScreen: View {
     // Tinggi judul di kepala: 1 atau 2 baris.
     private func headerTitleHeight(project: ProjectModel, screenW: CGFloat) -> CGFloat {
         let availableW = screenW - 40
-        let titleFont = UIFont(name: AppFont.flutterFontName(family: .w400, requested: .w800, size: 20), size: 20) ?? AppFont.uiInter(20, .w800)
+        let titleFont = UIFont(name: AppFont.flutterFontName(family: .w400, requested: .w800, size: AppFontSize.display), size: AppFontSize.display) ?? AppFont.uiInter(AppFontSize.display, .w800)
         let nameWraps = measureText(project.projectName, font: titleFont) > availableW
         return HeaderLayout.titleLine * (nameWraps ? 2 : 1)
     }
@@ -301,9 +301,13 @@ struct ProjectDetailScreen: View {
 
 /// Ukuran isi kepala (dipakai tampilan DAN hitungan tinggi kepala; jaga agar sama).
 private enum HeaderLayout {
-    static let titleLine: CGFloat = 25 // 20 x 1.25
+    // Tinggi baris judul dibuat bulat: 22 x 1.25 = 27,5 menjatuhkan baris di setengah
+    // piksel, dan Flutter serta SwiftUI membulatkannya ke arah berbeda (geser 1 pt).
+    static let titleLine: CGFloat = 28
     static let metaHeight: CGFloat = 22
-    static let progressHeight: CGFloat = 18
+    // 20 = tinggi baris teks persen (14 x 20/14). Dengan 18, teksnya meluap 2 px dan
+    // tidak lagi sejajar tengah dengan batang progres.
+    static let progressHeight: CGFloat = 20
 }
 
 private struct HeaderMetrics {
@@ -407,7 +411,7 @@ private struct DetailSliverAppBar: View {
                 .animation(.linear(duration: 0.2), value: isCollapsed)
                 HStack(spacing: 0) {
                     Text(project.projectName)
-                        .style(TextStyle(fontSize: 16, fontWeight: .w700, color: .white))
+                        .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: .white))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     WhiteBadge(label: statusLabel, pill: true, dot: statusDot)
@@ -516,7 +520,7 @@ private struct AppBarBackground: View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer(minLength: 0)
             Text(project.projectName)
-                .style(TextStyle(fontSize: 20, fontWeight: .w800, color: .white, height: 1.25))
+                .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w800, color: .white, height: HeaderLayout.titleLine / AppFontSize.display))
                 .lineLimit(2)
             Spacer().frame(height: 8)
             HeaderMeta(project: project)
@@ -567,7 +571,7 @@ private struct HeaderMeta: View {
             Icon(info.icon, size: 14, color: info.iconColor)
             Spacer().frame(width: 6)
             Text(info.text)
-                .style(TextStyle(fontSize: 12.5, fontWeight: .w500, color: HeaderPalette.steel))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: HeaderPalette.steel))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if info.showChip, let deadline = project.deadline {
@@ -616,7 +620,7 @@ private struct HeaderProgress: View {
             .frame(maxWidth: .infinity)
             Spacer().frame(width: 10)
             Text("\(pct)%")
-                .style(TextStyle(fontSize: 13, fontWeight: .w700, color: .white))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: .white))
                 .fixedSize()
         }
         .frame(height: HeaderLayout.progressHeight)
@@ -640,12 +644,12 @@ private struct WhiteBadge: View {
             }
             // Chip kode (small) boleh terpotong bila kodenya panjang; lencana status tidak.
             Text(label)
-                .style(TextStyle(fontSize: small ? 10 : 11, fontWeight: .w700, color: .white, letterSpacing: small ? 0.5 : 0))
+                .style(TextStyle(fontSize: small ? AppFontSize.micro : AppFontSize.caption, fontWeight: .w700, color: .white, letterSpacing: small ? 0.5 : 0))
                 .lineLimit(1)
                 .fixedSize(horizontal: !small, vertical: false)
         }
             .padding(.horizontal, (pill ? 10 : 8) + (pill ? 1 : 0))
-            .padding(.vertical, (small ? 3 : 4) + (pill ? 1 : 0))
+            .padding(.vertical, (small ? 2 : 4) + (pill ? 1 : 0))
             .background(shape.fill(Color.white.withValues(alpha: 0.2)))
             .overlay {
                 if pill {
@@ -689,12 +693,13 @@ private struct DetailTabBar: View {
                 ForEach(0..<4, id: \.self) { i in
                     let t = warp.map { $0.labelDistance(i, barValue: tabValue) } ?? min(abs(tabValue - CGFloat(i)), 1)
                     Button {
+                        AppHaptics.play(.selection)
                         onTap(i)
                     } label: {
                         // 16, bukan 32: dengan 32 label "Discussion" (bahasa Inggris) terpotong.
                         MarqueeTabLabel(text: labels[i], isActive: tabIndex == i, availableWidth: max(0, tabWidth - 16))
                             .replaceDefaultTextStyle(TextStyle.titleSmall.copyWith(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 fontWeight: t < 0.5 ? .w700 : .w500,
                                 color: Color.lerp(HeaderPalette.navy, HeaderPalette.steel, Double(t))
                             ))
@@ -1006,7 +1011,7 @@ private struct TextCard: View {
                 ProjectSectionHeader(icon: icon, label: label, isDark: isDark)
                 Spacer().frame(height: 8)
                 HtmlText(text, style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Color.white.withValues(alpha: 0.87) : AppColors.textPrimary,
                         height: 1.55
                     ), linkColor: isDark ? AppColors.primaryLight : AppColors.primary)
@@ -1034,7 +1039,7 @@ private struct MilestonePreviewCard: View {
                     trailing: AnyView(
                         HStack(spacing: 0) {
                             Text("\(completedCount)/\(milestones.count)")
-                                .style(TextStyle(fontSize: 12, fontWeight: .w700, color: glass.ink2))
+                                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: glass.ink2))
                             Spacer().frame(width: 2)
                             Icon(Icons.chevron_right_rounded, size: 18, color: glass.ink2)
                         }
@@ -1046,7 +1051,7 @@ private struct MilestonePreviewCard: View {
                 }
                 if milestones.count > 3 {
                     Text(L10n.projectMilestoneMoreCount(milestones.count - 3))
-                        .style(TextStyle(fontSize: 11.5, fontWeight: .w600, color: glass.textInk(AppColors.primary)))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: glass.textInk(AppColors.primary)))
                         .padding(.top, 4)
                 }
             }
@@ -1073,7 +1078,7 @@ private struct MilestonePill: View {
             Spacer().frame(width: 8)
             Text(milestone.milestoneTitle)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     color: isCompleted ? glass.ink2 : glass.ink,
                     decoration: isCompleted ? .lineThrough : nil,
                     decorationColor: glass.ink2
@@ -1083,7 +1088,7 @@ private struct MilestonePill: View {
             if let endDate = milestone.endDate {
                 Spacer().frame(width: 8)
                 Text(fmt.format(endDate))
-                    .style(TextStyle(fontSize: 11, fontWeight: isOverdue ? .w600 : .w400, color: isOverdue ? glass.textInk(AppColors.error) : glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: isOverdue ? .w600 : .w400, color: isOverdue ? glass.textInk(AppColors.error) : glass.ink2))
                     .fixedSize(horizontal: true, vertical: false)
             }
         }
@@ -1147,7 +1152,7 @@ private struct MemberAvatarStack: View {
             }
             if extra > 0 {
                 Text("+\(extra)")
-                    .style(TextStyle(fontSize: 9, fontWeight: .w700, color: glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: glass.ink2))
                     .frame(width: Self.size, height: Self.size)
                     .background(
                         ZStack {
@@ -1245,12 +1250,12 @@ private struct MemberTile: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 0) {
                     Text(member.name)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w600, color: glass.ink))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: glass.ink))
                         .lineLimit(1)
                     if isAdmin {
                         Spacer().frame(width: 6)
                         Text(L10n.projectAdmin)
-                            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: glass.chipInk(AppColors.primary)))
+                            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: glass.chipInk(AppColors.primary)))
                             .fixedSize()
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -1259,7 +1264,7 @@ private struct MemberTile: View {
                 }
                 if let email = member.email, !email.isEmpty {
                     Text(email)
-                        .style(TextStyle(fontSize: 12, color: glass.ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2))
                         .lineLimit(1)
                         .padding(.top, 2)
                 }
@@ -1268,7 +1273,7 @@ private struct MemberTile: View {
             if let rate = member.hourlyRate {
                 Spacer().frame(width: 10)
                 Text(L10n.ratePerHour("\(currencySymbol ?? "") \(numberFormatGrouped(Double(rate)))".trimmingCharacters(in: .whitespaces)))
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: glass.ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: glass.ink2))
                     .fixedSize()
             }
         }
@@ -1361,13 +1366,13 @@ private struct MilestoneSummaryBar: View {
                 HStack(spacing: 0) {
                     Text(L10n.projectMilestoneCompleted(completedCount, total))
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? Colors.white70 : AppColors.textSecondary
                         ))
                     Spacer(minLength: 0)
                     Text("\(Int((progressRatio * 100).rounded()))%")
-                        .style(TextStyle(fontSize: 13, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.success)))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.success)))
                 }
                 Spacer().frame(height: 8)
                 LinearProgressIndicator(
@@ -1418,7 +1423,7 @@ private struct MilestoneTimelineItem: View {
                 HStack(alignment: .top, spacing: 0) {
                     Text(milestone.milestoneTitle)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: isNext ? .w700 : .w600,
                             color: isCompleted ? glass.ink2 : glass.ink,
                             height: 1.35,
@@ -1430,7 +1435,7 @@ private struct MilestoneTimelineItem: View {
                     if isOverdue {
                         Spacer().frame(width: 8)
                         Text(L10n.projectMilestoneLate)
-                            .style(TextStyle(fontSize: 10, fontWeight: .w700, color: glass.chipInk(AppColors.error)))
+                            .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: glass.chipInk(AppColors.error)))
                             .fixedSize()
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
@@ -1439,7 +1444,7 @@ private struct MilestoneTimelineItem: View {
                 }
                 if !summary.isEmpty {
                     Text(summary)
-                        .style(TextStyle(fontSize: 12, color: glass.ink2, height: 1.4))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2, height: 1.4))
                         .lineLimit(2)
                         .padding(.top, 2)
                 }
@@ -1450,7 +1455,7 @@ private struct MilestoneTimelineItem: View {
                                 Icon(Icons.event_rounded, size: 12, color: dateColor)
                                 Spacer().frame(width: 4)
                                 Text(dates)
-                                    .style(TextStyle(fontSize: 11.5, fontWeight: isOverdue ? .w600 : .w500, color: dateColor))
+                                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: isOverdue ? .w600 : .w500, color: dateColor))
                                     .lineLimit(1)
                             }
                         }
@@ -1458,7 +1463,7 @@ private struct MilestoneTimelineItem: View {
                         if let cost {
                             Spacer().frame(width: 8)
                             Text(cost)
-                                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: glass.ink))
+                                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: glass.ink))
                                 .fixedSize()
                         }
                     }
@@ -1466,7 +1471,7 @@ private struct MilestoneTimelineItem: View {
                 }
             }
             .padding(.top, 1)
-            .padding(.bottom, isLast ? 14 : 18)
+            .padding(.bottom, isLast ? 14 : 16)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -1541,7 +1546,7 @@ private struct DiscussionTab: View {
         let (ok, err) = await provider.deleteDiscussion(projectId, discussion.id)
         if !ok {
             ScaffoldMessenger.shared.showSnackBar(
-                SnackBar(backgroundColor: AppColors.error, behavior: .floating) {
+                SnackBar(backgroundColor: AppColors.errorStrong, behavior: .floating) {
                     Text(err ?? L10n.discussionErrorDelete).style(nil)
                 }
             )
@@ -1669,13 +1674,13 @@ private struct DiscussionDeleteDialog: View {
         AlertDialogView(backgroundColor: AppGlass.of(isDark ? .dark : .light).dialog, radius: 16) {
             Text(L10n.delete)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
         } content: {
             Text(L10n.discussionDeleteConfirm)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
         } actions: {
             TextButtonView(onPressed: { modal?.pop(false) }) {
                 Text(L10n.cancel).style(TextStyle(color: AppGlass.of(isDark ? .dark : .light).ink2))
@@ -1732,19 +1737,19 @@ private struct FilterChip: View {
         let shape = RoundedRectangle(cornerRadius: 20)
         Text(label)
             .style(TextStyle(
-                fontSize: 12,
+                fontSize: AppFontSize.small,
                 fontWeight: .w600,
                 color: selected ? .white : (isDark ? color.withValues(alpha: 0.9) : color)
             ))
             .fixedSize()
-            .padding(.horizontal, 13)
+            .padding(.horizontal, 12 + 1)
             .frame(height: 32)
             .background(shape.fill(selected ? color : color.withValues(alpha: isDark ? 0.12 : 0.1)))
             .overlay(shape.strokeBorder(selected ? color : color.withValues(alpha: 0.3), lineWidth: 1))
             .animation(.linear(duration: 0.2), value: selected)
             .padding(.vertical, 6)
             .contentShape(Rectangle())
-            .onTapGesture(perform: onTap)
+            .pressable(haptic: .selection, action: onTap)
     }
 }
 
@@ -1758,7 +1763,7 @@ private struct DiscussionErrorState: View {
             Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 16)
             TextButtonView(
@@ -1791,7 +1796,7 @@ private struct DiscussionCard: View {
                     if let category = discussion.category {
                         Text(category.name)
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 fontWeight: .w600,
                                 color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.primary)
                             ))
@@ -1799,7 +1804,7 @@ private struct DiscussionCard: View {
                     }
                     Text(discussion.title)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
@@ -1807,7 +1812,7 @@ private struct DiscussionCard: View {
                     if discussion.createdAt != nil {
                         Spacer().frame(height: 4)
                         Text(AppDateFormatter.relativeFromDateTime(discussion.createdAt))
-                            .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1850,7 +1855,7 @@ private struct DiscussionCard: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture(perform: onTap)
+        .pressable(scale: true, action: onTap)
     }
 }
 
@@ -1926,17 +1931,17 @@ private struct DiscussionFormSheet: View {
             Spacer().frame(height: 16)
             Text(isEdit ? L10n.discussionEditTitle : L10n.discussionCreateTitle)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
             Spacer().frame(height: 16)
             Text(L10n.discussionCategoryLabel)
-                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
             Spacer().frame(height: 8)
             if categories.isEmpty {
                 Text(L10n.discussionCategoryHint)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
             } else {
                 Wrap(spacing: 8, runSpacing: 8) {
                     ForEach(Array(categories.enumerated()), id: \.offset) { _, cat in
@@ -1951,19 +1956,19 @@ private struct DiscussionFormSheet: View {
             }
             Spacer().frame(height: 16)
             Text(L10n.discussionTitleLabel)
-                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
             Spacer().frame(height: 8)
             InputField(
                 text: $title,
                 decoration: InputDecoration(
                     hintText: L10n.discussionTitleHint,
-                    hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
                     filled: true,
                     fillColor: isDark ? Color.white.withValues(alpha: 0.05) : AppColors.background,
                     contentPadding: .symmetric(horizontal: 14, vertical: 12),
                     border: .outline(radius: 12, color: nil, width: 0)
                 ),
-                style: TextStyle(fontSize: 14, color: isDark ? .white : AppColors.textPrimary),
+                style: TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary),
                 textCapitalization: .sentences,
                 maxLines: 2,
                 minLines: 1
@@ -1971,7 +1976,7 @@ private struct DiscussionFormSheet: View {
             if let error {
                 Spacer().frame(height: 8)
                 Text(error)
-                    .style(TextStyle(fontSize: 12, color: AppColors.error))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppColors.error))
             }
             Spacer().frame(height: 20)
             SheetSubmitButton(
@@ -2002,18 +2007,18 @@ private struct CategoryOptionChip: View {
         let shape = RoundedRectangle(cornerRadius: 20)
         Text(category.name)
             .style(TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: .w600,
                 color: selected ? .white : (isDark ? color.withValues(alpha: 0.9) : color)
             ))
             .fixedSize()
-            .padding(.horizontal, 13)
-            .padding(.vertical, 7)
+            .padding(.horizontal, 12 + 1)
+            .padding(.vertical, 6 + 1)
             .background(shape.fill(selected ? color : color.withValues(alpha: isDark ? 0.12 : 0.1)))
             .overlay(shape.strokeBorder(selected ? color : color.withValues(alpha: 0.35), lineWidth: 1))
             .animation(.linear(duration: 0.15), value: selected)
             .contentShape(Rectangle())
-            .onTapGesture(perform: onTap)
+            .pressable(haptic: .selection, action: onTap)
     }
 }
 
@@ -2030,7 +2035,7 @@ private struct SheetSubmitButton: View {
                     CircularProgressIndicator(color: .white, strokeWidth: 2, size: 20)
                 } else {
                     Text(label)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w600))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                 }
             }
             .replaceDefaultTextStyle(TextStyle.elevatedButton.copyWith(color: .white))
@@ -2077,7 +2082,7 @@ private struct DetailErrorScaffold: View {
                     Icon(Icons.error_outline_rounded, size: 48, color: AppColors.error)
                     Spacer().frame(height: 16)
                     Text(message)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                         .multilineTextAlignment(.center)
                     Spacer().frame(height: 16)
                     TextButtonView(onPressed: onRetry) {

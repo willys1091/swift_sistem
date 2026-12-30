@@ -33,15 +33,15 @@ private struct SettlementAdvancePickerSheet: View {
                 .padding(.top, 10)
                 .padding(.bottom, 14)
             Text(L10n.settlementPickAdvance)
-                .style(TextStyle(fontSize: 18, fontWeight: .w800, color: fg))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: fg))
                 .padding(.horizontal, 20)
             Spacer().frame(height: 4)
             Text(L10n.settlementPickAdvanceHint)
-                .style(TextStyle(fontSize: 13, color: muted))
+                .style(TextStyle(fontSize: AppFontSize.body, color: muted))
                 .padding(.horizontal, 20)
             if let createError {
                 Text(createError)
-                    .style(TextStyle(fontSize: 13, color: AppColors.error))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppColors.error))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                     .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.error.withValues(alpha: 0.1)))
@@ -141,11 +141,11 @@ private struct SettlementAdvanceTile: View {
                 Spacer().frame(width: 12)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(advance.itemName.isEmpty ? advance.code : advance.itemName)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w700, color: fg))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                         .lineLimit(2)
                     Spacer().frame(height: 4)
                     Text("\(advance.code) · \(settlementDate(advance.purchaseDate))")
-                        .style(TextStyle(fontSize: 12, color: muted))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer().frame(width: 10)
@@ -153,7 +153,7 @@ private struct SettlementAdvanceTile: View {
                     CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 20)
                 } else {
                     Text(settlementMoney(advance.price))
-                        .style(TextStyle(fontSize: 13.5, fontWeight: .w700, color: fg))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                 }
             }
             .padding(14)

@@ -44,13 +44,13 @@ private struct MenuGridCell: View {
                 .background(RoundedRectangle(cornerRadius: 14).fill(item.color.withValues(alpha: isDark ? 0.2 : 0.12)))
             Spacer().frame(height: 6)
             Text(item.label)
-                .style(TextStyle(fontSize: 11.5, fontWeight: .w600, color: isDark ? Color.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: isDark ? Color.white : AppColors.textPrimary))
                 .lineLimit(1)
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 2)
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
-        .onTapGesture(perform: item.onTap)
+        .pressable(action: item.onTap)
     }
 }

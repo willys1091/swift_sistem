@@ -16,7 +16,7 @@ final class SessionManager {
         AppDependencies.shared.permission.clearPermissions()
 
         ScaffoldMessenger.shared.clearSnackBars()
-        ScaffoldMessenger.shared.showSnackBar(SnackBar(backgroundColor: Colors.red700, duration: 3) {
+        ScaffoldMessenger.shared.showSnackBar(SnackBar(backgroundColor: AppColors.errorStrong, duration: 3) {
             HStack(spacing: 12) {
                 Icon(Icons.logout_rounded, size: 20, color: .white)
                 Text(L10n.sessionExpired).style(nil).frame(maxWidth: .infinity, alignment: .leading)

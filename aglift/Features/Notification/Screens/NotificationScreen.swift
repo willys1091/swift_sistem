@@ -50,7 +50,7 @@ struct NotificationScreen: View {
             flexibleSpace: AnyView(GlassBarBackground()),
             title: {
                 Text(L10n.notificationsTitle)
-                    .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .layoutPriority(1)
             },
@@ -105,7 +105,7 @@ private struct NotificationReadFilterBar: View {
                     let active = value == provider.unreadOnly
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: active ? .w700 : .w500,
                             color: active ? .white : (isDark ? Colors.white70 : AppColors.textSecondary)
                         ))
@@ -126,7 +126,7 @@ private struct NotificationReadFilterBar: View {
                                 .animation(.linear(duration: 0.18), value: active)
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture { provider.setUnreadOnly(value) }
+                        .pressable(haptic: .selection) { provider.setUnreadOnly(value) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                 }
@@ -185,7 +185,7 @@ private struct NotificationListBody: View {
 
     private var countLabel: some View {
         Text(L10n.notificationsCount(provider.total))
-            .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
             .padding(EdgeInsets.fromLTRB(16, 4, 16, 8))
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -281,11 +281,11 @@ private struct NotificationDateHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title.uppercased())
-                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary), letterSpacing: 0.8))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary), letterSpacing: 0.8))
                 .fixedSize()
             Spacer().frame(width: 8)
             Text("\(count)")
-                .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
+                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
                 .padding(.symmetric(horizontal: 6, vertical: 1))
                 .background(RoundedRectangle(cornerRadius: 20).fill(AppColors.primary.withValues(alpha: 0.12)))
             Spacer().frame(width: 10)

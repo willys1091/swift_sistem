@@ -41,7 +41,7 @@ struct FinanceScreen: View {
             flexibleSpace: AnyView(GlassBarBackground()),
             title: {
                 Text(L10n.finance)
-                    .style(TextStyle(fontSize: 17, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
             },
             leading: {
                 IconButtonView(icon: Icons.arrow_back_ios_new_rounded, size: 20, color: isDark ? Colors.white : AppColors.textPrimary) {
@@ -102,7 +102,7 @@ private struct FinanceSummaryTab: View {
                 balanceCard
                 Spacer().frame(height: 24)
                 Text(L10n.financeProjectSummary)
-                    .style(TextStyle(fontSize: 14, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                 Spacer().frame(height: 12)
                 FinancePlaceholderTab(
                     icon: Icons.bar_chart_rounded,
@@ -121,11 +121,11 @@ private struct FinanceSummaryTab: View {
                 Icon(Icons.account_balance_wallet_rounded, size: 16, color: Colors.white)
                 Spacer().frame(width: 6)
                 Text(L10n.financeTotalBudget)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w500, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: Colors.white))
             }
             Spacer().frame(height: 10)
             Text("Rp 0")
-                .style(TextStyle(fontSize: 28, fontWeight: .w800, color: Colors.white))
+                .style(TextStyle(fontSize: AppFontSize.hero, fontWeight: .w800, color: Colors.white))
             Spacer().frame(height: 16)
             HStack(spacing: 0) {
                 FinanceMiniStat(label: L10n.financeUsed, value: "Rp 0", color: Colors.white)
@@ -151,10 +151,10 @@ private struct FinanceMiniStat: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
-                .style(TextStyle(fontSize: 11, fontWeight: .w500, color: color))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w500, color: color))
             Spacer().frame(height: 2)
             Text(value)
-                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: color))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: color))
         }
     }
 }
@@ -176,10 +176,10 @@ private struct FinancePlaceholderTab: View {
                 )
             Spacer().frame(height: 16)
             Text(label)
-                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
             Spacer().frame(height: 6)
             Text(desc)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2, height: 1.5))
                 .multilineTextAlignment(.center)
         }
         .padding(.all(40))

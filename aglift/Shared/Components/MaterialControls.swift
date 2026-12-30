@@ -200,7 +200,7 @@ struct ChipView<Label: View, Avatar: View>: View {
         .background(RoundedRectangle(cornerRadius: radius).fill(backgroundColor ?? Color.clear))
         .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(borderColor ?? scheme.outlineVariant, lineWidth: 1))
         .contentShape(RoundedRectangle(cornerRadius: radius))
-        .onTapGesture { onTap?() }
+        .pressable(enabled: onTap != nil) { onTap?() }
     }
 }
 

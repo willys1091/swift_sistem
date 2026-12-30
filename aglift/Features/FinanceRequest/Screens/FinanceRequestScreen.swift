@@ -66,17 +66,17 @@ struct FinanceRequestScreen: View {
                             text: $searchText,
                             decoration: InputDecoration(
                                 hintText: L10n.financeRequestSearchHint,
-                                hintStyle: TextStyle(fontSize: 15, color: AppColors.textDisabled),
+                                hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                                 border: InputBorder.none
                             ),
-                            style: TextStyle(fontSize: 15, color: fg),
+                            style: TextStyle(fontSize: AppFontSize.body, color: fg),
                             textInputAction: .search,
                             autofocus: true,
                             onSubmitted: { v in provider.setSearch(v.trimmingCharacters(in: .whitespacesAndNewlines)) }
                         )
                     } else {
                         Text(kind.title)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -128,7 +128,7 @@ private struct FinanceRequestStatusFilterBar: View {
                     let active = value == selected
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: active ? .w700 : .w500,
                             color: active ? .white : (isDark ? Colors.white70 : AppColors.textSecondary)
                         ))
@@ -149,7 +149,7 @@ private struct FinanceRequestStatusFilterBar: View {
                                 .animation(.linear(duration: 0.18), value: active)
                         )
                         .contentShape(Rectangle())
-                        .onTapGesture { provider.setStatus(value) }
+                        .pressable(haptic: .selection) { provider.setStatus(value) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                 }
@@ -209,7 +209,7 @@ private struct FinanceRequestList: View {
 
     private var countLabel: some View {
         Text(L10n.financeRequestCount(provider.total))
-            .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
             .padding(EdgeInsets.fromLTRB(16, 4, 16, 8))
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -344,12 +344,12 @@ private struct FinanceRequestDateHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title.uppercased())
-                .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(colorScheme).textInk(color), letterSpacing: 0.8))
+                .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(colorScheme).textInk(color), letterSpacing: 0.8))
                 .fixedSize()
             if let count {
                 Spacer().frame(width: 8)
                 Text("\(count)")
-                    .style(TextStyle(fontSize: 10, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
+                    .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(color)))
                     .padding(.symmetric(horizontal: 6, vertical: 1))
                     .background(RoundedRectangle(cornerRadius: 20).fill(color.withValues(alpha: 0.12)))
             }
@@ -399,7 +399,7 @@ private struct FinanceRequestCard: View {
         let muted = isDark ? Colors.white54 : AppColors.textSecondary
         let accent = item.kind.accent
         GlassSurface(
-            padding: EdgeInsets.fromLTRB(14, 13, 14, 13),
+            padding: EdgeInsets.fromLTRB(14, 12, 14, 12),
             borderRadius: .circular(14),
             onTap: onTap
         ) {
@@ -411,7 +411,7 @@ private struct FinanceRequestCard: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(spacing: 0) {
                         Text(item.displayTitle)
-                            .style(TextStyle(fontSize: 14.5, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                             .lineLimit(1)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(width: 8)
@@ -422,18 +422,18 @@ private struct FinanceRequestCard: View {
                         HStack(spacing: 0) {
                             if let createdAt = item.createdAt {
                                 Text(DateFormat("d MMM", L10n.localeIdentifier).format(createdAt))
-                                    .style(TextStyle(fontSize: 12, color: muted))
+                                    .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                                     .lineLimit(1)
                                     .fixedSize()
                             }
                             Text(item.createdAt == nil ? item.code : " · \(item.code)")
-                                .style(TextStyle(fontSize: 12, color: muted))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                                 .lineLimit(1)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Spacer().frame(width: 8)
                         Text(financeMoney(item.price, symbol: item.currencySymbol))
-                            .style(TextStyle(fontSize: 14, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: fg))
                     }
                 }
             }

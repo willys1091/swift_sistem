@@ -77,11 +77,27 @@ Kelas `DateFormatter` milik Flutter (core/utils) → `AppDateFormatter`.
 
 ## Tampilan
 
+### Token desain (30 Des 2026)
+`Core/Theme/AppTokens.swift` = pasangan `lib/core/theme/app_tokens.dart` (nilainya harus sama). Penjaga:
+`python3 tools/design_tokens_check.py` (keluar 0 = bersih); padanannya di Flutter `test/design_tokens_test.dart`.
+- **Ukuran huruf:** `AppFontSize.micro/caption/small/body/title/heading/display/hero` (10, 11, 12, 14, 16, 18, 22, 26),
+  bukan angka. Dart menulis `AppFontSize.body` → Swift menulis `AppFontSize.body`. Angka hanya tersisa di replika gaya
+  Material bawaan (`AppFont.swift`, judul pemilih tanggal 32, isi `InputField` 16).
+- **Jarak:** genap sampai 16, kelipatan 4 di atasnya (sama dengan Dart; salin apa adanya).
+- **Sasaran ketuk:** `Pressable(onTap: ...)` di Dart → `.contentShape(Rectangle()).pressable { ... }`
+  (`scale: true` untuk kartu, `haptic: .selection` untuk cip / tab / segmen, `enabled:` untuk `onTap: cond ? f : null`).
+  Gesturnya tetap ketukan biasa, jadi aman di dalam ubin yang digeser. `.onTapGesture` polos hanya untuk penutup layar,
+  penyerap ketukan, dan pemberi fokus kolom (daftarnya di skrip penjaga).
+- **Tombol × kecil:** `TrailingTapZone(onTap: ...)` di Dart → `.tapZone { ... }` pada ikonnya (`.tapZone(AppTouch.min)`
+  untuk kotak isian).
+- **Getar:** `AppHaptics.play(.selection)` dst. (pasangan `AppHaptics.play(AppHaptic.selection)`).
+- **Latar pesan berteks putih:** `AppColors.errorStrong` / `successStrong` / `warningStrong`.
+
 ### Teks
 Setiap `Text` **wajib** `.style(...)` (meniru `TextStyle` Flutter, termasuk tinggi baris dan letterSpacing):
 ```swift
-Text(title).style(TextStyle(fontSize: 14, fontWeight: .w600, color: AppColors.textPrimary, letterSpacing: -0.2, height: 1.3))
-Text(name).style(fontSize: 12, color: AppColors.textSecondary)
+Text(title).style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: AppColors.textPrimary, letterSpacing: -0.2, height: 1.3))
+Text(name).style(fontSize: AppFontSize.small, color: AppColors.textSecondary)
 ```
 Field yang tidak diisi mewarisi default Flutter = `bodyMedium` (14, w400, ls 0.25, h 1.43, warna onSurface) — persis perilaku `DefaultTextStyle` di Flutter.
 Konteks Flutter dengan default lain: judul AppBar (sudah ditangani `CustomAppBar`/`MaterialAppBar`), tombol (`labelLarge`), `ListTile.title` (`bodyLarge`), isi TextField (`bodyLarge`), `Chip` (`labelLarge`), judul AlertDialog (`headlineSmall`). Untuk itu pakai `TextStyle.bodyLarge.copyWith(...)` dsb., atau `.replaceDefaultTextStyle(...)` pada container.
@@ -157,7 +173,8 @@ Kalau ada `Icons.x` yang belum ada di `Core/Theme/MaterialIcons.swift`: jalankan
 - `CachedNetworkImage(imageUrl:, placeholder: { ... }, errorWidget: { ... })`
 - `FilePicker.pickFiles(type: .image / .any, allowMultiple:) async -> [PickedFile]?` (`path`, `name`, `size`)
 - `OpenFilex.open(path) async -> OpenResult` (`.type == .done`), `PathProvider.getTemporaryDirectory()`, `UrlHelper.launchUrl(URL)`
-- `HapticFeedback.mediumImpact()` dll.
+- `HapticFeedback.mediumImpact()` dll.; getar bermakna: `AppHaptics.play(.selection / .light / .success / ...)`
+- `.pressable(scale:haptic:enabled:) { ... }`, `.tapZone(side) { ... }` (lihat "Token desain")
 
 ### Navigasi & modal
 - Akses provider: `context.read<X>()` / `watch` / `Consumer<X>` / `context.select` → `@Environment(XViewModel.self) private var x` lalu baca propertinya.

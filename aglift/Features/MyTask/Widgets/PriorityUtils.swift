@@ -6,6 +6,7 @@ enum PriorityUtils {
         case "low": return AppColors.success
         case "medium": return AppColors.info
         case "high": return Color(hex: 0xFFF57C00)
+        case "urgent": return AppColors.error
         default: return AppColors.textSecondary
         }
     }

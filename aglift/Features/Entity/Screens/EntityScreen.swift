@@ -51,7 +51,7 @@ struct EntityScreen: View {
         let subtle = dark ? steel : glass.ink2
         return HStack(spacing: 0) {
             Text(entityPersonInitials(displayName))
-                .style(TextStyle(fontSize: 17, fontWeight: .w800, color: Color(hex: 0xFF00284F)))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: Color(hex: 0xFF00284F)))
                 .frame(width: 50, height: 50)
                 .background(
                     Circle()
@@ -61,15 +61,15 @@ struct EntityScreen: View {
             Spacer().frame(width: 14)
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.entityGreeting)
-                    .style(TextStyle(fontSize: 13, color: subtle))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: subtle))
                 Spacer().frame(height: 1)
                 Text(displayName)
-                    .style(TextStyle(fontSize: 19, fontWeight: .w700, color: glass.ink, letterSpacing: -0.2))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: glass.ink, letterSpacing: -0.2))
                     .lineLimit(1)
                 if let email = auth.currentUser?.email, !email.isEmpty {
                     Spacer().frame(height: 2)
                     Text(email)
-                        .style(TextStyle(fontSize: 12.5, color: subtle))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: subtle))
                         .lineLimit(1)
                 }
             }
@@ -78,21 +78,21 @@ struct EntityScreen: View {
             HStack(spacing: 6) {
                 Icon(Icons.logout_rounded, size: 15, color: dark ? .white : glass.ink)
                 Text(L10n.logout)
-                    .style(TextStyle(fontSize: 12.5, fontWeight: .w600, color: dark ? .white : glass.ink))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: dark ? .white : glass.ink))
             }
-            .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 7))
+            .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 6))
             .padding(1)
             .background(Capsule().fill(dark ? Color.white.withValues(alpha: 0.12) : glass.track))
             .overlay(Capsule().strokeBorder(dark ? Color(.sRGB, red: 150 / 255, green: 190 / 255, blue: 230 / 255, opacity: 0.35) : glass.sep, lineWidth: 1))
             .frame(minHeight: 44)
             .contentShape(Rectangle())
-            .onTapGesture { Task { await logout() } }
+            .pressable { Task { await logout() } }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(L10n.logout)
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { Task { await logout() } }
         }
-        .padding(EdgeInsets(top: 20, leading: 24, bottom: 26, trailing: 16))
+        .padding(EdgeInsets(top: 20, leading: 24, bottom: 24, trailing: 16))
         .frame(maxWidth: .infinity)
         .background(
             GlassSurface(borderRadius: .vertical(bottom: 28), fill: glass.bar, blur: 24) {
@@ -125,10 +125,10 @@ struct EntityScreen: View {
         let glass = AppGlass.of(colorScheme)
         return VStack(alignment: .leading, spacing: 0) {
             Text(L10n.entitySelectTitle)
-                .style(TextStyle(fontSize: 20, fontWeight: .w800, color: glass.isDark ? glass.ink : Color(hex: 0xFF00284F), letterSpacing: -0.3))
+                .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w800, color: glass.isDark ? glass.ink : Color(hex: 0xFF00284F), letterSpacing: -0.3))
             Spacer().frame(height: 4)
             Text(L10n.entitySelectSubtitle)
-                .style(TextStyle(fontSize: 14, color: glass.ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -174,10 +174,10 @@ struct EntityScreen: View {
                     .background(Circle().fill(AppColors.error.withValues(alpha: 0.1)))
                 Spacer().frame(height: 16)
                 Text(L10n.entityLoadFailed)
-                    .style(TextStyle(fontSize: 16, fontWeight: .w600, color: AppGlass.of(colorScheme).ink))
+                    .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: AppGlass.of(colorScheme).ink))
                 Spacer().frame(height: 6)
                 Text(provider.errorMessage ?? "")
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                     .multilineTextAlignment(.center)
                 Spacer().frame(height: 24)
                 CustomButton(label: L10n.retry, onPressed: { Task { await provider.fetchWorkspaces() } }, icon: Icons.refresh_rounded)
@@ -194,10 +194,10 @@ struct EntityScreen: View {
                     .background(Circle().fill(AppColors.primary.withValues(alpha: 0.1)))
                 Spacer().frame(height: 16)
                 Text(L10n.entityEmpty)
-                    .style(TextStyle(fontSize: 16, fontWeight: .w600, color: AppGlass.of(colorScheme).ink))
+                    .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: AppGlass.of(colorScheme).ink))
                 Spacer().frame(height: 6)
                 Text(L10n.entityEmptyDesc)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                     .multilineTextAlignment(.center)
                 Spacer().frame(height: 24)
                 CustomButton(label: L10n.reload, onPressed: { Task { await provider.fetchWorkspaces() } }, icon: Icons.refresh_rounded)
@@ -226,7 +226,7 @@ struct EntityScreen: View {
         return GlassSurface(padding: EdgeInsets.all(16)) {
             HStack(spacing: 0) {
                 Text(entityCompanyInitials(entity.companyName))
-                    .style(TextStyle(fontSize: 17, fontWeight: .w800, color: .white, letterSpacing: 0.5))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: .white, letterSpacing: 0.5))
                     .frame(width: 52, height: 52)
                     .background(
                         RoundedRectangle(cornerRadius: 14)
@@ -239,10 +239,10 @@ struct EntityScreen: View {
                 Spacer().frame(width: 16)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(entity.companyName)
-                        .style(TextStyle(fontSize: 15, fontWeight: .w600, color: glass.ink))
+                        .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w600, color: glass.ink))
                     Spacer().frame(height: 4)
                     Text(entity.appName)
-                        .style(TextStyle(fontSize: 12, fontWeight: .w600, color: glass.ink2, letterSpacing: 0.5))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: glass.ink2, letterSpacing: 0.5))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
                         .background(RoundedRectangle(cornerRadius: 6).fill(glass.inset))
@@ -257,7 +257,7 @@ struct EntityScreen: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { selectAndEnter(entity) }
+        .pressable(scale: true) { selectAndEnter(entity) }
         .padding(.bottom, 12)
     }
 }

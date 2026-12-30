@@ -81,9 +81,9 @@ struct ViewActivitySheet: View {
             }
         } else if modal?.isShown ?? true {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating,
-                margin: EdgeInsets(top: 5, leading: 15, bottom: 10, trailing: 15),
+                margin: EdgeInsets(top: 5, leading: 15, bottom: 10, trailing: 15), // luar-skala: margin bawaan SnackBar mengambang Material
                 radius: 4
             ) {
                 Text(provider.actionError ?? L10n.generalError).style(nil)
@@ -132,7 +132,7 @@ struct ViewActivitySheet: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(typeLabel)
                         .style(TextStyle(
-                            fontSize: 10,
+                            fontSize: AppFontSize.micro,
                             fontWeight: .w700,
                             color: indicatorColor
                         ))
@@ -141,10 +141,10 @@ struct ViewActivitySheet: View {
                             RoundedRectangle(cornerRadius: 4)
                                 .fill(indicatorColor.withValues(alpha: 0.1))
                         )
-                    Spacer().frame(height: 3)
+                    Spacer().frame(height: 2)
                     Text(item.userName ?? L10n.defaultUserName)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? Colors.white : AppColors.textPrimary
                         ))
@@ -153,13 +153,13 @@ struct ViewActivitySheet: View {
                     Spacer().frame(height: 2)
                     Text(timestamp)
                         .style(TextStyle(
-                            fontSize: 11,
+                            fontSize: AppFontSize.caption,
                             color: AppColors.textDisabled
                         ))
                     if let editedAt {
                         Text(L10n.activityEditedAt(editedAt))
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 color: isDark ? Colors.white38 : AppColors.textDisabled,
                                 italic: true
                             ))
@@ -174,12 +174,12 @@ struct ViewActivitySheet: View {
                             Spacer().frame(width: 4)
                             Text(L10n.subTaskActionEdit)
                                 .style(TextStyle(
-                                    fontSize: 12,
+                                    fontSize: AppFontSize.small,
                                     fontWeight: .w600,
                                     color: AppGlass.of(colorScheme).chipInk(AppColors.primary)
                                 ))
                         }
-                        .padding(.symmetric(horizontal: 12, vertical: 7))
+                        .padding(.symmetric(horizontal: 12, vertical: 6))
                         .background(
                             RoundedRectangle(cornerRadius: 8)
                                 .fill(AppColors.primary.withValues(alpha: 0.10))
@@ -199,7 +199,7 @@ struct ViewActivitySheet: View {
                 ScrollView {
                     Text(htmlToPlainText(item.content))
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             color: isDark ? Color.white.withValues(alpha: 0.85) : AppColors.textPrimary,
                             height: 1.6
                         ))

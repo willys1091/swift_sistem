@@ -92,7 +92,7 @@ struct DiscussionDetailScreen: View {
 
     private func showError(_ message: String) {
         ScaffoldMessenger.shared.showSnackBar(
-            SnackBar(backgroundColor: AppColors.error, behavior: .floating) {
+            SnackBar(backgroundColor: AppColors.errorStrong, behavior: .floating) {
                 Text(message).style(nil)
             }
         )
@@ -110,14 +110,14 @@ struct DiscussionDetailScreen: View {
                             if let category = discussion.category {
                                 Text(category.name)
                                     .style(TextStyle(
-                                        fontSize: 11,
+                                        fontSize: AppFontSize.caption,
                                         fontWeight: .w500,
                                         color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.primary)
                                     ))
                             }
                             Text(discussion.title)
                                 .style(TextStyle(
-                                    fontSize: 15,
+                                    fontSize: AppFontSize.title,
                                     fontWeight: .w700,
                                     color: isDark ? .white : AppColors.textPrimary
                                 ))
@@ -214,7 +214,7 @@ private struct RepliesErrorState: View {
             Icon(Icons.cloud_off_rounded, size: 48, color: AppColors.textDisabled)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 16)
             TextButtonView(
@@ -242,14 +242,14 @@ private struct DeleteReplyDialog: View {
         AlertDialogView(backgroundColor: AppGlass.of(isDark ? .dark : .light).dialog, radius: 16) {
             Text(L10n.discussionReplyDelete)
                 .style(TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w700,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
         } content: {
             Text(L10n.discussionReplyDeleteConfirm)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     color: AppGlass.of(isDark ? .dark : .light).ink2
                 ))
         } actions: {
@@ -278,14 +278,14 @@ private struct EmptyReplies: View {
             Spacer().frame(height: 16)
             Text(L10n.discussionNoReplies)
                 .style(TextStyle(
-                    fontSize: 15,
+                    fontSize: AppFontSize.title,
                     fontWeight: .w600,
                     color: isDark ? Colors.white54 : AppColors.textSecondary
                 ))
             Spacer().frame(height: 6)
             Text(L10n.discussionNoRepliesDesc)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     color: AppGlass.of(isDark ? .dark : .light).ink2
                 ))
                 .multilineTextAlignment(.center)
@@ -312,14 +312,14 @@ private struct ReplyCard: View {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(reply.user?.name ?? L10n.discussionUnknownUser)
                                 .style(TextStyle(
-                                    fontSize: 13,
+                                    fontSize: AppFontSize.body,
                                     fontWeight: .w600,
                                     color: isDark ? .white : AppColors.textPrimary
                                 ))
                             if reply.createdAt != nil {
                                 Text(AppDateFormatter.relativeFromDateTime(reply.createdAt))
                                     .style(TextStyle(
-                                        fontSize: 11,
+                                        fontSize: AppFontSize.caption,
                                         color: AppGlass.of(isDark ? .dark : .light).ink2
                                     ))
                             }
@@ -335,7 +335,7 @@ private struct ReplyCard: View {
                     }
                     Spacer().frame(height: 4)
                     HtmlText(reply.body, style: TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             color: isDark ? Color.white.withValues(alpha: 0.85) : AppColors.textPrimary,
                             height: 1.5
                         ))
@@ -353,7 +353,7 @@ private struct ReplyAvatar: View {
     var body: some View {
         Text(initials)
             .style(TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: .w800,
                 color: .white
             ))
@@ -437,7 +437,7 @@ private struct ReplyMenuEntry: View {
             Spacer().frame(width: 10)
             Text(label)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     color: isDark ? .white : AppColors.textPrimary
                 ))
         }
@@ -462,7 +462,7 @@ private struct BottomBar: View {
                     Spacer().frame(width: 6)
                     Text("\(L10n.discussionReplyEdit): \(editingName ?? "")")
                         .style(TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.small,
                             fontWeight: .w500,
                             color: AppGlass.of(isDark ? .dark : .light).textInk(AppColors.primary)
                         ))
@@ -485,7 +485,7 @@ private struct BottomBar: View {
                     decoration: InputDecoration(
                         hintText: L10n.discussionReplyHint,
                         hintStyle: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             color: AppGlass.of(isDark ? .dark : .light).ink2
                         ),
                         filled: true,
@@ -495,7 +495,7 @@ private struct BottomBar: View {
                         isDense: true
                     ),
                     style: TextStyle(
-                        fontSize: 14,
+                        fontSize: AppFontSize.body,
                         color: isDark ? .white : AppColors.textPrimary
                     ),
                     textInputAction: .newline,
@@ -540,8 +540,6 @@ private struct SendButton: View {
             Circle().fill(isBusy ? AppColors.primary.withValues(alpha: 0.5) : AppColors.primary)
         )
         .contentShape(Circle())
-        .onTapGesture {
-            if !isBusy { onSubmit() }
-        }
+        .pressable(enabled: !isBusy) { onSubmit() }
     }
 }

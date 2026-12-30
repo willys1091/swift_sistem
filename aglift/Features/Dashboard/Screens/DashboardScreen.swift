@@ -416,20 +416,20 @@ struct DashboardScreen: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Text(L10n.dashboardTodayTasks)
-                    .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
                 Spacer().frame(width: 8)
                 CountBadge(count: count, color: isDark ? AppColors.primaryLight : AppColors.primary, isDark: isDark)
                 Spacer(minLength: 0)
                 HStack(spacing: 0) {
                     Text(L10n.dashboardSeeAll)
-                        .style(TextStyle(fontSize: 12, fontWeight: .w600, color: glass.wallpaperInk(AppColors.primary)))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: glass.wallpaperInk(AppColors.primary)))
                     Spacer().frame(width: 4)
                     Icon(Icons.arrow_forward_rounded, size: 12, color: glass.wallpaperInk(AppColors.primary))
                 }
                 .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
                 .background(RoundedRectangle(cornerRadius: 8).fill(AppColors.primary.withValues(alpha: 0.1)))
                 .contentShape(Rectangle())
-                .onTapGesture { openMyTask("today") }
+                .pressable { openMyTask("today") }
             }
             Spacer().frame(height: 10)
             Group {
@@ -455,27 +455,27 @@ struct DashboardScreen: View {
                                     Spacer().frame(width: 10)
                                     VStack(alignment: .leading, spacing: 0) {
                                         Text(task.heading)
-                                            .style(TextStyle(fontSize: 13, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
+                                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
                                             .lineLimit(1)
                                         if let projectName = task.projectName {
                                             Spacer().frame(height: 2)
                                             Text(projectName)
-                                                .style(TextStyle(fontSize: 11, color: glass.ink2))
+                                                .style(TextStyle(fontSize: AppFontSize.caption, color: glass.ink2))
                                                 .lineLimit(1)
                                         }
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     Spacer().frame(width: 8)
                                     Text(priorityLabel)
-                                        .style(TextStyle(fontSize: 10, fontWeight: .w700, color: glass.chipInk(priorityColor)))
-                                        .padding(EdgeInsets.symmetric(horizontal: 7, vertical: 2))
+                                        .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: glass.chipInk(priorityColor)))
+                                        .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
                                         .background(RoundedRectangle(cornerRadius: 6).fill(priorityColor.withValues(alpha: 0.12)))
                                     if task.isOverdue {
                                         Spacer().frame(width: 6)
-                                        Text("⚠️").style(TextStyle(fontSize: 12))
+                                        Text("⚠️").style(TextStyle(fontSize: AppFontSize.small))
                                     }
                                 }
-                                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 11))
+                                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 10))
                                 if !isLast {
                                     FDivider(height: 1, indent: 32, endIndent: 14, color: borderColor)
                                 }
@@ -483,7 +483,7 @@ struct DashboardScreen: View {
                         }
                         if extra > 0 {
                             Text(L10n.dashboardMoreItems(extra))
-                                .style(TextStyle(fontSize: 12, color: glass.ink2, italic: true))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: glass.ink2, italic: true))
                                 .padding(EdgeInsets.fromLTRB(14, 4, 14, 12))
                         }
                     }
@@ -530,11 +530,11 @@ struct DashboardScreen: View {
                                         Spacer().frame(width: 10)
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text(item.title)
-                                                .style(TextStyle(fontSize: 13, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
+                                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
                                                 .lineLimit(1)
                                             Spacer().frame(height: 2)
                                             Text(meta)
-                                                .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).ink2))
+                                                .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).ink2))
                                                 .lineLimit(1)
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -631,20 +631,20 @@ struct DashboardScreen: View {
                                         Spacer().frame(width: 10)
                                         VStack(alignment: .leading, spacing: 0) {
                                             Text(task.heading)
-                                                .style(TextStyle(fontSize: 13, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
+                                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color.white : AppColors.textPrimary))
                                                 .lineLimit(2)
                                             if let projectName = task.projectName {
                                                 Spacer().frame(height: 2)
                                                 Text(projectName)
-                                                    .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).ink2))
+                                                    .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).ink2))
                                                     .lineLimit(1)
                                             }
                                         }
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                         Spacer().frame(width: 8)
                                         Text(label)
-                                            .style(TextStyle(fontSize: 11, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(labelColor)))
-                                            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 3))
+                                            .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: AppGlass.of(colorScheme).chipInk(labelColor)))
+                                            .padding(EdgeInsets.symmetric(horizontal: 8, vertical: 2))
                                             .background(RoundedRectangle(cornerRadius: 8).fill(labelColor.withValues(alpha: labelColor == AppColors.warning ? 0.15 : 0.12)))
                                     }
                                     .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
@@ -661,7 +661,7 @@ struct DashboardScreen: View {
                                     Icon(Icons.warning_amber_rounded, size: 14, color: AppGlass.of(colorScheme).accentInk(AppColors.error))
                                     Spacer().frame(width: 6)
                                     Text(L10n.dashboardOverdueTasks(dash.overdueTotal))
-                                        .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.error)))
+                                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.error)))
                                         .lineLimit(1)
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                     Icon(Icons.arrow_forward_rounded, size: 12, color: AppGlass.of(colorScheme).accentInk(AppColors.error))
@@ -681,7 +681,7 @@ struct DashboardScreen: View {
         let isDark = colorScheme == .dark
         return VStack(alignment: .leading, spacing: 0) {
             Text(L10n.dashboardQuickAccess)
-                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
             Spacer().frame(height: 12)
             MenuGrid(items: [
                 MenuGridItem(icon: Icons.task_alt_rounded, label: L10n.myTask, color: AppColors.primary) {
@@ -763,19 +763,19 @@ struct DashboardScreen: View {
                         Icon(greetingIcon, size: 16, color: Colors.white70)
                         Spacer().frame(width: 6)
                         Text("\(greeting) · \(dateStr)")
-                            .style(TextStyle(fontSize: 13, fontWeight: .w400, color: Color.white.withValues(alpha: 0.8)))
+                            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w400, color: Color.white.withValues(alpha: 0.8)))
                             .lineLimit(1)
                     }
                     Spacer().frame(height: 4)
                     Text(userName)
-                        .style(TextStyle(fontSize: 22, fontWeight: .w700, color: Colors.white, height: 1.2))
+                        .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w700, color: Colors.white, height: 1.2))
                     if let department = entity?.department {
                         Spacer().frame(height: 4)
                         HStack(spacing: 0) {
                             Icon(Icons.work_outline_rounded, size: 12, color: steel)
-                            Spacer().frame(width: 5)
+                            Spacer().frame(width: 4)
                             Text(department)
-                                .style(TextStyle(fontSize: 13, color: steel))
+                                .style(TextStyle(fontSize: AppFontSize.body, color: steel))
                                 .lineLimit(1)
                         }
                     }
@@ -783,9 +783,9 @@ struct DashboardScreen: View {
                         Spacer().frame(height: 4)
                         HStack(spacing: 0) {
                             Icon(Icons.business_rounded, size: 12, color: steel)
-                            Spacer().frame(width: 5)
+                            Spacer().frame(width: 4)
                             Text(workspaceName)
-                                .style(TextStyle(fontSize: 13, fontWeight: .w600, color: Colors.white))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: Colors.white))
                                 .lineLimit(1)
                             if canSwitch {
                                 Spacer().frame(width: 4)
@@ -794,9 +794,7 @@ struct DashboardScreen: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
-                        .onTapGesture {
-                            if canSwitch { showEntitySwitcher() }
-                        }
+                        .pressable(enabled: canSwitch) { showEntitySwitcher() }
                         .accessibilityElement(children: .combine)
                         .accessibilityAction {
                             if canSwitch { showEntitySwitcher() }
@@ -833,7 +831,7 @@ struct DashboardScreen: View {
             }
             .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(18)
+        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(alignment: .topTrailing) {
             Circle()
@@ -963,7 +961,7 @@ private struct CountBadge: View {
 
     var body: some View {
         Text("\(count)")
-            .style(TextStyle(fontSize: 11, fontWeight: .w700, color: color))
+            .style(TextStyle(fontSize: AppFontSize.caption, fontWeight: .w700, color: color))
             .padding(EdgeInsets.symmetric(horizontal: 6, vertical: 2))
             .background(RoundedRectangle(cornerRadius: 6).fill((background ?? color).withValues(alpha: isDark ? 0.22 : 0.12)))
     }
@@ -985,10 +983,10 @@ private struct TodayEmptyState: View {
             Spacer().frame(width: 12)
             VStack(alignment: .leading, spacing: 0) {
                 Text(title)
-                    .style(TextStyle(fontSize: 14, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: isDark ? Colors.white : AppColors.textPrimary))
                 Spacer().frame(height: 2)
                 Text(subtitle)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2, height: 1.35))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2, height: 1.35))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -1031,9 +1029,9 @@ private struct NotificationBell: View {
             .overlay(alignment: .topTrailing) {
                 if count > 0 {
                     Text(count > 99 ? "99+" : "\(count)")
-                        .style(TextStyle(fontSize: 9, fontWeight: .w700, color: Colors.white, height: 1))
+                        .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w700, color: Colors.white, height: 1))
                         .fixedSize()
-                        .padding(.horizontal, 5)
+                        .padding(.horizontal, 4)
                         .frame(minWidth: 18, minHeight: 18, maxHeight: 18)
                         .background(
                             ZStack {
@@ -1046,7 +1044,7 @@ private struct NotificationBell: View {
             }
             .padding(EdgeInsets.fromLTRB(4, 10, 4, 10))
             .contentShape(Rectangle())
-            .onTapGesture(perform: onTap)
+            .pressable(action: onTap)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(L10n.dashboardNotifications): \(count)")
             .accessibilityAddTraits(.isButton)
@@ -1066,7 +1064,7 @@ private struct DashboardSectionHeader: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(title)
-                .style(TextStyle(fontSize: 15, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: isDark ? Color.white : AppColors.textPrimary))
                 .lineLimit(1)
             if count > 0 {
                 Spacer().frame(width: 8)
@@ -1075,7 +1073,7 @@ private struct DashboardSectionHeader: View {
             Spacer(minLength: 0)
             HStack(spacing: 0) {
                 Text(L10n.dashboardSeeAll)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(colorScheme).wallpaperInk(AppColors.primary)))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(colorScheme).wallpaperInk(AppColors.primary)))
                 Spacer().frame(width: 4)
                 Icon(Icons.arrow_forward_rounded, size: 12, color: AppGlass.of(colorScheme).wallpaperInk(AppColors.primary))
             }
@@ -1083,7 +1081,7 @@ private struct DashboardSectionHeader: View {
             .background(RoundedRectangle(cornerRadius: 8).fill(AppColors.primary.withValues(alpha: 0.1)))
             .fixedSize()
             .contentShape(Rectangle())
-            .onTapGesture(perform: onSeeAll)
+            .pressable(action: onSeeAll)
         }
     }
 }
@@ -1112,7 +1110,7 @@ private struct DashboardCompactEmpty: View {
             Icon(icon, size: 16, color: color)
             Spacer().frame(width: 8)
             Text(text)
-                .style(TextStyle(fontSize: 13, color: isDark ? Colors.white70 : AppColors.textSecondary))
+                .style(TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white70 : AppColors.textSecondary))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -1129,11 +1127,11 @@ private struct GreetingStat: View {
     var body: some View {
         let content = VStack(spacing: 0) {
             Text(value)
-                .style(TextStyle(fontSize: 20, fontWeight: .w800, color: Colors.white, height: 1))
+                .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w800, color: Colors.white, height: 1))
                 .lineLimit(1)
-            Spacer().frame(height: 5)
+            Spacer().frame(height: 4)
             Text(label)
-                .style(TextStyle(fontSize: 11, color: Color(hex: 0xFFB8D2EC)))
+                .style(TextStyle(fontSize: AppFontSize.caption, color: Color(hex: 0xFFB8D2EC)))
                 .lineLimit(1)
         }
         .padding(EdgeInsets.symmetric(horizontal: 4, vertical: 2))
@@ -1142,7 +1140,7 @@ private struct GreetingStat: View {
 
         if let onTap {
             content
-                .onTapGesture(perform: onTap)
+                .pressable(action: onTap)
                 .accessibilityElement(children: .combine)
                 .accessibilityAction { onTap() }
         } else {
@@ -1170,13 +1168,13 @@ private struct TodayProgressRing: View {
 
         VStack(spacing: 0) {
             Text(value)
-                .style(TextStyle(fontSize: 18, fontWeight: .w800, color: Colors.white, height: 1))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: Colors.white, height: 1))
                 .lineLimit(1)
                 .minimumScaleFactor(0.3)
                 .frame(maxWidth: 58)
-            Spacer().frame(height: 3)
+            Spacer().frame(height: 2)
             Text(caption.uppercased())
-                .style(TextStyle(fontSize: 8, fontWeight: .w600, color: Color(hex: 0xFFB8D2EC), letterSpacing: 0.4, height: 1.2))
+                .style(TextStyle(fontSize: AppFontSize.micro, fontWeight: .w600, color: Color(hex: 0xFFB8D2EC), letterSpacing: 0.4, height: 1.2))
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .frame(width: 54)
@@ -1239,7 +1237,7 @@ private struct EntitySwitcherSheet: View {
                     .padding(.top, 12)
                 HStack(spacing: 0) {
                     Text(L10n.switchWorkspace)
-                        .style(TextStyle(fontSize: 17, fontWeight: .w700, color: glass.ink))
+                        .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: glass.ink))
                     Spacer(minLength: 0)
                     IconButtonView(icon: Icons.close_rounded, size: 20, color: glass.ink2, padding: 0, onPressed: {
                         modal?.pop()
@@ -1308,10 +1306,10 @@ private struct EntityTile: View {
                 Spacer().frame(width: 16)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(entity.companyName)
-                        .style(TextStyle.bodyLarge.copyWith(fontSize: 15, fontWeight: .w600, color: isActive ? AppGlass.of(colorScheme).textInk(AppColors.primary) : AppGlass.of(colorScheme).ink))
+                        .style(TextStyle.bodyLarge.copyWith(fontSize: AppFontSize.title, fontWeight: .w600, color: isActive ? AppGlass.of(colorScheme).textInk(AppColors.primary) : AppGlass.of(colorScheme).ink))
                     Spacer().frame(height: 1.26)
                     Text(entity.appName)
-                        .style(TextStyle.bodyMedium.copyWith(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle.bodyMedium.copyWith(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
                 }
                 .padding(.vertical, 8)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -1457,16 +1455,16 @@ private struct QuickAddMenu: View, Animatable {
                 }
                 VStack(spacing: 2) {
                     Text(activeOption.label)
-                        .style(TextStyle(fontSize: 17, fontWeight: .w800, color: Colors.white))
+                        .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: Colors.white))
                         .shadow(color: Colors.black54, radius: flutterShadowRadius(10), x: 0, y: 2)
                     if activeOption.description != activeOption.label {
                         Text(activeOption.description)
-                            .style(TextStyle(fontSize: 12.5, color: Colors.white.withValues(alpha: 0.85)))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: Colors.white.withValues(alpha: 0.85)))
                             .shadow(color: Colors.black54, radius: flutterShadowRadius(8), x: 0, y: 1)
                     }
                 }
                 .multilineTextAlignment(.center)
-                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 7))
+                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 6))
                 // Garis tepi 1pt ikut menambah ukuran, seperti Border.all di Flutter.
                 .padding(1)
                 .background(
@@ -1750,7 +1748,7 @@ private struct FanAction: View {
                     ])
                 Spacer().frame(height: 6)
                 Text(option.label)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: Colors.white))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: Colors.white))
                     .shadow(color: Colors.black45, radius: flutterShadowRadius(6), x: 0, y: 1)
                     .lineLimit(1)
                     .fixedSize()

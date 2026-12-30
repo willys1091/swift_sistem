@@ -16,14 +16,14 @@ struct RequirementChip: View {
         InkWell(radius: 15, highlightColor: pressed, onTap: onTap) {
             HStack(spacing: 0) {
                 Icon(icon, size: 14, color: ink)
-                Spacer().frame(width: 7)
+                Spacer().frame(width: 6)
                 RequirementChipLabel {
                     Text(label)
-                        .style(TextStyle(fontSize: 12.5, fontWeight: .w500, color: ink, height: 1.25))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w500, color: ink, height: 1.25))
                         .lineLimit(1)
                 }
                 if onTap != nil {
-                    Spacer().frame(width: 7)
+                    Spacer().frame(width: 6)
                     Icon(Icons.arrow_forward_rounded, size: 12, color: ink.withValues(alpha: 0.55))
                 }
             }
@@ -62,7 +62,7 @@ struct RequirementList<Chips: View>: View {
         let glass = AppGlass.of(colorScheme)
         Wrap(spacing: 6, runSpacing: 6) {
             Text(label)
-                .style(fontSize: 12.5, color: glass.ink2)
+                .style(fontSize: AppFontSize.small, color: glass.ink2)
                 .padding(.trailing, 2)
             chips()
         }

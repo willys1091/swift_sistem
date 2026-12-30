@@ -11,19 +11,19 @@ struct ActivityPill: View {
         HStack(alignment: .center, spacing: 0) {
             Text(label)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: selected ? Colors.white : AppGlass.of(colorScheme).accentInk(AppColors.primary)
                 ))
             if let count {
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text("\(count)")
                     .style(TextStyle(
-                        fontSize: 10,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w700,
                         color: selected ? Colors.white : AppGlass.of(colorScheme).accentInk(AppColors.primary)
                     ))
-                    .padding(.symmetric(horizontal: 5, vertical: 1))
+                    .padding(.symmetric(horizontal: 4, vertical: 1))
                     .background(
                         RoundedRectangle(cornerRadius: 8)
                             .fill(selected
@@ -32,7 +32,7 @@ struct ActivityPill: View {
                     )
             }
         }
-        .padding(.symmetric(horizontal: 12, vertical: 5))
+        .padding(.symmetric(horizontal: 12, vertical: 4))
         .background(
             RoundedRectangle(cornerRadius: 20)
                 .fill(selected
@@ -42,7 +42,7 @@ struct ActivityPill: View {
         )
         .padding(.symmetric(vertical: 8))
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -70,7 +70,7 @@ struct ActivityTile: View {
                     HStack(alignment: .center, spacing: 0) {
                         Text(item.userName ?? L10n.defaultUserName)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 fontWeight: .w600,
                                 color: isDark ? Colors.white : AppColors.textPrimary
                             ))
@@ -79,7 +79,7 @@ struct ActivityTile: View {
                         Spacer().frame(width: 6)
                         Text(item.isComment ? L10n.taskComments : L10n.taskNotes)
                             .style(TextStyle(
-                                fontSize: 9,
+                                fontSize: AppFontSize.micro,
                                 fontWeight: .w700,
                                 color: AppGlass.of(isDark ? .dark : .light).chipInk(indicatorColor)
                             ))
@@ -94,20 +94,20 @@ struct ActivityTile: View {
                     if item.isEdited {
                         Text(L10n.activityEditedAt(AppDateFormatter.relativeFromDateTime(item.updatedAt)))
                             .style(TextStyle(
-                                fontSize: 11,
+                                fontSize: AppFontSize.caption,
                                 color: isDark ? Colors.white38 : AppGlass.of(isDark ? .dark : .light).ink2,
                                 italic: true
                             ))
                             .fixedSize()
                     } else {
                         Text(Self.timestamp(item.createdAt))
-                            .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                             .fixedSize()
                     }
                 }
-                Spacer().frame(height: 5)
+                Spacer().frame(height: 4)
                 HtmlText(item.content, style: TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         color: isDark ? Color.white.withValues(alpha: 0.8) : AppColors.textPrimary,
                         height: 1.5
                     ), linkColor: isDark ? AppColors.primaryLight : AppColors.primary, maxLines: 3)
@@ -136,7 +136,7 @@ struct ActivityTile: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.fromLTRB(10, 10, 10, 10))
-        .padding(.leading, 3)
+        .padding(.leading, 3) // luar-skala: ruang strip kiri 3 px (Flutter: Container(width: 3))
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(alignment: .leading) {
             Rectangle()

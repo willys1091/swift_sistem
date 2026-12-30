@@ -81,7 +81,7 @@ struct TicketFormScreen: View {
         if let err {
             Fluttertoast.showToast(
                 msg: err,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: .white
             )
             return
@@ -113,7 +113,7 @@ struct TicketFormScreen: View {
             submitting = false
             Fluttertoast.showToast(
                 msg: error ?? L10n.ticketCreateFailed,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: .white
             )
             return
@@ -159,7 +159,7 @@ struct TicketFormScreen: View {
             submitting = false
             Fluttertoast.showToast(
                 msg: error ?? L10n.ticketUpdateFailed,
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 textColor: .white
             )
             return
@@ -186,7 +186,7 @@ struct TicketFormScreen: View {
         AppRouter.shared.pop(true)
         Fluttertoast.showToast(
             msg: L10n.ticketUpdated,
-            backgroundColor: AppColors.success,
+            backgroundColor: AppColors.successStrong,
             textColor: .white
         )
     }
@@ -241,7 +241,7 @@ struct TicketFormScreen: View {
                     title: {
                         Text(isEdit ? L10n.ticketFormEditTitle : L10n.ticketFormTitle)
                             .style(TextStyle(
-                                fontSize: 17,
+                                fontSize: AppFontSize.heading,
                                 fontWeight: .w700,
                                 color: isDark ? .white : AppColors.textPrimary
                             ))
@@ -305,7 +305,7 @@ struct TicketFormScreen: View {
                             error: triedSubmit && subjectText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                         ),
                         style: TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             color: isDark ? .white : AppColors.textPrimary
                         ),
                         textCapitalization: .sentences
@@ -323,7 +323,7 @@ struct TicketFormScreen: View {
                                 error: triedSubmit && messageText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                             ),
                             style: TextStyle(
-                                fontSize: 14,
+                                fontSize: AppFontSize.body,
                                 color: isDark ? .white : AppColors.textPrimary
                             ),
                             textCapitalization: .sentences,
@@ -461,7 +461,7 @@ struct TicketFormScreen: View {
             TicketElevatedButton(
                 backgroundColor: AppColors.primary,
                 foregroundColor: .white,
-                verticalPadding: 15,
+                verticalPadding: 14,
                 radius: 12,
                 onPressed: submitting ? nil : { Task { await submit() } }
             ) {
@@ -470,7 +470,7 @@ struct TicketFormScreen: View {
                         .frame(width: 20, height: 20)
                 } else {
                     Text(isEdit ? L10n.ticketFormSave : L10n.ticketFormSubmit)
-                        .style(TextStyle(fontSize: 15, fontWeight: .w700))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
                 }
             }
             .padding(EdgeInsets.fromLTRB(16, 10, 16, 10))
@@ -493,7 +493,7 @@ struct TicketFormScreen: View {
     private func inputDecoration(_ isDark: Bool, hint: String, error: Bool = false) -> InputDecoration {
         InputDecoration(
             hintText: hint,
-            hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(colorScheme).ink2),
+            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2),
             filled: true,
             fillColor: AppGlass.of(isDark ? .dark : .light).fill,
             contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
@@ -534,14 +534,14 @@ private struct TicketFieldLabel: View {
         HStack(spacing: 0) {
             Text(text)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     fontWeight: .w700,
                     color: isDark ? Colors.white70 : AppColors.textSecondary
                 ))
             if required {
                 Text(" *")
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: .w700,
                         color: AppColors.error
                     ))
@@ -576,12 +576,12 @@ private struct TicketPrioritySelector: View {
             Spacer().frame(width: 6)
             Text(ticketPriorityLabel(p))
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     fontWeight: .w700,
                     color: ink
                 ))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 14 + borderWidth, vertical: 9 + borderWidth))
+        .padding(EdgeInsets.symmetric(horizontal: 14 + borderWidth, vertical: 8 + borderWidth))
         .background(
             RoundedRectangle(cornerRadius: 10)
                 .fill(selected ? color.withValues(alpha: 0.14) : Color.clear)
@@ -591,7 +591,7 @@ private struct TicketPrioritySelector: View {
                 .strokeBorder(selected ? ink : ink.withValues(alpha: 0.6), lineWidth: borderWidth)
         )
         .contentShape(RoundedRectangle(cornerRadius: 10))
-        .onTapGesture { onSelected(p) }
+        .pressable(haptic: .selection) { onSelected(p) }
     }
 }
 
@@ -625,7 +625,7 @@ private struct TicketPickerField: View {
             Spacer().frame(width: 12)
             Text(hasValue ? value! : hint)
                 .style(TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.body,
                     fontWeight: hasValue ? .w600 : .w400,
                     color: hasValue
                         ? (isDark ? .white : AppColors.textPrimary)
@@ -635,17 +635,14 @@ private struct TicketPickerField: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if hasValue, let onClear {
                 Icon(Icons.close_rounded, size: 18, color: AppGlass.of(isDark ? .dark : .light).ink2)
-                    .contentShape(Rectangle())
-                    .onTapGesture { onClear() }
+                    .tapZone(AppTouch.min) { onClear() }
             } else {
                 Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: AppGlass.of(isDark ? .dark : .light).ink2)
             }
         }
         }
         .contentShape(RoundedRectangle(cornerRadius: 12))
-        .onTapGesture {
-            if enabled { onTap() }
-        }
+        .pressable(enabled: enabled) { onTap() }
         .compositingGroup()
         .opacity(enabled ? 1 : 0.5)
     }
@@ -664,7 +661,7 @@ private struct TicketPickerTile: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(label)
                         .style(TextStyle(
-                            fontSize: 14,
+                            fontSize: AppFontSize.body,
                             fontWeight: selected ? .w700 : .w500,
                             color: selected
                                 ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)
@@ -673,7 +670,7 @@ private struct TicketPickerTile: View {
                     if let subtitle, !subtitle.isEmpty {
                         Spacer().frame(height: 2)
                         Text(subtitle)
-                            .style(TextStyle(fontSize: 11.5, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                             .lineLimit(1)
                     }
                 }
@@ -709,7 +706,7 @@ private struct TicketPickerSheet<T: Equatable>: View {
                 Spacer().frame(height: 14)
                 Text(title)
                     .style(TextStyle(
-                        fontSize: 16,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
@@ -718,7 +715,7 @@ private struct TicketPickerSheet<T: Equatable>: View {
                 Spacer().frame(height: 8)
                 if options.isEmpty {
                     Text(L10n.ticketNoOptions)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                         .padding(28)
                 }
                 TicketFormShrinkWrap {
@@ -779,7 +776,7 @@ private struct TicketTagSelectorSheet: View {
                 Spacer().frame(height: 14)
                 Text(L10n.ticketSelectTags)
                     .style(TextStyle(
-                        fontSize: 16,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark ? .white : AppColors.textPrimary
                     ))
@@ -795,7 +792,7 @@ private struct TicketTagSelectorSheet: View {
                     onPressed: { modal?.pop(draft) }
                 ) {
                     Text(L10n.ticketSaveTags)
-                        .style(TextStyle(fontSize: 14, fontWeight: .w700))
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700))
                 }
                 .padding(EdgeInsets.fromLTRB(16, 8, 16, screenPadding.bottom + 12))
             }
@@ -816,7 +813,7 @@ private struct TicketTagSelectorSheet: View {
                 .padding(28)
         } else if provider.tagCatalog.isEmpty {
             Text(L10n.ticketNoTagCatalog)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
                 .padding(28)
         } else {
@@ -838,7 +835,7 @@ private struct TicketTagSelectorSheet: View {
                                 title: {
                                     Text(t.name)
                                         .style(TextStyle(
-                                            fontSize: 14,
+                                            fontSize: AppFontSize.body,
                                             color: isDark ? .white : AppColors.textPrimary
                                         ))
                                 }
@@ -885,7 +882,7 @@ private struct TicketTagsField: View {
         HStack(spacing: 0) {
             Text(name)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)
                 ))
@@ -895,8 +892,7 @@ private struct TicketTagsField: View {
                 size: 14,
                 color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary).withValues(alpha: 0.8)
             )
-            .contentShape(Rectangle())
-            .onTapGesture { onRemove(id) }
+            .tapZone { onRemove(id) }
         }
         .padding(EdgeInsets.fromLTRB(10 + 1, 6 + 1, 6 + 1, 6 + 1))
         .background(
@@ -916,18 +912,18 @@ private struct TicketTagsField: View {
             Spacer().frame(width: 4)
             Text(L10n.ticketAddTag)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: color
                 ))
         }
-        .padding(EdgeInsets.symmetric(horizontal: 12 + 1, vertical: 7 + 1))
+        .padding(EdgeInsets.symmetric(horizontal: 12 + 1, vertical: 6 + 1))
         .overlay(
             RoundedRectangle(cornerRadius: 20)
                 .strokeBorder(isDark ? Colors.white24 : AppColors.grey300, lineWidth: 1)
         )
         .contentShape(RoundedRectangle(cornerRadius: 20))
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -941,7 +937,7 @@ private struct TicketFormErrorRetry: View {
             Icon(Icons.error_outline_rounded, size: 48, color: AppColors.error)
             Spacer().frame(height: 16)
             Text(message)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                 .multilineTextAlignment(.center)
             Spacer().frame(height: 16)
             TicketTextButton(onPressed: onRetry) {

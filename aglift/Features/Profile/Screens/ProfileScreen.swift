@@ -18,7 +18,7 @@ struct ProfileScreen: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.moreSectionAccount)
-                    .style(TextStyle(fontSize: 22, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer().frame(height: 16)
                 ProfileHeaderCard(
@@ -98,7 +98,7 @@ private struct ProfileHeaderCard: View {
     var body: some View {
         HStack(spacing: 0) {
             Text(initials)
-                .style(TextStyle(fontSize: 20, fontWeight: .w700, color: Colors.white, letterSpacing: 0.5))
+                .style(TextStyle(fontSize: AppFontSize.display, fontWeight: .w700, color: Colors.white, letterSpacing: 0.5))
                 .frame(width: 56, height: 56)
                 .background(
                     Circle()
@@ -108,11 +108,11 @@ private struct ProfileHeaderCard: View {
             Spacer().frame(width: 14)
             VStack(alignment: .leading, spacing: 0) {
                 Text(name)
-                    .style(TextStyle(fontSize: 17, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
+                    .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: isDark ? Colors.white : AppColors.textPrimary))
                     .lineLimit(1)
-                Spacer().frame(height: 3)
+                Spacer().frame(height: 2)
                 Text(subtitle)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .lineLimit(2)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -133,7 +133,7 @@ private struct ProfileGroup<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             if let title {
                 Text(title)
-                    .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .padding(.leading, 4)
                     .padding(.bottom, 8)
             }
@@ -178,7 +178,7 @@ private struct ProfileRow<Trailing: View>: View {
             ProfileIconChip(icon: icon, color: color, isDark: isDark)
             Spacer().frame(width: 12)
             Text(label)
-                .style(TextStyle(fontSize: 14, fontWeight: .w500, color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Spacer().frame(width: 10)
@@ -188,7 +188,7 @@ private struct ProfileRow<Trailing: View>: View {
         .contentShape(Rectangle())
 
         if let onTap {
-            row.onTapGesture(perform: onTap)
+            row.pressable(action: onTap)
         } else {
             row
         }
@@ -206,11 +206,11 @@ private struct ProfileValueRow: View {
             ProfileIconChip(icon: icon, color: AppColors.primary, isDark: isDark)
             Spacer().frame(width: 12)
             Text(label)
-                .style(TextStyle(fontSize: 14, fontWeight: .w500, color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary))
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500, color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary))
                 .fixedSize()
             Spacer().frame(width: 12)
             Text(value)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 .lineLimit(1)
                 .multilineTextAlignment(.trailing)
                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -253,16 +253,14 @@ private struct ProfileThemeRow: View {
                             .background(RoundedRectangle(cornerRadius: 7).fill(selected ? AppColors.primary : Color.clear))
                             .animation(.flutterEaseOut(0.2), value: selected)
                             .contentShape(Rectangle())
-                            .onTapGesture {
-                                if !busy { Task { await setMode(option.mode) } }
-                            }
+                            .pressable(enabled: !busy) { Task { await setMode(option.mode) } }
                     }
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(option.label))
                     .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 }
             }
-            .padding(3)
+            .padding(2 + 1)
             // Tema terang: grey100 di atas kartu kaca nyaris tak terlihat → isi track + garis tepi.
             .background(RoundedRectangle(cornerRadius: 9).fill(isDark ? Color.white.withValues(alpha: 0.06) : AppGlass.of(.light).track))
             .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(isDark ? Color.clear : AppGlass.of(.light).sep, lineWidth: 1))
@@ -280,6 +278,7 @@ private struct ProfileLanguageRow: View {
         let current = localeProvider.locale ?? L10n.languageCode
         if current == code { return }
         busy = true
+        HapticFeedback.selectionClick()
         await SwitchLoadingOverlay.show(action: {
             try? await Task.sleep(for: .milliseconds(200))
             localeProvider.setLocale(code)
@@ -296,18 +295,16 @@ private struct ProfileLanguageRow: View {
                 ForEach(options, id: \.code) { option in
                     let selected = current == option.code
                     Text(option.label)
-                        .style(TextStyle(fontSize: 12, fontWeight: .w700, color: selected ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w700, color: selected ? Colors.white : AppGlass.of(isDark ? .dark : .light).ink2))
                         .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 8))
                         .background(RoundedRectangle(cornerRadius: 7).fill(selected ? AppColors.primary : Color.clear))
                         .animation(.flutterEaseOut(0.2), value: selected)
                         .contentShape(Rectangle())
-                        .onTapGesture {
-                            if !busy { Task { await switchLocale(option.code) } }
-                        }
+                        .pressable(enabled: !busy) { Task { await switchLocale(option.code) } }
                         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 }
             }
-            .padding(3)
+            .padding(2 + 1)
             // Tema terang: grey100 di atas kartu kaca nyaris tak terlihat → isi track + garis tepi.
             .background(RoundedRectangle(cornerRadius: 9).fill(isDark ? Color.white.withValues(alpha: 0.06) : AppGlass.of(.light).track))
             .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(isDark ? Color.clear : AppGlass.of(.light).sep, lineWidth: 1))
@@ -331,11 +328,11 @@ private struct ProfileLogoutRow: View {
 
     var body: some View {
         Text(L10n.logout)
-            .style(TextStyle(fontSize: 15, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.error)))
+            .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: AppGlass.of(colorScheme).textInk(AppColors.error)))
             .frame(maxWidth: .infinity)
             .frame(height: 54)
             .contentShape(Rectangle())
-            .onTapGesture(perform: confirmLogout)
+            .pressable(action: confirmLogout)
             .accessibilityAddTraits(.isButton)
     }
 

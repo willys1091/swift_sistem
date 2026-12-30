@@ -103,7 +103,7 @@ private struct FinanceOptionPickerSheet: View {
                 .padding(.top, 10)
                 .padding(.bottom, 12)
             Text(title)
-                .style(TextStyle(fontSize: 17, fontWeight: .w800, color: fg))
+                .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w800, color: fg))
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20)
             InputField(
@@ -173,13 +173,13 @@ private struct FinanceOptionTile: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(label)
                         .style(TextStyle.bodyLarge.copyWith(
-                            fontSize: 14.5,
+                            fontSize: AppFontSize.body,
                             fontWeight: selected ? .w700 : .w500,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
                     if let subtitle {
                         Text(subtitle)
-                            .style(TextStyle.bodyMedium.copyWith(fontSize: 12, color: scheme.onSurfaceVariant))
+                            .style(TextStyle.bodyMedium.copyWith(fontSize: AppFontSize.small, color: scheme.onSurfaceVariant))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -27,7 +27,7 @@ struct LegalScreen: View {
                             Icon(Icons.update_rounded, size: 18, color: accent)
                             Spacer().frame(width: 10)
                             Text(L10n.legalLastUpdated)
-                                .style(TextStyle(fontSize: 13, fontWeight: .w600, color: accent))
+                                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: accent))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 10))
@@ -38,7 +38,7 @@ struct LegalScreen: View {
                         ForEach(Array(content.sections.enumerated()), id: \.offset) { _, section in
                             Spacer().frame(height: 24)
                             Text(section.title)
-                                .style(TextStyle(fontSize: 16, fontWeight: .w700, color: titleColor, height: 1.35))
+                                .style(TextStyle(fontSize: AppFontSize.title, fontWeight: .w700, color: titleColor, height: 1.35))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                             Spacer().frame(height: 10)
                             LegalHtmlBlocks(html: section.body, isDark: isDark)
@@ -61,12 +61,12 @@ private struct LegalHtmlBlocks: View {
     var body: some View {
         let blocks = htmlBlocks(html)
         let bodyStyle = TextStyle(
-            fontSize: 14,
+            fontSize: AppFontSize.body,
             color: isDark ? Color.white.withValues(alpha: 0.75) : Color(hex: 0xFF3D3D5C),
             height: 1.6
         )
         let headingStyle = TextStyle(
-            fontSize: 14.5,
+            fontSize: AppFontSize.body,
             fontWeight: .w700,
             color: isDark ? Color.white.withValues(alpha: 0.9) : AppColors.textPrimary,
             height: 1.4

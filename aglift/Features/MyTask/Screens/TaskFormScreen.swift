@@ -355,7 +355,7 @@ struct TaskFormScreen: View {
         }
         ScaffoldMessenger.shared.showSnackBar(
             SnackBar(
-                backgroundColor: AppColors.success,
+                backgroundColor: AppColors.successStrong,
                 behavior: .floating,
                 margin: EdgeInsets.all(16),
                 radius: 12
@@ -383,7 +383,7 @@ struct TaskFormScreen: View {
                 let message = myTask.actionError ?? L10n.taskDeleteFailed
                 AppRouter.shared.pop()
                 ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                    backgroundColor: AppColors.error,
+                    backgroundColor: AppColors.errorStrong,
                     behavior: .floating
                 ) {
                     Text(message).style(nil)
@@ -456,7 +456,7 @@ struct TaskFormScreen: View {
                     flexibleSpace: AnyView(GlassBarBackground()),
                     title: {
                         Text(L10n.createTask)
-                            .style(TextStyle(fontSize: 17, fontWeight: .w700, color: fg))
+                            .style(TextStyle(fontSize: AppFontSize.heading, fontWeight: .w700, color: fg))
                     },
                     leading: {
                         IconButtonView(
@@ -926,16 +926,16 @@ private struct StepCircle: View {
                 .animation(.linear(duration: 0.22), value: iconKey)
             }
             .frame(width: outerSize, height: outerSize)
-            Spacer().frame(height: 5)
+            Spacer().frame(height: 4)
             Text(resolveStepLabel(meta.label))
                 .style(TextStyle(
-                    fontSize: 10,
+                    fontSize: AppFontSize.micro,
                     fontWeight: index == current ? .w700 : .w400,
                     color: labelColor
                 ))
             if meta.skippable {
                 Text("(\(L10n.optional.lowercased()))")
-                    .style(TextStyle(fontSize: 9, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.micro, color: AppGlass.of(isDark ? .dark : .light).ink2))
             }
         }
     }
@@ -961,7 +961,7 @@ private struct StepLine: View {
         }
         .frame(height: 2)
         .animation(.linear(duration: 0.35), value: filled)
-        .padding(.bottom, 18)
+        .padding(.bottom, 16)
     }
 }
 
@@ -998,7 +998,7 @@ private struct BottomNav: View {
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     onPressed: onSkip
                 ) {
-                    Text(L10n.skip).style(TextStyle(fontSize: 13, fontWeight: .w500))
+                    Text(L10n.skip).style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500))
                 }
                 .frame(minWidth: 64, minHeight: 48)
                 Spacer().frame(width: 8)
@@ -1043,7 +1043,7 @@ private struct BottomNavOutlinedButton: View {
         Button(action: onPressed) {
             HStack(spacing: 8) {
                 Icon(Icons.arrow_back_ios_new_rounded, size: 13)
-                Text(L10n.back).style(TextStyle(fontSize: 13))
+                Text(L10n.back).style(TextStyle(fontSize: AppFontSize.body))
             }
             .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: fg))
             .iconTheme(color: fg, size: 18)
@@ -1077,11 +1077,11 @@ private struct BottomNavFilledButton<IconContent: View>: View {
         } label: {
             HStack(spacing: 8) {
                 icon()
-                Text(label).style(TextStyle(fontSize: 14, fontWeight: .w600))
+                Text(label).style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
             }
             .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: fg))
             .iconTheme(color: fg, size: 18)
-            .padding(EdgeInsets.symmetric(horizontal: 18, vertical: 12))
+            .padding(EdgeInsets.symmetric(horizontal: 16, vertical: 12))
             .frame(minWidth: 64, minHeight: 40)
             .background(
                 RoundedRectangle(cornerRadius: 12)
@@ -1157,10 +1157,10 @@ private struct StepHeader: View {
                         text: $headingText,
                         decoration: InputDecoration(
                             hintText: L10n.taskTitleHint,
-                            hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13)
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)
                         ),
-                        style: TextStyle(fontSize: 14, color: inputColor),
+                        style: TextStyle(fontSize: AppFontSize.body, color: inputColor),
                         textCapitalization: .sentences
                     )
                 }
@@ -1173,29 +1173,29 @@ private struct StepHeader: View {
                         text: $descText,
                         decoration: InputDecoration(
                             hintText: L10n.taskDescriptionHint,
-                            hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13)
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 12)
                         ),
-                        style: TextStyle(fontSize: 14, color: inputColor),
+                        style: TextStyle(fontSize: AppFontSize.body, color: inputColor),
                         textCapitalization: .sentences,
                         maxLines: 4,
                         minLines: 3
                     )
                 }
 
-                Spacer().frame(height: 18)
+                Spacer().frame(height: 16)
                 FieldLabel(label: L10n.taskPriorityLabel, isDark: isDark)
                 Spacer().frame(height: 8)
                 PrioritySelector(selected: priority, isDark: isDark, onSelect: onPriorityChange)
 
-                Spacer().frame(height: 18)
+                Spacer().frame(height: 16)
                 FieldLabel(label: L10n.taskCategoryLabel, isDark: isDark)
                 Spacer().frame(height: 6)
                 categorySection(cardColor, ensure)
 
                 if perm.can(AppPermissions.taskLabels) {
                     VStack(alignment: .leading, spacing: 0) {
-                        Spacer().frame(height: 18)
+                        Spacer().frame(height: 16)
                         FieldLabel(label: L10n.taskLabel, isDark: isDark)
                         Spacer().frame(height: 8)
                         LabelSearch(
@@ -1212,7 +1212,7 @@ private struct StepHeader: View {
                     }
                 }
 
-                Spacer().frame(height: 18)
+                Spacer().frame(height: 16)
                 FieldLabel(label: L10n.taskScheduleLabel, isDark: isDark)
                 Spacer().frame(height: 8)
                 HStack(spacing: 0) {
@@ -1264,10 +1264,10 @@ private struct StepHeader: View {
                 Icon(Icons.warning_amber_rounded, size: 14, color: AppColors.warning)
                 Spacer().frame(width: 6)
                 Text(err)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 TextButtonView(onPressed: { Task { await provider.fetchCategories(force: true) } }) {
-                    Text(L10n.retry).style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
+                    Text(L10n.retry).style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
                 }
                 .frame(minWidth: 64, minHeight: 48)
             }
@@ -1340,11 +1340,11 @@ private struct StepProject: View {
                 )
 
                 if selectedProjectId != nil {
-                    Spacer().frame(height: 18)
+                    Spacer().frame(height: 16)
                     HStack(spacing: 0) {
                         FieldLabel(label: L10n.taskMilestoneLabel, isDark: isDark)
                         Spacer().frame(width: 4)
-                        Text("*").style(TextStyle(fontSize: 13, fontWeight: .w700, color: AppColors.error))
+                        Text("*").style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w700, color: AppColors.error))
                     }
                     Spacer().frame(height: 6)
                     if provider.isLoadingMilestones {
@@ -1370,7 +1370,7 @@ private struct StepProject: View {
                             + " – "
                             + "\(msEnd.map { dateFmt.format($0) } ?? "?")"
                         ))
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error), height: 1.4))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error), height: 1.4))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 10))
@@ -1390,7 +1390,7 @@ private struct StepProject: View {
                     Icon(Icons.info_outline_rounded, size: 14, color: AppColors.info)
                     Spacer().frame(width: 8)
                     Text(L10n.taskProjectSkipHint)
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.info), height: 1.4))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.info), height: 1.4))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(EdgeInsets.symmetric(horizontal: 12, vertical: 10))
@@ -1459,7 +1459,7 @@ private struct ProjectSearch: View {
                         Spacer().frame(width: 8)
                         Text(selectedName ?? L10n.taskProjectPlaceholder)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 color: selectedId != nil
                                     ? (isDark ? Colors.white : AppColors.textPrimary)
                                     : AppGlass.of(isDark ? .dark : .light).ink2
@@ -1467,8 +1467,7 @@ private struct ProjectSearch: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if selectedId != nil {
                             Icon(Icons.close_rounded, size: 16, color: AppGlass.of(isDark ? .dark : .light).ink2)
-                                .contentShape(Rectangle())
-                                .onTapGesture { select(nil, nil) }
+                                .tapZone(AppTouch.min) { select(nil, nil) }
                         } else {
                             Icon(
                                 isOpen ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
@@ -1477,10 +1476,10 @@ private struct ProjectSearch: View {
                             )
                         }
                     }
-                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
                 }
                 .contentShape(Rectangle())
-                .onTapGesture {
+                .pressable {
                     if isOpen {
                         isOpen = false
                         ctrlText = ""
@@ -1551,7 +1550,7 @@ private struct ProjectTile: View {
                 Spacer().frame(width: 10)
                 Text(name)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isSelected ? .w600 : .w400,
                         color: isSelected
                             ? AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)
@@ -1578,7 +1577,7 @@ private struct MilestoneSelector: View {
         if milestones.isEmpty {
             Text(L10n.taskMilestoneNone)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     color: isDark ? Colors.white.withValues(alpha: 0.4) : AppColors.textSecondary
                 ))
         } else {
@@ -1601,7 +1600,7 @@ private struct MilestoneSelector: View {
             Spacer().frame(width: 6)
             Text(m.milestoneTitle)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: isSelected ? .w700 : .w500,
                     color: isSelected
                         ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)
@@ -1633,7 +1632,7 @@ private struct MilestoneSelector: View {
             .animation(.linear(duration: 0.15), value: isSelected)
         )
         .contentShape(Rectangle())
-        .onTapGesture {
+        .pressable(haptic: .selection) {
             if isSelected {
                 onChanged(nil, nil, nil)
             } else {
@@ -1717,7 +1716,7 @@ private struct StepMembers: View {
                         text: $filterText,
                         decoration: InputDecoration(
                             hintText: L10n.taskSearchMemberHint,
-                            hintStyle: TextStyle(fontSize: 14, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
                             prefixIcon: AnyView(Icon(Icons.search_rounded, size: 18, color: AppGlass.of(isDark ? .dark : .light).ink2)),
                             suffixIcon: memberQuery.isEmpty ? nil : AnyView(
                                 IconButtonView(
@@ -1730,9 +1729,9 @@ private struct StepMembers: View {
                                     }
                                 )
                             ),
-                            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 13)
+                            contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 12)
                         ),
-                        style: TextStyle(fontSize: 14, color: isDark ? Colors.white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                         onChanged: onQueryChanged
                     )
                 }
@@ -1754,7 +1753,7 @@ private struct StepMembers: View {
                                 ? L10n.subTaskNoMembers
                                 : L10n.editTaskMembersAllAdded
                     )
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 20)
                 }
@@ -1764,7 +1763,7 @@ private struct StepMembers: View {
                         Icon(Icons.info_outline_rounded, size: 15, color: AppColors.info)
                         Spacer().frame(width: 8)
                         Text(L10n.taskMemberAutoAdd)
-                            .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.info)))
+                            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.info)))
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .padding(EdgeInsets.all(12))
@@ -1794,13 +1793,13 @@ private struct StepTitle: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(title)
                 .style(TextStyle(
-                    fontSize: 18,
+                    fontSize: AppFontSize.heading,
                     fontWeight: .w700,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
             Spacer().frame(height: 4)
             Text(subtitle)
-                .style(TextStyle(fontSize: 13, color: isDark ? AppGlass.dark.ink2 : AppColors.textSecondary, height: 1.4))
+                .style(TextStyle(fontSize: AppFontSize.body, color: isDark ? AppGlass.dark.ink2 : AppColors.textSecondary, height: 1.4))
         }
     }
 }
@@ -1812,7 +1811,7 @@ private struct FieldLabel: View {
     var body: some View {
         Text(label)
             .style(TextStyle(
-                fontSize: 13,
+                fontSize: AppFontSize.body,
                 fontWeight: .w600,
                 color: isDark ? Colors.white70 : AppColors.textSecondary
             ))
@@ -1843,7 +1842,7 @@ private struct LoadingBox: View {
                 CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 14)
                 Spacer().frame(width: 10)
                 Text(label)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2))
                 Spacer(minLength: 0)
             }
             .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 14))
@@ -1860,10 +1859,10 @@ private struct ErrorBanner: View {
             Icon(Icons.error_outline_rounded, size: 15, color: AppColors.error)
             Spacer().frame(width: 8)
             Text(message)
-                .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
+                .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).chipInk(AppColors.error)))
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(EdgeInsets.all(11))
+        .padding(EdgeInsets.all(10))
         .padding(1)
         .frame(maxWidth: .infinity)
         .background(RoundedRectangle(cornerRadius: 10).fill(AppColors.error.withValues(alpha: 0.1)))
@@ -1893,7 +1892,7 @@ private struct PrioritySelector: View {
                     Spacer().frame(height: 4)
                     Text(PriorityUtils.labelOf(p))
                         .style(TextStyle(
-                            fontSize: 11,
+                            fontSize: AppFontSize.caption,
                             fontWeight: isActive ? .w700 : .w500,
                             color: isActive ? AppGlass.of(isDark ? .dark : .light).chipInk(color) : AppGlass.of(isDark ? .dark : .light).ink2
                         ))
@@ -1917,7 +1916,7 @@ private struct PrioritySelector: View {
                     .animation(.linear(duration: 0.18), value: isActive)
                 )
                 .contentShape(Rectangle())
-                .onTapGesture { onSelect(p) }
+                .pressable(haptic: .selection) { onSelect(p) }
                 .padding(.trailing, p != "high" ? 8 : 0)
             }
         }
@@ -1940,15 +1939,15 @@ private struct DropdownPanel<Rows: View>: View {
                 text: $text,
                 decoration: InputDecoration(
                     hintText: hintText,
-                    hintStyle: TextStyle(fontSize: 13, color: AppGlass.of(isDark ? .dark : .light).ink2),
+                    hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(isDark ? .dark : .light).ink2),
                     prefixIcon: AnyView(Icon(Icons.search_rounded, size: 16, color: AppGlass.of(isDark ? .dark : .light).ink2)),
                     filled: true,
                     fillColor: isDark ? Colors.white.withValues(alpha: 0.06) : AppColors.grey100,
-                    contentPadding: EdgeInsets.symmetric(vertical: 9),
+                    contentPadding: EdgeInsets.symmetric(vertical: 8),
                     border: .outline(radius: 8, color: nil, width: 0),
                     isDense: true
                 ),
-                style: TextStyle(fontSize: 13, color: isDark ? Colors.white : AppColors.textPrimary),
+                style: TextStyle(fontSize: AppFontSize.body, color: isDark ? Colors.white : AppColors.textPrimary),
                 focus: focus,
                 onChanged: onChanged
             )
@@ -1990,7 +1989,7 @@ private struct DropdownEmpty: View {
 
     var body: some View {
         Text(text)
-            .style(TextStyle(fontSize: 12, color: AppGlass.of(colorScheme).ink2))
+            .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(colorScheme).ink2))
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
             .padding(EdgeInsets.all(16))
@@ -2052,7 +2051,7 @@ private struct CategorySearch: View {
                         Spacer().frame(width: 8)
                         Text(selectedName ?? L10n.taskNoCategory)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 color: selectedId != nil
                                     ? (isDark ? Colors.white : AppColors.textPrimary)
                                     : AppGlass.of(isDark ? .dark : .light).ink2
@@ -2060,8 +2059,7 @@ private struct CategorySearch: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if selectedId != nil {
                             Icon(Icons.close_rounded, size: 16, color: AppGlass.of(isDark ? .dark : .light).ink2)
-                                .contentShape(Rectangle())
-                                .onTapGesture { select(nil) }
+                                .tapZone(AppTouch.min) { select(nil) }
                         } else {
                             Icon(
                                 isOpen ? Icons.keyboard_arrow_up_rounded : Icons.keyboard_arrow_down_rounded,
@@ -2070,10 +2068,10 @@ private struct CategorySearch: View {
                             )
                         }
                     }
-                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+                    .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
                 }
                 .contentShape(Rectangle())
-                .onTapGesture {
+                .pressable {
                     if isOpen {
                         isOpen = false
                         ctrlText = ""
@@ -2152,7 +2150,7 @@ private struct CategoryTile: View {
                 Spacer().frame(width: 10)
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isSelected ? .w600 : .w400,
                         color: isSelected
                             ? AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)
@@ -2182,7 +2180,7 @@ private struct DatePickerBtn: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label)
                 .style(TextStyle(
-                    fontSize: 10,
+                    fontSize: AppFontSize.micro,
                     fontWeight: .w600,
                     color: hasValue ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2
                 ))
@@ -2190,10 +2188,10 @@ private struct DatePickerBtn: View {
             HStack(spacing: 0) {
                 Icon(Icons.calendar_today_rounded, size: 13,
                      color: hasValue ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary) : AppGlass.of(isDark ? .dark : .light).ink2)
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text(value.map { DateFormat("d MMM yyyy", AppDateFormatter.localeTag).format($0) } ?? L10n.projectPickDate)
                     .style(TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.small,
                         fontWeight: hasValue ? .w600 : .w400,
                         color: hasValue ? (isDark ? Colors.white : AppColors.textPrimary) : AppGlass.of(isDark ? .dark : .light).ink2
                     ))
@@ -2217,7 +2215,7 @@ private struct DatePickerBtn: View {
                 )
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
     }
 }
 
@@ -2231,10 +2229,10 @@ private struct TimePickerBtn: View {
         let text = time.hhmm
         HStack(spacing: 0) {
             Icon(Icons.access_time_rounded, size: 13, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary))
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Text(text)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: isDark ? Colors.white : AppColors.textPrimary
                 ))
@@ -2251,7 +2249,7 @@ private struct TimePickerBtn: View {
                 .strokeBorder(AppColors.primary.withValues(alpha: 0.4), lineWidth: 1)
         )
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable { onTap() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label) \(text)")
         .accessibilityAddTraits(.isButton)
@@ -2269,11 +2267,10 @@ private struct MemberChip: View {
             MiniAvatar(name: member.name)
             Spacer().frame(width: 6)
             Text(member.name)
-                .style(TextStyle(fontSize: 12, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
+                .style(TextStyle(fontSize: AppFontSize.small, fontWeight: .w600, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary)))
             Spacer().frame(width: 6)
             Icon(Icons.close_rounded, size: 14, color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary))
-                .contentShape(Rectangle())
-                .onTapGesture { onRemove() }
+                .tapZone { onRemove() }
         }
         .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 6))
         .padding(1)
@@ -2296,7 +2293,7 @@ private struct UserResultTile: View {
 
     var body: some View {
         GlassSurface(
-            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             margin: .only(bottom: 8),
             borderRadius: .circular(12)
         ) {
@@ -2306,13 +2303,13 @@ private struct UserResultTile: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(member.name)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? Colors.white : AppColors.textPrimary
                         ))
                     if let email = member.email {
                         Text(email)
-                            .style(TextStyle(fontSize: 11, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                            .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -2320,7 +2317,7 @@ private struct UserResultTile: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { onTap() }
+        .pressable(scale: true) { onTap() }
     }
 }
 
@@ -2369,17 +2366,17 @@ private struct LabelSearch: View {
                 Icon(Icons.warning_amber_rounded, size: 14, color: AppColors.warning)
                 Spacer().frame(width: 6)
                 Text(error)
-                    .style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).ink2))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 TextButtonView(onPressed: onRetry) {
-                    Text(L10n.retry).style(TextStyle(fontSize: 12, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
+                    Text(L10n.retry).style(TextStyle(fontSize: AppFontSize.small, color: AppGlass.of(isDark ? .dark : .light).accentInk(AppColors.primary)))
                 }
                 .frame(minWidth: 64, minHeight: 48)
             }
         } else if labels.isEmpty {
             Text(L10n.labelEmpty)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     color: isDark ? Colors.white.withValues(alpha: 0.4) : AppColors.textSecondary
                 ))
         } else {
@@ -2410,7 +2407,7 @@ private struct LabelSearch: View {
                     Spacer().frame(width: 8)
                     Text(selected.isEmpty ? L10n.editTaskLabelHint : L10n.editTaskLabelAddMore)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             color: !selected.isEmpty
                                 ? (isDark ? Colors.white.withValues(alpha: 0.7) : AppColors.textSecondary)
                                 : AppGlass.of(isDark ? .dark : .light).ink2
@@ -2422,10 +2419,10 @@ private struct LabelSearch: View {
                         color: AppGlass.of(isDark ? .dark : .light).ink2
                     )
                 }
-                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 13))
+                .padding(EdgeInsets.symmetric(horizontal: 14, vertical: 12))
             }
             .contentShape(Rectangle())
-            .onTapGesture {
+            .pressable {
                 if isOpen {
                     isOpen = false
                     ctrlText = ""
@@ -2475,19 +2472,18 @@ private struct LabelPill: View {
     var body: some View {
         HStack(spacing: 0) {
             Circle().fill(color).frame(width: 7, height: 7)
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Text(label.labelName)
                 .style(TextStyle(
-                    fontSize: 12,
+                    fontSize: AppFontSize.small,
                     fontWeight: .w600,
                     color: AppGlass.of(isDark ? .dark : .light).chipInk(color)
                 ))
-            Spacer().frame(width: 5)
+            Spacer().frame(width: 4)
             Icon(Icons.close_rounded, size: 13, color: AppGlass.of(isDark ? .dark : .light).chipInk(color).withValues(alpha: 0.7))
-                .contentShape(Rectangle())
-                .onTapGesture { onRemove() }
+                .tapZone { onRemove() }
         }
-        .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 5))
+        .padding(EdgeInsets.symmetric(horizontal: 10, vertical: 4))
         .padding(1)
         .background(
             RoundedRectangle(cornerRadius: 20)
@@ -2514,7 +2510,7 @@ private struct LabelTile: View {
                 Spacer().frame(width: 10)
                 Text(label.labelName)
                     .style(TextStyle(
-                        fontSize: 13,
+                        fontSize: AppFontSize.body,
                         fontWeight: isSelected ? .w600 : .w400,
                         color: isSelected
                             ? (isDark ? Colors.white : AppColors.textPrimary)

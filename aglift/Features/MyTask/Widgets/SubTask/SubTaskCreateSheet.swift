@@ -138,7 +138,7 @@ struct SubTaskCreateSheet: View {
 
                     Text(L10n.subTaskAddTitle)
                         .style(TextStyle(
-                            fontSize: 16,
+                            fontSize: AppFontSize.title,
                             fontWeight: .w700,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
@@ -164,12 +164,12 @@ struct SubTaskCreateSheet: View {
                         text: $descText,
                         decoration: InputDecoration(
                             hintText: L10n.subTaskDescriptionHint,
-                            hintStyle: TextStyle(fontSize: 13, color: AppColors.textDisabled),
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                             filled: true,
                             fillColor: fieldFill,
                             border: .outline(radius: 12, color: nil, width: 0)
                         ),
-                        style: TextStyle(fontSize: 13, color: isDark ? .white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary),
                         textInputAction: .newline,
                         maxLines: 3,
                         minLines: 1,
@@ -203,7 +203,7 @@ struct SubTaskCreateSheet: View {
                     HStack(spacing: 0) {
                         Text(L10n.filesAddAttachment)
                             .style(TextStyle(
-                                fontSize: 13,
+                                fontSize: AppFontSize.body,
                                 fontWeight: .w600,
                                 color: isDark ? Color.white.withValues(alpha: 0.7) : AppColors.textSecondary
                             ))
@@ -257,7 +257,7 @@ struct SubTaskCreateSheet: View {
                             Icon(Icons.info_outline_rounded, size: 15, color: AppColors.warning)
                             Spacer().frame(width: 8)
                             Text(L10n.subTaskMemberRequired)
-                                .style(TextStyle(fontSize: 12, color: AppColors.warning))
+                                .style(TextStyle(fontSize: AppFontSize.small, color: AppColors.warning))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         .padding(.all(12))
@@ -322,7 +322,7 @@ struct SubTaskUploadingBanner: View {
             CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 14)
             Spacer().frame(width: 10)
             Text(L10n.filesUploading)
-                .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).accentInk(AppColors.primary)))
+                .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).accentInk(AppColors.primary)))
         }
         .frame(maxWidth: .infinity)
         .padding(.only(bottom: 10))
@@ -346,7 +346,7 @@ struct SubTaskMemberSelector: View {
         } else {
             VStack(alignment: .leading, spacing: 0) {
                 Text(L10n.subTaskAddMembers)
-                    .style(TextStyle(fontSize: 13, fontWeight: .w600, color: labelColor))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: labelColor))
                 Spacer().frame(height: 8)
                 CircularProgressIndicator(color: AppColors.primary, strokeWidth: 2, size: 20)
                     .padding(.symmetric(vertical: 16))
@@ -375,19 +375,19 @@ struct SubTaskMemberSelector: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 Text(L10n.subTaskAddMembers)
-                    .style(TextStyle(fontSize: 13, fontWeight: .w600, color: labelColor))
+                    .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600, color: labelColor))
                 Spacer(minLength: 0)
                 if !allAvailable.isEmpty {
                     Text(L10n.subTaskSelectAll)
                         .style(TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.small,
                             fontWeight: .w600,
                             color: isDark
                                 ? AppGlass.of(colorScheme).accentInk(AppColors.primary)
                                 : AppColors.primary.withValues(alpha: 0.85)
                         ))
                         .contentShape(Rectangle())
-                        .onTapGesture { members.append(contentsOf: allAvailable) }
+                        .pressable { members.append(contentsOf: allAvailable) }
                 }
             }
             Spacer().frame(height: 8)
@@ -405,7 +405,7 @@ struct SubTaskMemberSelector: View {
             }
             if allUsers.isEmpty {
                 Text(L10n.subTaskNoMembers)
-                    .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                    .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                     .frame(maxWidth: .infinity)
                     .padding(.symmetric(vertical: 12))
             } else if members.count >= allUsers.count {
@@ -413,7 +413,7 @@ struct SubTaskMemberSelector: View {
                     Icon(Icons.check_circle_outline_rounded, size: 15, color: AppColors.success)
                     Spacer().frame(width: 8)
                     Text(L10n.taskSelectedMembers(members.count))
-                        .style(TextStyle(fontSize: 12, color: AppColors.success))
+                        .style(TextStyle(fontSize: AppFontSize.small, color: AppColors.success))
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.all(12))
@@ -435,7 +435,7 @@ struct SubTaskMemberSelector: View {
                 Spacer().frame(height: 8)
                 if available.isEmpty {
                     Text(L10n.subTaskNoMembers)
-                        .style(TextStyle(fontSize: 13, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.body, color: AppGlass.of(colorScheme).ink2))
                         .frame(maxWidth: .infinity)
                         .padding(.symmetric(vertical: 12))
                 } else {
@@ -466,14 +466,14 @@ private struct SubTaskMemberSearchField: View {
             text: $text,
             decoration: InputDecoration(
                 hintText: L10n.taskSearchMemberHint,
-                hintStyle: TextStyle(fontSize: 13, color: AppColors.textDisabled),
+                hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                 prefixIcon: AnyView(Icon(Icons.search_rounded, size: 18, color: AppColors.textDisabled)),
                 fillColor: Colors.transparent,
                 contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 12),
                 border: .outline(radius: 12, color: nil, width: 0),
                 enabledBorder: .outline(radius: 12, color: AppGlass.of(colorScheme).sep, width: 1)
             ),
-            style: TextStyle(fontSize: 13, color: isDark ? .white : AppColors.textPrimary),
+            style: TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary),
             onChanged: onChanged
         )
     }

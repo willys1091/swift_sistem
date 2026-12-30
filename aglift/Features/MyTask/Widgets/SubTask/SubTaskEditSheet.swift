@@ -92,7 +92,7 @@ struct SubTaskEditSheet: View {
         let (ok, err) = await prov.deleteSubTaskFile(taskId, subTask.id, file.id)
         if !ok && mounted {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(err ?? L10n.filesErrorDelete).style(nil)
@@ -171,7 +171,7 @@ struct SubTaskEditSheet: View {
 
                     Text(L10n.subTaskEdit)
                         .style(TextStyle(
-                            fontSize: 16,
+                            fontSize: AppFontSize.title,
                             fontWeight: .w700,
                             color: isDark ? .white : AppColors.textPrimary
                         ))
@@ -197,12 +197,12 @@ struct SubTaskEditSheet: View {
                         text: $descText,
                         decoration: InputDecoration(
                             hintText: L10n.subTaskDescriptionHint,
-                            hintStyle: TextStyle(fontSize: 13, color: AppColors.textDisabled),
+                            hintStyle: TextStyle(fontSize: AppFontSize.body, color: AppColors.textDisabled),
                             filled: true,
                             fillColor: fieldFill,
                             border: .outline(radius: 12, color: nil, width: 0)
                         ),
-                        style: TextStyle(fontSize: 13, color: isDark ? .white : AppColors.textPrimary),
+                        style: TextStyle(fontSize: AppFontSize.body, color: isDark ? .white : AppColors.textPrimary),
                         textInputAction: .newline,
                         maxLines: 3,
                         minLines: 1,
@@ -299,7 +299,7 @@ struct SubTaskEditSheet: View {
                 HStack(spacing: 0) {
                     Text(L10n.filesAddAttachment)
                         .style(TextStyle(
-                            fontSize: 13,
+                            fontSize: AppFontSize.body,
                             fontWeight: .w600,
                             color: isDark ? Color.white.withValues(alpha: 0.7) : AppColors.textSecondary
                         ))
@@ -330,7 +330,7 @@ struct SubTaskEditSheet: View {
                     Spacer().frame(width: 8)
                     Text("...")
                         .style(TextStyle(
-                            fontSize: 12,
+                            fontSize: AppFontSize.small,
                             color: isDark ? Color.white.withValues(alpha: 0.4) : AppColors.textDisabled
                         ))
                 }

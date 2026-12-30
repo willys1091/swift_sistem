@@ -68,7 +68,7 @@ struct TaskCard: View {
         if confirmed == true {
             let success = await provider.deleteTask(task.id)
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: success ? AppColors.success : AppColors.error,
+                backgroundColor: success ? AppColors.successStrong : AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(success
@@ -81,7 +81,7 @@ struct TaskCard: View {
     private func duplicateTask() async {
         let success = await provider.duplicateTask(task.id)
         ScaffoldMessenger.shared.showSnackBar(SnackBar(
-            backgroundColor: success ? AppColors.success : AppColors.error,
+            backgroundColor: success ? AppColors.successStrong : AppColors.errorStrong,
             behavior: .floating
         ) {
             Text(success
@@ -160,7 +160,7 @@ struct TaskCard: View {
                     Color.clear
                         .frame(width: 38, height: 40)
                         .contentShape(Rectangle())
-                        .onTapGesture { toggleExpand() }
+                        .pressable { toggleExpand() }
                         .padding(.leading, 4)
                         .padding(.top, 2)
                 }
@@ -176,7 +176,7 @@ struct TaskCard: View {
             }
         }
         .contentShape(shape)
-        .onTapGesture { onTap() }
+        .pressable(scale: true) { onTap() }
         #if DEBUG
         .onAppear {
             if ProcessInfo.processInfo.environment["AGLIFT_CARD_EXPAND"] == "\(task.id)" {
@@ -204,7 +204,7 @@ struct TaskCard: View {
                 }
                 Text(task.heading)
                     .style(TextStyle(
-                        fontSize: 15,
+                        fontSize: AppFontSize.title,
                         fontWeight: .w700,
                         color: isDark
                             ? Color.white.withValues(alpha: task.isCompleted ? 0.5 : 1.0)
@@ -238,9 +238,9 @@ struct TaskCard: View {
             if let projectName = task.projectName, !projectName.isEmpty {
                 HStack(spacing: 0) {
                     Icon(Icons.folder_outlined, size: 11, color: AppGlass.of(colorScheme).ink2)
-                    Spacer().frame(width: 3)
+                    Spacer().frame(width: 2)
                     Text(projectName)
-                        .style(TextStyle(fontSize: 11, color: AppGlass.of(colorScheme).ink2))
+                        .style(TextStyle(fontSize: AppFontSize.caption, color: AppGlass.of(colorScheme).ink2))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     DueDatePill(task: task, label: dueDateLabel())
@@ -271,7 +271,7 @@ struct TaskCard: View {
 
             if task.categoryName != nil || !task.labels.isEmpty {
                 Spacer().frame(height: 6)
-                Wrap(spacing: 5, runSpacing: 4) {
+                Wrap(spacing: 4, runSpacing: 4) {
                     if let categoryName = task.categoryName {
                         MiniBadge(label: categoryName, color: AppColors.teal)
                     }
@@ -293,7 +293,7 @@ private struct TaskCardMenuHitArea: View {
         Color.clear
             .frame(width: 36, height: 40)
             .contentShape(Rectangle())
-            .onTapGesture {
+            .pressable {
                 if tooltipGate?.consumeTap() == true { return }
                 onTap()
             }
@@ -354,7 +354,7 @@ private struct SubTaskAccordion: View {
             } else if allSubTasks.isEmpty {
                 Text(L10n.subTaskEmpty)
                     .style(TextStyle(
-                        fontSize: 12,
+                        fontSize: AppFontSize.small,
                         color: AppGlass.of(colorScheme).ink2
                     ))
                     .padding(.fromLTRB(16, 12, 16, 14))
@@ -380,7 +380,7 @@ private struct SubTaskAccordion: View {
                         Spacer().frame(width: 6)
                         Text(L10n.subTaskViewAll(allSubTasks.count))
                             .style(TextStyle(
-                                fontSize: 12,
+                                fontSize: AppFontSize.small,
                                 fontWeight: .w600,
                                 color: AppGlass.of(colorScheme).accentInk(AppColors.primary)
                             ))
@@ -391,9 +391,9 @@ private struct SubTaskAccordion: View {
                             color: AppGlass.of(colorScheme).accentInk(AppColors.primary)
                         )
                     }
-                    .padding(.symmetric(horizontal: 16, vertical: 11))
+                    .padding(.symmetric(horizontal: 16, vertical: 10))
                     .contentShape(Rectangle())
-                    .onTapGesture { onViewMore() }
+                    .pressable { onViewMore() }
                 }
             }
         }
@@ -426,7 +426,7 @@ private struct SubTaskRow: View {
         )
         if !ok {
             ScaffoldMessenger.shared.showSnackBar(SnackBar(
-                backgroundColor: AppColors.error,
+                backgroundColor: AppColors.errorStrong,
                 behavior: .floating
             ) {
                 Text(provider.actionError ?? fallback).style(nil)
@@ -470,11 +470,11 @@ private struct SubTaskRow: View {
                 )
             }
             .frame(width: 40, height: 40)
-            .subTaskOnTap(locked ? nil : lockedByChildren ? { showChildrenHint() } : { Task { await toggle() } })
+            .subTaskOnTap(locked ? nil : lockedByChildren ? { showChildrenHint() } : { Task { await toggle() } }, haptic: .light)
 
             Text(subTask.title)
                 .style(TextStyle(
-                    fontSize: 13,
+                    fontSize: AppFontSize.body,
                     color: textColor,
                     decoration: isComplete ? .lineThrough : nil,
                     decorationColor: AppColors.textDisabled
@@ -486,7 +486,7 @@ private struct SubTaskRow: View {
                 Spacer().frame(width: 8)
                 Text(dueLabel)
                     .style(TextStyle(
-                        fontSize: 10,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w500,
                         color: subTask.isOverdue
                             ? AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.error)
@@ -515,7 +515,7 @@ private struct CodeBadge: View {
     var body: some View {
         Text(code)
             .style(TextStyle(
-                fontSize: 10,
+                fontSize: AppFontSize.micro,
                 fontWeight: .w700,
                 color: AppGlass.of(isDark ? .dark : .light).chipInk(AppColors.primary),
                 letterSpacing: 0.3
@@ -561,10 +561,10 @@ private struct DueDatePill: View {
                     size: 11,
                     color: textColor
                 )
-                Spacer().frame(width: 3)
+                Spacer().frame(width: 2)
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 11,
+                        fontSize: AppFontSize.caption,
                         fontWeight: .w500,
                         color: textColor
                     ))
@@ -587,12 +587,12 @@ private struct MiniBadge: View {
     var body: some View {
         Text(label)
             .style(TextStyle(
-                fontSize: 10,
+                fontSize: AppFontSize.micro,
                 fontWeight: .w600,
                 color: AppGlass.of(colorScheme).chipInk(color)
             ))
             .lineLimit(1)
-            .padding(.symmetric(horizontal: 7 + 1, vertical: 3 + 1))
+            .padding(.symmetric(horizontal: 6 + 1, vertical: 2 + 1))
             .background(
                 ZStack {
                     RoundedRectangle(cornerRadius: 6).fill(color.withValues(alpha: 0.1))
@@ -625,10 +625,10 @@ private struct StatusBadge: View {
                             ])
                         }
                     }
-                Spacer().frame(width: 5)
+                Spacer().frame(width: 4)
                 Text(label)
                     .style(TextStyle(
-                        fontSize: 10,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w700,
                         color: AppGlass.of(colorScheme).chipInk(color),
                         letterSpacing: 0.15
@@ -659,7 +659,7 @@ private struct MemberAvatars: View {
             ForEach(Array(show.enumerated()), id: \.offset) { i, m in
                 Text(!m.name.isEmpty ? String(m.name.prefix(1)).uppercased() : "?")
                     .style(TextStyle(
-                        fontSize: 9,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w700,
                         color: .white
                     ))
@@ -683,7 +683,7 @@ private struct MemberAvatars: View {
             if extra > 0 {
                 Text("+\(extra)")
                     .style(TextStyle(
-                        fontSize: 8,
+                        fontSize: AppFontSize.micro,
                         fontWeight: .w700,
                         color: AppGlass.of(colorScheme).ink2
                     ))
