@@ -29,9 +29,11 @@ enum AppColors {
     static let info = Color(hex: 0xFF2196F3)
 
     // Varian kuat: latar pesan berteks putih (snackbar, toast, spanduk).
-    // Kontras teks putih >= 4,5:1 (success biasa hanya 2,8:1, error 4,2:1).
-    static let successStrong = Color(hex: 0xFF388E3C)
-    static let warningStrong = Color(hex: 0xFFF57C00)
+    // Kontras teks putih >= 4,5:1, dijaga tools/design_tokens_check.py:
+    // success 5,1 / warning 4,6 / error 5,0 (varian biasa: 2,8 / 1,6 / 4,2).
+    // Teks bar berlatar warna diputihkan SnackBarLayer; toast menyetel textColor: .white.
+    static let successStrong = Color(hex: 0xFF2E7D32)
+    static let warningStrong = Color(hex: 0xFFB85C00)
     static let errorStrong = Color(hex: 0xFFD32F2F)
 
     static let white = Color(hex: 0xFFFFFFFF)

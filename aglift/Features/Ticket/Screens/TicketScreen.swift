@@ -437,7 +437,8 @@ private struct TicketStatusChips: View {
                 ))
         }
         .contentShape(Rectangle())
-        .pressable(haptic: .selection) {
+        // Cip yang sudah aktif tidak mengubah apa pun: tanpa getar.
+        .pressable(haptic: isActive ? nil : .selection) {
             if isActive { return }
             provider.applyFilter(provider.filter.copyWith(status: value))
         }

@@ -80,18 +80,50 @@ Kelas `DateFormatter` milik Flutter (core/utils) → `AppDateFormatter`.
 ### Token desain (30 Des 2026)
 `Core/Theme/AppTokens.swift` = pasangan `lib/core/theme/app_tokens.dart` (nilainya harus sama). Penjaga:
 `python3 tools/design_tokens_check.py` (keluar 0 = bersih); padanannya di Flutter `test/design_tokens_test.dart`.
+Sejak 31 Des 2026 keduanya mencocokkan nilai token dan tiga warna pesan kuat dengan satu tabel (`TOKEN` / `WARNA_KUAT`
+di skrip, tes `nilai token sama dengan tabel bersama Flutter + Swift` di Flutter): mengubah satu token berarti
+mengubahnya di kedua app dan di kedua tabel.
 - **Ukuran huruf:** `AppFontSize.micro/caption/small/body/title/heading/display/hero` (10, 11, 12, 14, 16, 18, 22, 26),
   bukan angka. Dart menulis `AppFontSize.body` → Swift menulis `AppFontSize.body`. Angka hanya tersisa di replika gaya
-  Material bawaan (`AppFont.swift`, judul pemilih tanggal 32, isi `InputField` 16).
-- **Jarak:** genap sampai 16, kelipatan 4 di atasnya (sama dengan Dart; salin apa adanya).
+  bawaan (`AppFont.swift`, judul pemilih tanggal 32, isi `InputField` 16, toast 16 di `ScaffoldMessenger.swift`).
+- **Jarak:** genap sampai 16, kelipatan 4 di atasnya (sama dengan Dart; salin apa adanya). Angkanya ditulis langsung
+  di layar; penjaga memeriksanya, termasuk kedua cabang celah bersyarat (`sempit ? 6 : 4`, juga yang bersarang), isi
+  berkurung (`safeBottom + (canAdd ? 140 : 76)`), cadangan `?? 12`, suku penjumlahan (`inset + 12`), `Spacer(minLength:)`
+  dan bentuk titik-singkat di cabang bersyarat (`ada ? .symmetric(...) : .zero`). Angka yang memang harus di luar skala
+  diberi `// luar-skala: <alasan>` di baris angkanya atau di baris awal panggilannya (penjaga Flutter memakai komentar
+  yang sama). Ukuran font sistem dan font bernama (`.system(size:)`, `ofSize:`, `fixedSize:`, `AppFont.inter(...)`)
+  juga lewat `AppFontSize`; token yang dijumlah angka (`AppFontSize.body + 1`) ikut ditolak.
+- **Cara penjaga membaca sumber (31 Des 2026, sama di kedua app):** komentar dan string dibersihkan dulu, argumen
+  diambil dengan kurung seimbang, dan nilai dinilai menurut strukturnya. Tidak dinilai: angka di syarat
+  (`n > 3 ? ...`), pecahan, angka negatif (hanya Swift), faktor kali / bagi (`lebar / 3`), deklarasi
+  (`var spacing: CGFloat = 8`), dan nilai yang lewat variabel. Uji mutasinya (kasus yang harus tertangkap dan yang
+  harus tetap bersih) ada di luar repo; jalankan ulang bila aturan penjaga diubah.
 - **Sasaran ketuk:** `Pressable(onTap: ...)` di Dart → `.contentShape(Rectangle()).pressable { ... }`
   (`scale: true` untuk kartu, `haptic: .selection` untuk cip / tab / segmen, `enabled:` untuk `onTap: cond ? f : null`).
   Gesturnya tetap ketukan biasa, jadi aman di dalam ubin yang digeser. `.onTapGesture` polos hanya untuk penutup layar,
   penyerap ketukan, dan pemberi fokus kolom (daftarnya di skrip penjaga).
 - **Tombol × kecil:** `TrailingTapZone(onTap: ...)` di Dart → `.tapZone { ... }` pada ikonnya (`.tapZone(AppTouch.min)`
   untuk kotak isian).
-- **Getar:** `AppHaptics.play(.selection)` dst. (pasangan `AppHaptics.play(AppHaptic.selection)`).
-- **Latar pesan berteks putih:** `AppColors.errorStrong` / `successStrong` / `warningStrong`.
+- **Sasaran ketuk tombol kecil:** `tapTargetSize: MaterialTapTargetSize.padded` di Dart (badan tombol tetap, kotak
+  ketuk 48) → gaya tombol yang membingkai badannya `.frame(minWidth: AppTouch.min, minHeight: AppTouch.min)` sesudah
+  latar digambar (`EditSheetFilledStyle` di `EditTaskSheet.swift`); celah di sekitarnya dikurangi sebesar tambahannya.
+- **Bilah bawah wizard proyek** (`BottomNav` di `ProjectFormScreen.swift`, pasangan `_BottomNav`): di tiap langkah
+  yang punya tombol Kembali, Dart mengukur lebar tombol-tombolnya; Swift memakai `ViewThatFits` dengan urutan yang
+  sama: berlabel → Kembali ikon saja → tanpa panah di tombol utama. Di langkah Anggaran (tiga tombol) ini terjadi di
+  layar 375 pt. Di langkah Anggota (dua tombol) baris berlabel hanya perlu layar kira-kira 313 pt pada huruf terbesar
+  app (Dynamic Type dibatasi `accessibility1` di `AgliftApp.swift`), jadi di iPhone pilihan ringkasnya praktis tidak
+  terpakai (di Flutter terpakai: huruf sistem Android bisa 2x). Label tombol utama baru terpotong (`lineLimit(1)`)
+  bila pilihan terakhir pun tidak muat.
+- **Tombol Simpan saat menyimpan:** `disabledBackgroundColor: primary 0.6` di Dart → `disabledBackgroundColor` di
+  tombol Swift-nya (`EditSheetFilledButton`, `FinanceRequestDetailForm`, ...), supaya pemutar putih tetap terlihat.
+- **Getar:** `AppHaptics.play(.selection)` dst. (pasangan `AppHaptics.play(AppHaptic.selection)`). Getar hanya untuk
+  ketukan yang mengubah sesuatu: cip yang sudah aktif `.pressable(haptic: active ? nil : .selection)`, kotak status
+  yang terkunci `haptic: lockedByChildren ? .warning : .light`.
+- **Latar pesan berteks putih:** `AppColors.errorStrong` / `successStrong` / `warningStrong`, juga di dalam
+  `kondisi ? ... : ...`. Dart menyetel putih di tiap `Text` SnackBar; di Swift `SnackBarLayer` memutihkan teks dan ikon
+  bar yang berlatar (`backgroundColor != nil`), dan toast berlatar menyetel `textColor: .white`. Dijaga skrip penjaga
+  untuk `SnackBar(` dan `showToast(`. Latar lewat variabel (`CustomSnackbar`) tidak terbaca di tempat pemakaian: di
+  berkas seperti itu `AppColors.success` / `error` / `warning` polos tidak boleh dipakai sama sekali.
 
 ### Teks
 Setiap `Text` **wajib** `.style(...)` (meniru `TextStyle` Flutter, termasuk tinggi baris dan letterSpacing):

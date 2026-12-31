@@ -92,7 +92,7 @@ private struct ProjectDeleteDialog: View {
                         guard isMounted() else { return }
                         Fluttertoast.showToast(
                             msg: ok ? L10n.projectDeleteSuccess : (err ?? L10n.projectDeleteFailure),
-                            backgroundColor: ok ? AppColors.success : AppColors.error,
+                            backgroundColor: ok ? AppColors.successStrong : AppColors.errorStrong,
                             textColor: .white
                         )
                         if ok { onDeleted?() }

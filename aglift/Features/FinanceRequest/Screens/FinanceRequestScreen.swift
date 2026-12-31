@@ -149,7 +149,8 @@ private struct FinanceRequestStatusFilterBar: View {
                                 .animation(.linear(duration: 0.18), value: active)
                         )
                         .contentShape(Rectangle())
-                        .pressable(haptic: .selection) { provider.setStatus(value) }
+                        // Cip yang sudah aktif tidak mengubah apa pun: tanpa getar.
+                        .pressable(haptic: active ? nil : .selection) { provider.setStatus(value) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                 }

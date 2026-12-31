@@ -1,8 +1,12 @@
 import SwiftUI
 
 // Token desain Aglift: satu sumber untuk skala huruf, jarak, sudut, gerak,
-// dan ukuran sasaran sentuh. Layar memakai token ini, bukan angka lepas.
-// Pasangan Flutter: `lib/core/theme/app_tokens.dart` (nilainya harus sama).
+// dan ukuran sasaran sentuh. Ukuran huruf, gerak tekan, dan sasaran sentuh
+// dipakai layar lewat token ini. Jarak dan sudut masih ditulis sebagai angka
+// di layar; angkanya mengikuti aturan skala di bawah.
+// Pasangan Flutter: `lib/core/theme/app_tokens.dart` (nilainya harus sama;
+// keduanya dicocokkan dengan satu tabel oleh `tools/design_tokens_check.py`
+// dan `test/design_tokens_test.dart`).
 
 /// Skala huruf. Delapan ukuran, masing-masing punya peran; jangan menambah
 /// ukuran di luar daftar ini (dijaga oleh `tools/design_tokens_check.py`).
@@ -27,8 +31,9 @@ enum AppFontSize {
     static let scale: [CGFloat] = [micro, caption, small, body, title, heading, display, hero]
 }
 
-/// Skala jarak (pt). Kelipatan 2 sampai 16, lalu 20, 24, 32, 40, 48.
-/// Angka jarak di layar harus salah satu dari `scale`.
+/// Skala jarak (pt). Aturan: genap sampai 16, kelipatan 4 di atasnya (20, 24,
+/// 28, 32, ...); 0, 1, dan 2 boleh. Enum ini memuat nilai yang bernama; layar
+/// menulis angkanya langsung dan penjaga memeriksa angka itu terhadap aturan.
 enum AppSpacing {
     static let s2: CGFloat = 2
     static let s4: CGFloat = 4
@@ -90,6 +95,6 @@ enum AppMotion {
 enum AppTouch {
     static let min: CGFloat = 48
 
-    /// Lebar zona ketuk tombol × di ujung cip (`.trailingTapZone`).
+    /// Lebar zona ketuk tombol × di ujung cip (`.tapZone`).
     static let trailingZone: CGFloat = 36
 }

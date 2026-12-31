@@ -417,7 +417,7 @@ struct SubTaskAddFileSheet: View {
 
         modal?.pop()
         ScaffoldMessenger.shared.showSnackBar(SnackBar(
-            backgroundColor: success == total ? AppColors.success : AppColors.warning,
+            backgroundColor: success == total ? AppColors.successStrong : AppColors.warningStrong,
             behavior: .floating
         ) {
             Text(L10n.filesUploadSuccess(success, total)).style(nil)

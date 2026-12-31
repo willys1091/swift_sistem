@@ -69,7 +69,7 @@ struct TicketDetailScreen: View {
         guard mounted() else { return }
         Fluttertoast.showToast(
             msg: ok ? L10n.ticketReplyUpdated : (err ?? L10n.ticketReplyFailed),
-            backgroundColor: ok ? AppColors.success : AppColors.error,
+            backgroundColor: ok ? AppColors.successStrong : AppColors.errorStrong,
             textColor: .white
         )
     }
@@ -85,7 +85,7 @@ struct TicketDetailScreen: View {
         guard mounted() else { return }
         Fluttertoast.showToast(
             msg: ok ? L10n.ticketReplyDeleted : (err ?? L10n.ticketReplyFailed),
-            backgroundColor: ok ? AppColors.success : AppColors.error,
+            backgroundColor: ok ? AppColors.successStrong : AppColors.errorStrong,
             textColor: .white
         )
     }
@@ -111,7 +111,7 @@ struct TicketDetailScreen: View {
         guard mounted() else { return }
         Fluttertoast.showToast(
             msg: ok ? L10n.ticketStatusUpdated : (err ?? L10n.ticketStatusUpdateFailed),
-            backgroundColor: ok ? AppColors.success : AppColors.error,
+            backgroundColor: ok ? AppColors.successStrong : AppColors.errorStrong,
             textColor: .white
         )
     }

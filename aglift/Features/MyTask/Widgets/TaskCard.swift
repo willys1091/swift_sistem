@@ -470,7 +470,8 @@ private struct SubTaskRow: View {
                 )
             }
             .frame(width: 40, height: 40)
-            .subTaskOnTap(locked ? nil : lockedByChildren ? { showChildrenHint() } : { Task { await toggle() } }, haptic: .light)
+            // Terkunci sub-item: ketukan hanya memunculkan petunjuk, jadi getarnya peringatan.
+            .subTaskOnTap(locked ? nil : lockedByChildren ? { showChildrenHint() } : { Task { await toggle() } }, haptic: lockedByChildren ? .warning : .light)
 
             Text(subTask.title)
                 .style(TextStyle(
@@ -687,7 +688,11 @@ private struct MemberAvatars: View {
                         fontWeight: .w700,
                         color: AppGlass.of(colorScheme).ink2
                     ))
-                    .fixedSize()
+                    // Isi lingkaran hanya 19 (22 dikurangi garis tepi 1,5 di tiap sisi): "+20" ke atas
+                    // mengecil secukupnya, tidak menimpa garis tepi (FittedBox scaleDown di Flutter).
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(width: 19, height: 19)
                     .frame(width: 22, height: 22)
                     .background(
                         ZStack {

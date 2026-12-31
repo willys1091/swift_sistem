@@ -128,7 +128,8 @@ private struct FaqCard: View {
                         height: 1.55
                     ))
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(EdgeInsets.fromLTRB(56, 0, 16, 14))
+                    // Sejajar dengan teks pertanyaan: tepi 14 + ikon 32 + celah 12.
+                    .padding(EdgeInsets.fromLTRB(14 + 32 + 12, 0, 16, 14))
                 }
             }
         }

@@ -980,7 +980,9 @@ private struct LabelPickerSheet: View {
                     .fill(isDark ? Colors.white12 : AppColors.grey300)
                     .frame(width: 36, height: 4)
                     .frame(maxWidth: .infinity)
-                Spacer().frame(height: 12)
+                // Jarak 6 + 6 di sini, bukan 12 + 12: sasaran ketuk tombol Selesai 48 (rupa
+                // tetap 36), 6 di atas dan di bawahnya mengisi sisanya.
+                Spacer().frame(height: 6)
                 HStack(spacing: 0) {
                     Text(L10n.editTaskLabelTitle)
                         .style(TextStyle(
@@ -999,7 +1001,7 @@ private struct LabelPickerSheet: View {
                             .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
                     }
                 }
-                Spacer().frame(height: 12)
+                Spacer().frame(height: 6)
                 InputField(
                     text: $ctrlText,
                     decoration: InputDecoration(
@@ -1225,6 +1227,8 @@ private struct EditSheetFilledButton<Label: View>: View {
     @Environment(\.colorScheme) private var colorScheme
     var backgroundColor: Color = AppColors.primary
     var foregroundColor: Color? = nil
+    /// Latar saat nonaktif; nil = abu bawaan Material (onSurface 12%).
+    var disabledBackgroundColor: Color? = nil
     var padding: EdgeInsets
     var radius: CGFloat
     var onPressed: (() -> Void)?
@@ -1241,14 +1245,34 @@ private struct EditSheetFilledButton<Label: View>: View {
                 .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: fg))
                 .iconTheme(color: fg, size: 18)
                 .padding(padding)
-                .background(
-                    RoundedRectangle(cornerRadius: radius)
-                        .fill(enabled ? backgroundColor : scheme.onSurface.withValues(alpha: 0.12))
-                )
-                .contentShape(RoundedRectangle(cornerRadius: radius))
         }
-        .buttonStyle(PressableStyle(pressedOpacity: 0.1, pressedColor: fg, radius: radius))
+        .buttonStyle(EditSheetFilledStyle(
+            fill: enabled ? backgroundColor : disabledBackgroundColor ?? scheme.onSurface.withValues(alpha: 0.12),
+            pressedColor: fg,
+            radius: radius
+        ))
         .disabled(!enabled)
+    }
+}
+
+/// Badan tombol (latar + redup saat ditekan) tetap seukuran isinya; sasaran ketuknya minimal
+/// `AppTouch.min` di tiap sisi, berpusat di badan itu (di Flutter: `tapTargetSize: padded`).
+private struct EditSheetFilledStyle: ButtonStyle {
+    let fill: Color
+    let pressedColor: Color
+    let radius: CGFloat
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(RoundedRectangle(cornerRadius: radius).fill(fill))
+            .overlay(
+                RoundedRectangle(cornerRadius: radius)
+                    .fill(pressedColor.opacity(configuration.isPressed ? 0.1 : 0))
+                    .allowsHitTesting(false)
+            )
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .frame(minWidth: AppTouch.min, minHeight: AppTouch.min)
+            .contentShape(Rectangle())
     }
 }
 
@@ -1292,6 +1316,9 @@ private struct EditSheetHeader: View {
                 .frame(maxWidth: .infinity)
             EditSheetFilledButton(
                 foregroundColor: Colors.white,
+                // Nonaktif hanya selama menyimpan: latar tetap biru (redup) supaya pemutar
+                // putihnya terlihat, sama dengan tombol Simpan lembar lain.
+                disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.6),
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 radius: 10,
                 onPressed: onSave

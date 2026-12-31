@@ -279,7 +279,7 @@ struct ProjectDetailScreen: View {
         if collapsed != isCollapsed { isCollapsed = collapsed }
     }
 
-    private func measureText(_ text: String, font: UIFont = UIFont.systemFont(ofSize: 12, weight: .semibold)) -> CGFloat {
+    private func measureText(_ text: String, font: UIFont = UIFont.systemFont(ofSize: AppFontSize.small, weight: .semibold)) -> CGFloat {
         return (text as NSString).size(withAttributes: [.font: font]).width
     }
 

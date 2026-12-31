@@ -1009,64 +1009,26 @@ private struct BottomNav: View {
     let onSkip: (() -> Void)?
 
     var body: some View {
-        let scheme = MaterialScheme.of(colorScheme)
-        HStack(spacing: 0) {
-            if let onBack {
-                FormOutlinedIconButton(
-                    foregroundColor: AppGlass.of(colorScheme).ink2,
-                    borderColor: isDark ? Colors.white.withValues(alpha: 0.15) : AppColors.grey300,
-                    onPressed: onBack
-                ) {
-                    Icon(Icons.arrow_back_ios_new_rounded, size: 13)
-                } label: {
-                    Text(L10n.back).style(TextStyle(fontSize: AppFontSize.body))
+        Group {
+            if onBack != nil {
+                // Tiap langkah yang punya tombol Kembali. Bila tombol-tombolnya (dengan label)
+                // lebih lebar daripada bilah, mis. tiga tombol langkah Anggaran dengan
+                // "Perbarui & Lanjut" di iPhone 375 pt, tombol Kembali tampil sebagai ikon saja;
+                // bila itu pun belum cukup (huruf sistem diperbesar), panah tombol utama dilepas
+                // supaya labelnya tetap utuh (sama dengan `_BottomNav` Flutter). Di langkah
+                // Anggota (Kembali + tombol utama) baris berlabel hanya perlu layar kira-kira
+                // 313 pt pada huruf terbesar app (Dynamic Type dibatasi `accessibility1` di
+                // `AgliftApp`), jadi di iPhone pilihan ringkasnya praktis tidak terpakai;
+                // urutannya disamakan dengan Flutter, yang hurufnya bisa membesar sampai 2x.
+                // Bila baris terakhir pun tidak muat, baris itu tetap dipakai dan label
+                // tombol utama yang terpotong (`lineLimit(1)` di bawah).
+                ViewThatFits(in: .horizontal) {
+                    row(compactBack: false, nextIcon: true)
+                    row(compactBack: true, nextIcon: true)
+                    row(compactBack: true, nextIcon: false)
                 }
             } else {
-                Spacer().frame(width: 4)
-            }
-
-            Spacer(minLength: 0)
-
-            if let onSkip {
-                TextButtonView(
-                    foregroundColor: AppGlass.of(colorScheme).ink2,
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                    minHeight: 40,
-                    radius: 20,
-                    onPressed: onSkip
-                ) {
-                    Text(L10n.skip)
-                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500))
-                        .frame(minWidth: 40)
-                }
-                .frame(minHeight: 48)
-                Spacer().frame(width: 8)
-            }
-
-            FormFilledIconButton(
-                backgroundColor: isLast ? AppColors.success : AppColors.primary,
-                foregroundColor: AppGlass.labelOn(colorScheme, isLast ? AppColors.success : AppColors.primary) ?? scheme.onPrimary,
-                disabledBackgroundColor: scheme.onSurface.withValues(alpha: 0.12),
-                disabledForegroundColor: scheme.onSurface.withValues(alpha: 0.38),
-                onPressed: onNext
-            ) {
-                if isBusy {
-                    CircularProgressIndicator(color: Colors.white, strokeWidth: 2, size: 14)
-                        .frame(width: 14, height: 14)
-                } else {
-                    Icon(isLast ? Icons.check_rounded : Icons.arrow_forward_rounded, size: 16)
-                }
-            } label: {
-                Text(
-                    isBusy
-                        ? L10n.processing
-                        : isLast
-                            ? L10n.done
-                            : step == 1
-                                ? (isUpdate ? L10n.updateAndContinue : L10n.createAndContinue)
-                                : L10n.next
-                )
-                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
+                row(compactBack: false, nextIcon: true)
             }
         }
         .padding(EdgeInsets.fromLTRB(16, 12, 16, 12))
@@ -1081,6 +1043,117 @@ private struct BottomNav: View {
             }
             .ignoresSafeArea(edges: .bottom)
         )
+    }
+
+    private func row(compactBack: Bool, nextIcon: Bool) -> some View {
+        let scheme = MaterialScheme.of(colorScheme)
+        let backInk = AppGlass.of(colorScheme).ink2
+        let backBorder = isDark ? Colors.white.withValues(alpha: 0.15) : AppColors.grey300
+        return HStack(spacing: 0) {
+            if let onBack {
+                if compactBack {
+                    FormOutlinedIconOnlyButton(
+                        foregroundColor: backInk,
+                        borderColor: backBorder,
+                        label: L10n.back,
+                        onPressed: onBack
+                    ) {
+                        Icon(Icons.arrow_back_ios_new_rounded, size: 13)
+                    }
+                } else {
+                    FormOutlinedIconButton(
+                        foregroundColor: backInk,
+                        borderColor: backBorder,
+                        onPressed: onBack
+                    ) {
+                        Icon(Icons.arrow_back_ios_new_rounded, size: 13)
+                    } label: {
+                        Text(L10n.back).style(TextStyle(fontSize: AppFontSize.body))
+                    }
+                    .fixedSize(horizontal: true, vertical: false)
+                }
+            } else {
+                Spacer().frame(width: 4)
+            }
+
+            // Dua tombol saja (Kembali + utama): tetap bersela 8 walau bilah sangat sempit.
+            Spacer(minLength: onBack != nil && onSkip == nil ? 8 : 0)
+
+            if let onSkip {
+                TextButtonView(
+                    foregroundColor: AppGlass.of(colorScheme).ink2,
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    minHeight: 40,
+                    radius: 20,
+                    onPressed: onSkip
+                ) {
+                    Text(L10n.skip)
+                        .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w500))
+                        .frame(minWidth: 40)
+                }
+                .frame(minHeight: 48)
+                .fixedSize(horizontal: true, vertical: false)
+                Spacer().frame(width: 8)
+            }
+
+            FormFilledIconButton(
+                backgroundColor: isLast ? AppColors.success : AppColors.primary,
+                foregroundColor: AppGlass.labelOn(colorScheme, isLast ? AppColors.success : AppColors.primary) ?? scheme.onPrimary,
+                disabledBackgroundColor: scheme.onSurface.withValues(alpha: 0.12),
+                disabledForegroundColor: scheme.onSurface.withValues(alpha: 0.38),
+                onPressed: onNext
+            ) {
+                // Sama dengan Dart: `icon: !showNextIcon ? null : isBusy ? pemutar : Icon(...)`.
+                if nextIcon {
+                    if isBusy {
+                        CircularProgressIndicator(color: Colors.white, strokeWidth: 2, size: 14)
+                            .frame(width: 14, height: 14)
+                    } else {
+                        Icon(isLast ? Icons.check_rounded : Icons.arrow_forward_rounded, size: 16)
+                    }
+                }
+            } label: {
+                Text(
+                    isBusy
+                        ? L10n.processing
+                        : isLast
+                            ? L10n.done
+                            : step == 1
+                                ? (isUpdate ? L10n.updateAndContinue : L10n.createAndContinue)
+                                : L10n.next
+                )
+                .style(TextStyle(fontSize: AppFontSize.body, fontWeight: .w600))
+                // Pengaman terakhir (huruf sistem diperbesar): label terpotong rapi di satu
+                // baris, tidak turun dua baris. Kembali dan Lewati tidak ikut menyusut.
+                .lineLimit(1)
+            }
+        }
+    }
+}
+
+/// Tombol Kembali tanpa label (bilah sempit): rupa dan tinggi sama dengan
+/// `FormOutlinedIconButton`, lebar `AppTouch.min`; labelnya tetap untuk pembaca layar.
+private struct FormOutlinedIconOnlyButton<IconContent: View>: View {
+    let foregroundColor: Color
+    let borderColor: Color
+    let label: String
+    let onPressed: () -> Void
+    @ViewBuilder let icon: () -> IconContent
+
+    var body: some View {
+        Button(action: onPressed) {
+            icon()
+                .iconTheme(color: foregroundColor, size: 18)
+                .frame(width: AppTouch.min, height: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(borderColor, lineWidth: 1)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(PressableStyle(pressedOpacity: 0.1, pressedColor: foregroundColor, radius: 12))
+        .frame(minHeight: 48)
+        .accessibilityLabel(label)
     }
 }
 

@@ -126,7 +126,8 @@ private struct NotificationReadFilterBar: View {
                                 .animation(.linear(duration: 0.18), value: active)
                         )
                         .contentShape(Rectangle())
-                        .pressable(haptic: .selection) { provider.setUnreadOnly(value) }
+                        // Cip yang sudah aktif tidak mengubah apa pun: tanpa getar.
+                        .pressable(haptic: active ? nil : .selection) { provider.setUnreadOnly(value) }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(active ? [.isButton, .isSelected] : .isButton)
                 }

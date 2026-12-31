@@ -557,7 +557,7 @@ private struct SettlementDetailTile: View {
                                 .lineLimit(1)
                                 .fixedSize(horizontal: true, vertical: false)
                         }
-                        Spacer().frame(height: hasActions ? 6 : 3)
+                        Spacer().frame(height: hasActions ? 6 : 4)
                         Text(subtitle)
                             .style(TextStyle(fontSize: AppFontSize.small, color: muted))
                             .lineLimit(1)

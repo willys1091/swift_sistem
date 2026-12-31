@@ -117,10 +117,15 @@ struct SnackBarLayer: View {
             Spacer()
             if let bar = messenger.current {
                 let scheme = MaterialScheme.of(colorScheme)
+                // Bar berlatar warna (galat / berhasil / peringatan) selalu berteks putih. Teks bawaan
+                // SnackBar mengikuti tema: onInverseSurface gelap di tema gelap, hanya 2,6:1 di atas
+                // errorStrong. Di Flutter putihnya disetel di tiap pemanggilan (SnackBar M3 tidak
+                // memutihkan isinya); di sini cukup sekali untuk semua bar.
+                let ink = bar.backgroundColor == nil ? scheme.onInverseSurface : Color.white
                 HStack(spacing: 0) {
                     bar.content
-                        .replaceDefaultTextStyle(TextStyle.bodyMedium.copyWith(color: scheme.onInverseSurface))
-                        .iconTheme(color: scheme.onInverseSurface)
+                        .replaceDefaultTextStyle(TextStyle.bodyMedium.copyWith(color: ink))
+                        .iconTheme(color: ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 14)
                     if let action = bar.action {

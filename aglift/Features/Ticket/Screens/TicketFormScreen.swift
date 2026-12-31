@@ -136,7 +136,7 @@ struct TicketFormScreen: View {
         )
         Fluttertoast.showToast(
             msg: replyOk ? L10n.ticketCreated : L10n.ticketReplyFirstFailed,
-            backgroundColor: replyOk ? AppColors.success : AppColors.warning,
+            backgroundColor: replyOk ? AppColors.successStrong : AppColors.warningStrong,
             textColor: .white
         )
     }

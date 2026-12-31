@@ -16,7 +16,12 @@ struct AuthTextField: View {
     var onChanged: ((String) -> Void)? = nil
     var onSubmitted: ((String) -> Void)? = nil
 
-    private static let fieldHeight: CGFloat = 52
+    // Tinggi kotak isian = bantalan 16 + baris teks + bantalan 16. Baris teks InputField =
+    // ukuran huruf x tinggi baris bodyLarge (14 x 1,5 = 21), jadi kotaknya 53, bukan 52:
+    // dengan 52 cincin fokus kurang 1 pt di tepi bawah kotak. Di Flutter tingginya diukur
+    // (ikut skala huruf sistem); di sini baris teks InputField tidak ikut skala, jadi tetap.
+    private static let padV: CGFloat = 16
+    private static let fieldHeight: CGFloat = max(AppTouch.min, padV * 2 + AppFontSize.body * (TextStyle.bodyLarge.height ?? 1.5))
     private static let radius: CGFloat = 12
     private static let ringWidth: CGFloat = 3
     private static let fill = Color(hex: 0xFFF2F2F7)
@@ -60,7 +65,7 @@ struct AuthTextField: View {
                     fillColor: isDark
                         ? (focused ? AppColors.darkSurface : Color.white.withValues(alpha: 0.06))
                         : (focused ? AppColors.white : Self.fill),
-                    contentPadding: EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16),
+                    contentPadding: EdgeInsets(top: Self.padV, leading: 16, bottom: Self.padV, trailing: 16),
                     enabledBorder: .outline(radius: Self.radius, color: isDark ? Color.white.withValues(alpha: 0.10) : Self.border, width: 1),
                     focusedBorder: .outline(radius: Self.radius, color: focusColor, width: 1.5),
                     errorBorder: .outline(radius: Self.radius, color: AppColors.error, width: 1),

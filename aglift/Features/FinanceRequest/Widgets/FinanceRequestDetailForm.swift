@@ -218,7 +218,8 @@ private struct FinanceRequestDetailFormSheet: View {
             anchor: categoryFrame,
             items: categories.map { category in
                 PopupMenuItemData(value: category.id) {
-                    Text(category.name).style(TextStyle(fontSize: AppFontSize.body)).lineLimit(1)
+                    // Butir menu = gaya nilai terpilih (titleMedium 16), seperti DropdownButtonFormField Flutter.
+                    Text(category.name).style(TextStyle.titleMedium.copyWith(fontFamily: .w400)).lineLimit(1)
                 }
             },
             minWidth: categoryFrame.width,

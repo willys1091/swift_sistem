@@ -56,7 +56,8 @@ struct Pressable<Label: View>: View {
             // `.animation(_:value:)` biasa, perubahan isi label yang terjadi di
             // ketukan yang sama (akordeon membuka, cip berganti warna) ikut
             // memakai durasi tekan 90 ms dan menimpa animasi aslinya.
-            .animation(.easeOut(duration: shown ? AppMotion.press : AppMotion.fast)) { content in
+            // Kurva = `AppMotion.standard` Flutter (easeOutCubic).
+            .animation(.easeOutCubic(shown ? AppMotion.press : AppMotion.fast)) { content in
                 content
                     .opacity(!scale && shown ? AppMotion.pressedOpacity : 1)
                     .scaleEffect(scale && shown ? AppMotion.pressedScale : 1)

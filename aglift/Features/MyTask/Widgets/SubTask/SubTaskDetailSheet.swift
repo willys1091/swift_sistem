@@ -320,7 +320,7 @@ struct SubTaskDetailSheet: View {
         .padding(.only(top: 2))
         .subTaskOnTap(provider.isTaskLocked(taskId)
             || !AccessRules(perm: perm, entity: entityProvider).canToggleSubTask(provider.taskFor(taskId), subTask)
-            ? nil : lockedByChildren ? { subTaskShowChildrenHint() } : { toggleStatus() }, haptic: .light)
+            ? nil : lockedByChildren ? { subTaskShowChildrenHint() } : { toggleStatus() }, haptic: lockedByChildren ? .warning : .light)
     }
 
     @ViewBuilder

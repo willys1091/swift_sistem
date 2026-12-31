@@ -44,7 +44,7 @@ struct SubTaskTile: View {
                 let taskId = taskId
                 let subTask = subTask
                 Task { await subTaskToggleFromTile(vm, taskId, subTask) }
-            }, haptic: .light)
+            }, haptic: lockedByChildren ? .warning : .light) // terkunci: hanya petunjuk
             VStack(alignment: .leading, spacing: 0) {
                 Text(subTask.title)
                     .style(TextStyle(
@@ -143,7 +143,7 @@ struct SubTaskChildTile: View {
                 let taskId = taskId
                 let subTask = subTask
                 Task { await subTaskToggleFromTile(vm, taskId, subTask) }
-            }, haptic: .light)
+            }, haptic: lockedByChildren ? .warning : .light) // terkunci: hanya petunjuk
             VStack(alignment: .leading, spacing: 0) {
                 Text(subTask.title)
                     .style(TextStyle(

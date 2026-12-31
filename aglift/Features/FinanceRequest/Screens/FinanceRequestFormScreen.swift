@@ -184,7 +184,8 @@ struct FinanceRequestFormScreen: View {
             anchor: categoryFrame,
             items: options.categories.map { category in
                 PopupMenuItemData(value: category.id) {
-                    Text(category.name).style(TextStyle(fontSize: AppFontSize.body)).lineLimit(1)
+                    // Butir menu = gaya nilai terpilih (titleMedium 16), seperti DropdownButtonFormField Flutter.
+                    Text(category.name).style(TextStyle.titleMedium.copyWith(fontFamily: .w400)).lineLimit(1)
                 }
             },
             minWidth: categoryFrame.width,
@@ -199,7 +200,7 @@ struct FinanceRequestFormScreen: View {
             anchor: currencyFrame,
             items: options.currencies.map { currency in
                 PopupMenuItemData(value: currency.id) {
-                    Text(currency.code.isEmpty ? currency.symbol : currency.code).style(TextStyle(fontSize: AppFontSize.body))
+                    Text(currency.code.isEmpty ? currency.symbol : currency.code).style(TextStyle.titleMedium.copyWith(fontFamily: .w400))
                 }
             },
             minWidth: currencyFrame.width,

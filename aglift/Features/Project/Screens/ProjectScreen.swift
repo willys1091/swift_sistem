@@ -740,7 +740,7 @@ private struct DuplicateSheet: View {
 
         Fluttertoast.showToast(
             msg: ok ? L10n.projectDuplicateSuccess : (err ?? L10n.projectDuplicateFailure),
-            backgroundColor: ok ? AppColors.success : AppColors.error,
+            backgroundColor: ok ? AppColors.successStrong : AppColors.errorStrong,
             textColor: .white
         )
     }

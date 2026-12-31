@@ -97,7 +97,7 @@ private struct AppBarTitle: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 18, height: 18)
-                    .padding(4)
+                    .padding(5) // luar-skala: (30 - 2 - 18) / 2, logo 18 di lingkaran 30 bergaris 1
                     .padding(1)
                     .background(Circle().fill(Color.white))
                     .overlay(Circle().strokeBorder(isDark ? Color.clear : AppColors.grey200, lineWidth: 1))

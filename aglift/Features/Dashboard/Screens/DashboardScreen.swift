@@ -1481,9 +1481,9 @@ private struct QuickAddMenu: View, Animatable {
                 .allowsHitTesting(false)
                 .zIndex(3)
                 FanCloseButton()
-                    .opacity(MaterialCurves.interval(0.0, 0.15, t))
                     .contentShape(Circle())
-                    .onTapGesture { onDismiss() }
+                    .pressable { onDismiss() }
+                    .opacity(MaterialCurves.interval(0.0, 0.15, t))
                     .position(x: cx, y: cy)
                     .zIndex(3)
             }

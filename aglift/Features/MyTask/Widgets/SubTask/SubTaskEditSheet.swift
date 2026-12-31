@@ -144,7 +144,7 @@ struct SubTaskEditSheet: View {
         modal?.pop()
         let total = pendingFiles.count
         ScaffoldMessenger.shared.showSnackBar(SnackBar(
-            backgroundColor: ok == total ? AppColors.success : AppColors.warning,
+            backgroundColor: ok == total ? AppColors.successStrong : AppColors.warningStrong,
             behavior: .floating
         ) {
             Text(L10n.filesUploadSuccess(ok, total)).style(nil)
