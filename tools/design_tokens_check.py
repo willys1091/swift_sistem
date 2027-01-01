@@ -81,6 +81,7 @@ FONT_UKURAN = re.compile(r'\bfontSize:')
 # 3. Jumlah `.onTapGesture` yang boleh per berkas.
 KETUK_BOLEH = {
     'App/Navigation/Presenter.swift': 3,                              # penutup lembar / dialog
+    'Features/Auth/Widgets/TwoFactorPanel.swift': 1,                  # fokus kolom kode
     'Features/Dashboard/Screens/DashboardScreen.swift': 1,            # penutup menu putar
     'Features/MyTask/Screens/TaskDetailScreen.swift': 1,              # penutup menu
     'Features/MyTask/Widgets/TaskCard.swift': 1,                      # penutup menu

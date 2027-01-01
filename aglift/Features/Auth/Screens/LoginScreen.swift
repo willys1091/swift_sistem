@@ -5,6 +5,7 @@ struct LoginScreen: View {
 
     @Environment(AuthViewModel.self) private var auth
     @Environment(EntityViewModel.self) private var entityProvider
+    @Environment(PermissionViewModel.self) private var permProvider
     @Environment(\.screenSize) private var screenSize
     @Environment(\.screenPadding) private var screenPadding
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -14,6 +15,8 @@ struct LoginScreen: View {
     private static let steel = Color(hex: 0xFFB8D2EC)
     private static let introDuration = 1.1
     private static let discCurve = CubicCurve(a: 0.2, b: 0.85, c: 0.25, d: 1)
+    private static let stepAnimation = Animation.linear(duration: 0.26)
+    private static let stepTransition = AnyTransition.asymmetric(insertion: AnyTransition(LoginStepIncoming()), removal: AnyTransition(LoginStepOutgoing()))
 
     @State private var email = ""
     @State private var password = ""
@@ -27,6 +30,7 @@ struct LoginScreen: View {
     @State private var version: String?
     @State private var introStart: Date? = LoginScreen.introPending ? Date() : nil
     @State private var viewportHeight: CGFloat = 0
+    @State private var challenge: TwoFactorChallenge?
     @FocusState private var emailFocused: Bool
 
     private func validateEmail(_ value: String) -> String? {
@@ -64,19 +68,45 @@ struct LoginScreen: View {
         submitting = true
         showError = false
 
-        let success = await auth.login(email.trimmed, password)
+        let step = await auth.login(email.trimmed, password)
 
-        if !success {
+        switch step {
+        case .failed:
             HapticFeedback.mediumImpact()
             submitting = false
             showError = true
             errorMessage = auth.errorMessage
             AccessibilityNotification.Announcement(auth.errorMessage ?? L10n.loginFailed).post()
-            return
+        case .twoFactor:
+            withAnimation(Self.stepAnimation) {
+                submitting = false
+                challenge = auth.challenge
+            }
+        case .signedIn:
+            await continueSignedIn()
         }
+    }
 
+    private func cancelTwoFactor() {
+        if challenge == nil { return }
+        auth.clearChallenge()
+        withAnimation(Self.stepAnimation) { challenge = nil }
+    }
+
+    private func continueSignedIn() async {
         let goToDashboard = await entityProvider.fetchAndAutoSelect()
+        if goToDashboard, let entity = entityProvider.selectedEntity, let companyId = entity.companyId {
+            await permProvider.fetchPermissions(userId: entity.id, companyId: companyId, force: true)
+        }
         AppRouter.shared.setRoot(goToDashboard ? .dashboard : .entity)
+    }
+
+    private func revealTwoFactorMessage(_ proxy: ScrollViewProxy, animate: Bool) {
+        if animate {
+            withAnimation(.flutterEaseOut(0.2)) { proxy.scrollTo(TwoFactorPanel.messageAnchor) }
+        } else {
+            proxy.scrollTo(TwoFactorPanel.messageAnchor)
+        }
     }
 
     private func introProgress(_ now: Date) -> Double {
@@ -119,46 +149,48 @@ struct LoginScreen: View {
                         .opacity(backdrop)
                         .ignoresSafeArea(.container)
                 }
-                ScrollView {
-                    VStack(spacing: 0) {
-                        ZStack(alignment: .topLeading) {
-                            LoginRing(center: center, scale: scale, day: day)
-                                .frame(width: screenSize.width, height: screenSize.height)
-                                .allowsHitTesting(false)
-                            Circle()
-                                .fill(Color.white)
-                                .frame(width: discR * 2, height: discR * 2)
-                                .shadowLayers(Circle(), [
-                                    BoxShadow(color: Color.lerp(Color(.sRGB, red: 0, green: 8 / 255, blue: 20 / 255, opacity: 0.42), Color(.sRGB, red: 30 / 255, green: 50 / 255, blue: 110 / 255, opacity: 0.30), day), blurRadius: 28, offset: .offset(0, 10)),
-                                    BoxShadow(color: Color(.sRGB, red: 1, green: 1, blue: 1, opacity: 0.18), spreadRadius: 1),
-                                ])
-                                .position(center)
-                            Image("logo")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: logo, height: logo)
-                                .position(center)
-                            Text("AGLIFT")
-                                .style(TextStyle.googleFont(fontSize: AppFontSize.small * hero.scale / 0.8, fontWeight: .w700, color: Color.lerp(Self.steel, Self.navy, day), letterSpacing: 3.2))
-                                .padding(.leading, 3.2)
-                                .frame(width: screenSize.width)
-                                .opacity(labelIn)
-                                .offset(y: hero.labelTop + 6 * (1 - labelIn))
-                        }
-                        .frame(width: screenSize.width, height: hero.sheetTop, alignment: .topLeading)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            ZStack(alignment: .topLeading) {
+                                LoginRing(center: center, scale: scale, day: day)
+                                    .frame(width: screenSize.width, height: screenSize.height)
+                                    .allowsHitTesting(false)
+                                Circle()
+                                    .fill(Color.white)
+                                    .frame(width: discR * 2, height: discR * 2)
+                                    .shadowLayers(Circle(), [
+                                        BoxShadow(color: Color.lerp(Color(.sRGB, red: 0, green: 8 / 255, blue: 20 / 255, opacity: 0.42), Color(.sRGB, red: 30 / 255, green: 50 / 255, blue: 110 / 255, opacity: 0.30), day), blurRadius: 28, offset: .offset(0, 10)),
+                                        BoxShadow(color: Color(.sRGB, red: 1, green: 1, blue: 1, opacity: 0.18), spreadRadius: 1),
+                                    ])
+                                    .position(center)
+                                Image("logo")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: logo, height: logo)
+                                    .position(center)
+                                Text("AGLIFT")
+                                    .style(TextStyle.googleFont(fontSize: AppFontSize.small * hero.scale / 0.8, fontWeight: .w700, color: Color.lerp(Self.steel, Self.navy, day), letterSpacing: 3.2))
+                                    .padding(.leading, 3.2)
+                                    .frame(width: screenSize.width)
+                                    .opacity(labelIn)
+                                    .offset(y: hero.labelTop + 6 * (1 - labelIn))
+                            }
+                            .frame(width: screenSize.width, height: hero.sheetTop, alignment: .topLeading)
 
-                        GlassSurface(borderRadius: .vertical(top: 30), blur: 30) {
-                            sheet(u: u, formSpacing: formSpacing, buttonSpacing: buttonSpacing, isLandscape: isLandscape, isTablet: isTablet, labelIn: labelIn, bottomInset: bottomInset)
-                                .frame(maxWidth: .infinity, minHeight: max(0, viewportHeight - hero.sheetTop), alignment: .top)
+                            GlassSurface(borderRadius: .vertical(top: 30), blur: 30) {
+                                sheet(u: u, formSpacing: formSpacing, buttonSpacing: buttonSpacing, isLandscape: isLandscape, isTablet: isTablet, labelIn: labelIn, bottomInset: bottomInset, keyboardInset: keyboardInset, proxy: proxy)
+                                    .frame(maxWidth: .infinity, minHeight: max(0, viewportHeight - hero.sheetTop), alignment: .top)
+                            }
+                            .offset(y: sheetShift)
                         }
-                        .offset(y: sheetShift)
                     }
+                    .scrollBounceBehavior(.always)
+                    .scrollDismissesKeyboard(.never)
+                    .scrollIndicators(.hidden)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
+                    .ignoresSafeArea(.container)
                 }
-                .scrollBounceBehavior(.always)
-                .scrollDismissesKeyboard(.never)
-                .scrollIndicators(.hidden)
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
-                .ignoresSafeArea(.container)
             }
             .statusBarStyle(day > 0.5 ? .darkContent : .lightContent)
         }
@@ -194,78 +226,26 @@ struct LoginScreen: View {
     }
 
     @ViewBuilder
-    private func sheet(u: Double, formSpacing: CGFloat, buttonSpacing: CGFloat, isLandscape: Bool, isTablet: Bool, labelIn: Double, bottomInset: CGFloat) -> some View {
+    private func sheet(u: Double, formSpacing: CGFloat, buttonSpacing: CGFloat, isLandscape: Bool, isTablet: Bool, labelIn: Double, bottomInset: CGFloat, keyboardInset: CGFloat, proxy: ScrollViewProxy) -> some View {
         let glass = AppGlass.of(colorScheme)
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(L10n.welcome)
-                    .style(TextStyle.googleFont(fontSize: AppFontSize.hero, fontWeight: .w700, color: glass.isDark ? glass.ink : Self.navy, letterSpacing: -0.52))
-                    .opacity(rise(u, 0))
-                    .offset(y: 12 * (1 - rise(u, 0)))
-                Spacer().frame(height: 6)
-                Text(L10n.loginSubtitle)
-                    .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2, height: 1.4))
-                    .opacity(rise(u, 1))
-                    .offset(y: 12 * (1 - rise(u, 1)))
-                Spacer().frame(height: formSpacing)
-                AuthTextField(
-                    label: L10n.email,
-                    hint: L10n.emailHint,
-                    text: $email,
-                    keyboardType: .emailAddress,
-                    errorText: emailError,
-                    prefixIcon: Icons.email_outlined,
-                    focus: $emailFocused,
-                    textInputAction: .next,
-                    textContentType: .username,
-                    onSubmitted: { _ in passwordFocusTrigger += 1 }
-                )
-                .opacity(rise(u, 2))
-                .offset(y: 12 * (1 - rise(u, 2)))
-                Spacer().frame(height: 20)
-                AuthTextField(
-                    label: L10n.password,
-                    hint: L10n.loginPasswordHint,
-                    text: $password,
-                    isPassword: true,
-                    errorText: passwordError,
-                    prefixIcon: Icons.lock_outline_rounded,
-                    textInputAction: .done,
-                    textContentType: .password,
-                    focusTrigger: passwordFocusTrigger,
-                    onSubmitted: { _ in Task { await login() } }
-                )
-                .opacity(rise(u, 3))
-                .offset(y: 12 * (1 - rise(u, 3)))
-                VStack(spacing: 0) {
-                    if showError {
-                        LoginErrorBanner(message: errorMessage ?? L10n.loginFailed)
-                            .padding(.top, 16)
-                            .transition(.opacity)
-                    }
+            ZStack(alignment: .top) {
+                if let challenge {
+                    TwoFactorPanel(
+                        challenge: challenge,
+                        email: email.trimmed,
+                        keyboardInset: keyboardInset,
+                        onVerified: { await continueSignedIn() },
+                        onCancel: cancelTwoFactor,
+                        onRevealMessage: { animate in revealTwoFactorMessage(proxy, animate: animate) }
+                    )
+                    .id(challenge.token)
+                    .transition(Self.stepTransition)
+                } else {
+                    loginForm(u: u, formSpacing: formSpacing, buttonSpacing: buttonSpacing)
+                        .transition(Self.stepTransition)
                 }
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .animation(.timingCurve(0, 0, 0.58, 1, duration: 0.2), value: showError)
-                Spacer().frame(height: buttonSpacing)
-                LoginButton(label: L10n.login, isLoading: submitting) { Task { await login() } }
-                    .opacity(rise(u, 4))
-                    .offset(y: 12 * (1 - rise(u, 4)))
-                Spacer().frame(height: 16)
-                (Text(L10n.loginForgotPassword + " ")
-                    .font(AppFont.inter(AppFontSize.body))
-                    .tracking(0.25)
-                    .foregroundColor(glass.ink2)
-                 + Text(L10n.loginContactAdmin)
-                    .font(AppFont.inter(AppFontSize.body, .w600))
-                    .tracking(0.25)
-                    .foregroundColor(glass.ink))
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, minHeight: 18)
-                    .opacity(rise(u, 5))
-                    .offset(y: 12 * (1 - rise(u, 5)))
             }
-            .allowsHitTesting(!submitting && u >= 1)
             Spacer(minLength: 0)
             Text(version.map { L10n.loginVersion($0) } ?? "")
                 .style(TextStyle.googleFont(fontSize: AppFontSize.caption, color: glass.ink2, letterSpacing: 0.2))
@@ -277,6 +257,116 @@ struct LoginScreen: View {
         .padding(EdgeInsets(top: isLandscape ? 20 : 28, leading: 24, bottom: 0, trailing: 24))
         .frame(maxWidth: isTablet ? 480 : .infinity)
         .frame(maxWidth: .infinity)
+    }
+
+    private func loginForm(u: Double, formSpacing: CGFloat, buttonSpacing: CGFloat) -> some View {
+        let glass = AppGlass.of(colorScheme)
+        return VStack(alignment: .leading, spacing: 0) {
+            Text(L10n.welcome)
+                .style(TextStyle.googleFont(fontSize: AppFontSize.hero, fontWeight: .w700, color: glass.isDark ? glass.ink : Self.navy, letterSpacing: -0.52))
+                .opacity(rise(u, 0))
+                .offset(y: 12 * (1 - rise(u, 0)))
+            Spacer().frame(height: 6)
+            Text(L10n.loginSubtitle)
+                .style(TextStyle(fontSize: AppFontSize.body, color: glass.ink2, height: 1.4))
+                .opacity(rise(u, 1))
+                .offset(y: 12 * (1 - rise(u, 1)))
+            Spacer().frame(height: formSpacing)
+            AuthTextField(
+                label: L10n.email,
+                hint: L10n.emailHint,
+                text: $email,
+                keyboardType: .emailAddress,
+                errorText: emailError,
+                prefixIcon: Icons.email_outlined,
+                focus: $emailFocused,
+                textInputAction: .next,
+                textContentType: .username,
+                onSubmitted: { _ in passwordFocusTrigger += 1 }
+            )
+            .opacity(rise(u, 2))
+            .offset(y: 12 * (1 - rise(u, 2)))
+            Spacer().frame(height: 20)
+            AuthTextField(
+                label: L10n.password,
+                hint: L10n.loginPasswordHint,
+                text: $password,
+                isPassword: true,
+                errorText: passwordError,
+                prefixIcon: Icons.lock_outline_rounded,
+                textInputAction: .done,
+                textContentType: .password,
+                focusTrigger: passwordFocusTrigger,
+                onSubmitted: { _ in Task { await login() } }
+            )
+            .opacity(rise(u, 3))
+            .offset(y: 12 * (1 - rise(u, 3)))
+            VStack(spacing: 0) {
+                if showError {
+                    AuthErrorBanner(message: errorMessage ?? L10n.loginFailed)
+                        .padding(.top, 16)
+                        .transition(.opacity)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .clipped()
+            .animation(.timingCurve(0, 0, 0.58, 1, duration: 0.2), value: showError)
+            Spacer().frame(height: buttonSpacing)
+            AuthPrimaryButton(label: L10n.login, isLoading: submitting) { Task { await login() } }
+                .opacity(rise(u, 4))
+                .offset(y: 12 * (1 - rise(u, 4)))
+            Spacer().frame(height: 16)
+            (Text(L10n.loginForgotPassword + " ")
+                .font(AppFont.inter(AppFontSize.body))
+                .tracking(0.25)
+                .foregroundColor(glass.ink2)
+             + Text(L10n.loginContactAdmin)
+                .font(AppFont.inter(AppFontSize.body, .w600))
+                .tracking(0.25)
+                .foregroundColor(glass.ink))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 18)
+                .opacity(rise(u, 5))
+                .offset(y: 12 * (1 - rise(u, 5)))
+        }
+        .allowsHitTesting(!submitting && u >= 1)
+    }
+}
+
+private struct LoginStepPhase: ViewModifier, Animatable {
+    var progress: Double
+    let entering: Bool
+
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        let shown = entering ? MaterialCurves.easeOutCubic(progress) : MaterialCurves.cubic(0.55, 0.055, 0.675, 0.19, progress)
+        content
+            .opacity(shown)
+            .modifier(LoginStepSlide(fraction: 0.04 * (1 - shown)))
+    }
+}
+
+private struct LoginStepSlide: GeometryEffect {
+    var fraction: Double
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(CGAffineTransform(translationX: 0, y: size.height * fraction))
+    }
+}
+
+private struct LoginStepIncoming: Transition {
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        content.modifier(LoginStepPhase(progress: phase == .willAppear ? 0 : 1, entering: true))
+    }
+}
+
+private struct LoginStepOutgoing: Transition {
+    func body(content: Content, phase: TransitionPhase) -> some View {
+        content.modifier(LoginStepPhase(progress: phase == .didDisappear ? 0 : 1, entering: false))
     }
 }
 
@@ -355,70 +445,5 @@ private struct LoginRing: View {
                 ring.stroke(arc, with: .color(Color.lerp(Self.arcLit[k], Self.arcInk, 0.35 * day)), style: StrokeStyle(lineWidth: 6, lineCap: .butt))
             }
         }
-    }
-}
-
-private struct LoginButton: View {
-    let label: String
-    let isLoading: Bool
-    let onPressed: () -> Void
-
-    var body: some View {
-        Button(action: onPressed) {
-            Group {
-                if isLoading {
-                    CircularProgressIndicator(color: AppColors.white, strokeWidth: 2, size: 20)
-                } else {
-                    Text(label)
-                        .style(TextStyle.elevatedButton.copyWith(fontSize: AppFontSize.title, color: AppColors.white))
-                }
-            }
-            .padding(.horizontal, 24)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .contentShape(RoundedRectangle(cornerRadius: 12))
-        }
-        .buttonStyle(LoginButtonStyle())
-        .disabled(isLoading)
-    }
-}
-
-private struct LoginButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        let pressed = configuration.isPressed
-        configuration.label
-            .background(RoundedRectangle(cornerRadius: 12).fill(pressed ? Color(hex: 0xFF0A52B0) : AppColors.primary).animation(nil, value: pressed))
-            .shadowLayers(RoundedRectangle(cornerRadius: 12), pressed ? [
-                BoxShadow(color: Color(.sRGB, red: 11 / 255, green: 95 / 255, blue: 204 / 255, opacity: 0.24), blurRadius: 6, offset: .offset(0, 2)),
-                BoxShadow(color: Color(.sRGB, red: 0 / 255, green: 26 / 255, blue: 54 / 255, opacity: 0.14), blurRadius: 2, offset: .offset(0, 1)),
-            ] : [
-                BoxShadow(color: Color(.sRGB, red: 11 / 255, green: 95 / 255, blue: 204 / 255, opacity: 0.28), blurRadius: 16, offset: .offset(0, 6)),
-                BoxShadow(color: Color(.sRGB, red: 0 / 255, green: 26 / 255, blue: 54 / 255, opacity: 0.14), blurRadius: 2, offset: .offset(0, 1)),
-            ])
-            .scaleEffect(pressed ? 0.98 : 1)
-            .animation(.easeOut(duration: 0.12), value: pressed)
-    }
-}
-
-private struct LoginErrorBanner: View {
-    @Environment(\.colorScheme) private var colorScheme
-    let message: String
-
-    var body: some View {
-        let glass = AppGlass.of(colorScheme)
-        let dark = glass.isDark
-        HStack(alignment: .center, spacing: 0) {
-            Icon(Icons.error_outline_rounded, size: 18, color: dark ? glass.chipInk(AppColors.error) : AppColors.error)
-            Spacer().frame(width: 10)
-            Text(message)
-                .style(TextStyle.googleFont(fontSize: AppFontSize.body, fontWeight: .w500, color: dark ? glass.chipInk(AppColors.error) : Color(hex: 0xFFC62828), height: 1.3))
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(12)
-        .padding(1)
-        .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 12).fill(dark ? AppColors.error.withValues(alpha: 0.14) : Color(hex: 0xFFFDEDED)))
-        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(AppColors.error.withValues(alpha: dark ? 0.38 : 0.24), lineWidth: 1))
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.updatesFrequently)
     }
 }

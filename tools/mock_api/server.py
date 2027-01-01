@@ -29,6 +29,25 @@ BACKEND = "production"
 MISSING = []
 SISTEM_URL = None
 BILL_STORAGE = True
+SINGLE_WORKSPACE = False
+TWO_FACTOR_TTL = 600
+TWO_FACTOR_ACCOUNTS = {
+    "2fa@aglift.app": ["totp", "recovery_code", "email"],
+    "2fa-totp@aglift.app": ["totp", "recovery_code"],
+    "2fa-email@aglift.app": ["email"],
+    "2fa-email-pulih@aglift.app": ["email", "recovery_code"],
+}
+TWO_FACTOR_TOTP = "123456"
+TWO_FACTOR_EMAIL_CODE = "654321"
+TWO_FACTOR_RECOVERY_START = ("PULIH-0001", "PULIH-0002", "PULIH-0003")
+TWO_FACTOR_RECOVERY = set(TWO_FACTOR_RECOVERY_START)
+TWO_FACTOR_MAGIC = {
+    "401401": (401, "Sesi verifikasi sudah tidak berlaku. Silakan login ulang."),
+    "429429": (429, "Too Many Attempts."),
+    "500500": (500, "Server Error"),
+    "503503": (503, "Verifikasi dua langkah belum dikonfigurasi di server."),
+}
+TWO_FACTOR = {}
 DELAYS = []
 APP_VERSION = {}
 APP_VERSION_START = {}
@@ -1733,6 +1752,20 @@ def login(c):
         raise Invalid(errors)
     if email == "wrong@aglift.app":
         return Resp(401, {"message": "Email atau password salah."})
+    if email == "2fa-503@aglift.app":
+        return Resp(503, {"message": "Verifikasi dua langkah belum dikonfigurasi di server."})
+    methods = TWO_FACTOR_ACCOUNTS.get(email)
+    if methods:
+        challenge = uuid.uuid4().hex + uuid.uuid4().hex
+        email_sent = methods == ["email"]
+        TWO_FACTOR[challenge] = {"methods": methods, "expires": _time.time() + TWO_FACTOR_TTL, "wrong": 0,
+                                 "email_code": email_sent, "resends": []}
+        if email_sent:
+            print("2FA: kode email %s dikirim (login)" % TWO_FACTOR_EMAIL_CODE, flush=True)
+        return envelope_next("Verifikasi dua langkah diperlukan.", {
+            "challenge_token": challenge, "methods": methods, "email_sent": email_sent,
+            "expires_in": TWO_FACTOR_TTL,
+        }, "two_factor")
     co = STATE.company_list()[0]
     u = co.users[co.me]
     token = "%d|%s" % (STATE.ids.next("token"), uuid.uuid4().hex + uuid.uuid4().hex[:8])
@@ -1740,6 +1773,76 @@ def login(c):
         "status": "success", "message": "Login berhasil.", "token": token, "token_type": "Bearer",
         "data": {"id": u["id"], "name": u["name"], "email": u["email"], "role": u["role"], "image": avatar_url(u)},
     })
+
+
+def two_factor_challenge(c):
+    token = str(c.body.get("challenge_token") or "")
+    state = TWO_FACTOR.get(token)
+    if state is None or state["expires"] <= _time.time():
+        TWO_FACTOR.pop(token, None)
+        return None, None
+    return token, state
+
+
+def two_factor_expired():
+    return Resp(401, {"message": "Sesi verifikasi sudah tidak berlaku. Silakan login ulang."})
+
+
+@route("POST", r"/api/login/two-factor", public=True)
+def login_two_factor(c):
+    token, state = two_factor_challenge(c)
+    if state is None:
+        return two_factor_expired()
+    method = str(c.body.get("method") or "")
+    code = str(c.body.get("code") or "")
+    if method not in state["methods"]:
+        raise Invalid({"method": ["Metode verifikasi ini tidak tersedia untuk akun Anda."]})
+    if code in TWO_FACTOR_MAGIC:
+        status, text = TWO_FACTOR_MAGIC[code]
+        if status == 401:
+            TWO_FACTOR.pop(token, None)
+        return Resp(status, {"message": text})
+    if method == "totp":
+        valid = code == TWO_FACTOR_TOTP
+    elif method == "email":
+        valid = state["email_code"] and code == TWO_FACTOR_EMAIL_CODE
+        state["email_code"] = False
+    else:
+        valid = code in TWO_FACTOR_RECOVERY
+        if valid:
+            TWO_FACTOR_RECOVERY.discard(code)
+    if not valid:
+        state["wrong"] += 1
+        if state["wrong"] >= 5:
+            TWO_FACTOR.pop(token, None)
+            return two_factor_expired()
+        raise Invalid({"code": ["Kode verifikasi salah."]})
+    TWO_FACTOR.pop(token, None)
+    co = STATE.company_list()[0]
+    u = co.users[co.me]
+    bearer = "%d|%s" % (STATE.ids.next("token"), uuid.uuid4().hex + uuid.uuid4().hex[:8])
+    return envelope("Login berhasil.", {
+        "token": bearer, "token_type": "Bearer",
+        "user": {"id": u["id"], "name": u["name"], "email": u["email"], "role": u["role"], "image": avatar_url(u)},
+    })
+
+
+@route("POST", r"/api/login/two-factor/resend", public=True)
+def login_two_factor_resend(c):
+    token, state = two_factor_challenge(c)
+    if state is None:
+        return two_factor_expired()
+    if "email" not in state["methods"]:
+        return Resp(400, {"message": "Verifikasi lewat email tidak tersedia untuk akun ini."})
+    started = _time.time()
+    state["resends"] = [t for t in state["resends"] if started - t < 60]
+    if len(state["resends"]) >= 3:
+        return Resp(429, {"message": "Too Many Attempts."})
+    state["resends"].append(started)
+    state["email_code"] = True
+    state["expires"] = started + TWO_FACTOR_TTL
+    print("2FA: kode email %s dikirim (kirim ulang)" % TWO_FACTOR_EMAIL_CODE, flush=True)
+    return envelope("Kode verifikasi dikirim.", {"expires_in": TWO_FACTOR_TTL})
 
 
 @route("POST", r"/api/logout")
@@ -1750,7 +1853,7 @@ def logout(c):
 @route("GET", r"/api/workspace")
 def workspace(c):
     data = []
-    for co in STATE.company_list():
+    for co in STATE.company_list()[:1] if SINGLE_WORKSPACE else STATE.company_list():
         u = co.users[co.me]
         data.append({
             "id": u["id"], "company_id": co.id, "name": u["name"], "email": u["email"], "image": avatar_url(u),
@@ -5618,6 +5721,9 @@ def mock_app_version_set(c):
 @route("POST", r"/__mock/reset", public=True)
 def mock_reset(c):
     build_state()
+    TWO_FACTOR.clear()
+    TWO_FACTOR_RECOVERY.clear()
+    TWO_FACTOR_RECOVERY.update(TWO_FACTOR_RECOVERY_START)
     APP_VERSION.clear()
     APP_VERSION.update(APP_VERSION_START)
     return message("State mock di-reset.", summary())
@@ -5843,6 +5949,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     global HOST, PORT, BASE_URL, DATE_STYLE, DENIED, MISSING, DELAYS, BACKEND, SISTEM_URL, BILL_STORAGE
+    global SINGLE_WORKSPACE, TWO_FACTOR_TTL
     parser = argparse.ArgumentParser(description="Mock Aglift API")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
@@ -5863,6 +5970,10 @@ def main():
     parser.add_argument("--sistem-url", default=None,
                         help="base of bill_url ({SISTEM_URL}/user-uploads/{folder}/{bill}); default: this mock, which "
                              "serves the files. Empty string = SISTEM_URL unset on api-main (bill_url null)")
+    parser.add_argument("--single-workspace", action="store_true",
+                        help="GET /api/workspace returns only the first workspace (the app skips the entity screen)")
+    parser.add_argument("--two-factor-ttl", type=int, default=600,
+                        help="lifetime in seconds of a two-factor login challenge (expires_in); default 600")
     parser.add_argument("--no-bill-storage", action="store_true",
                         help="bill uploads answer 503 'File storage is not configured' (sistem uploads not reachable)")
     for key, flag, env in APP_VERSION_ARGS:
@@ -5887,6 +5998,8 @@ def main():
     BASE_URL = "http://%s:%d" % (public, PORT)
     SISTEM_URL = BASE_URL if args.sistem_url is None else args.sistem_url.rstrip("/")
     BILL_STORAGE = not args.no_bill_storage
+    SINGLE_WORKSPACE = args.single_workspace
+    TWO_FACTOR_TTL = max(1, args.two_factor_ttl)
     build_state()
     try:
         server = ThreadingHTTPServer((HOST, PORT), Handler)
@@ -5898,6 +6011,8 @@ def main():
         BASE_URL, BACKEND, DATE_STYLE, STATE.started.strftime("%z"), STATE.today.isoformat()), flush=True)
     print("Login: eki@aglift.app / password123  (email apa pun, password >= 8 karakter; wrong@aglift.app -> 401)",
           flush=True)
+    print("2FA: 2fa@ / 2fa-totp@ / 2fa-email@ / 2fa-email-pulih@aglift.app  (totp %s, email %s, pemulihan %s; challenge %d detik)" % (
+        TWO_FACTOR_TOTP, TWO_FACTOR_EMAIL_CODE, ", ".join(sorted(TWO_FACTOR_RECOVERY)), TWO_FACTOR_TTL), flush=True)
     gate = app_version_setting("android_url") or app_version_setting("ios_url")
     print("App version: min %s, latest %s, android_url %s, ios_url %s%s" % (
         app_version_setting("min", "1.0.0"), app_version_setting("latest", "1.0.0"),

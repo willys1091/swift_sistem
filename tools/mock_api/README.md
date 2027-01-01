@@ -23,12 +23,47 @@ Opsi:
 | `--app-force-update` | paksa gerbang update: min/latest dan URL toko yang tidak diisi menjadi `9.9.9` dan URL contoh |
 | `--sistem-url URL` | awal `bill_url` (`{SISTEM_URL}/user-uploads/{folder}/{bill}`); default mock ini sendiri, yang juga menyajikan berkasnya. String kosong = `SISTEM_URL` api-main tidak diisi (`bill_url` null) |
 | `--no-bill-storage` | unggah bukti dibalas 503 "File storage is not configured" (folder user-uploads sistem tidak terjangkau) |
+| `--single-workspace` | `GET /api/workspace` hanya berisi workspace pertama, sehingga app melewati layar pemilihan entitas dan langsung ke beranda |
+| `--two-factor-ttl DETIK` | masa berlaku challenge login dua langkah dan nilai `expires_in` (default 600) |
+| `--delay /api/tasks=35,...` | awalan path yang dibalas terlambat sekian detik; penundaan berjalan sebelum handler rute |
+| `--missing /api/approvals,...` | awalan path yang dibalas 404, untuk meniru rute yang belum ada di produksi |
 
 ## Login
 
 - Email apa pun dengan password minimal 8 karakter, mis. `eki@aglift.app` / `password123`.
 - `wrong@aglift.app` selalu ditolak dengan 401 ("Email atau password salah.").
 - Setelah login, token Bearer apa pun yang tidak kosong diterima.
+
+### Verifikasi dua langkah (login OTP)
+
+Meniru kontrak api-main (lihat `lib/features/auth/DOCS.txt` di repo Flutter). Untuk akun di bawah ini (password apa pun minimal 8 karakter) `POST /api/login` tidak memberi token, tetapi 200 dengan `meta.next_action = "two_factor"` dan `data = {challenge_token, methods, email_sent, expires_in}`.
+
+| Akun | `methods` (urutan = urutan tautan di app) | Catatan |
+|---|---|---|
+| `2fa@aglift.app` | `totp`, `recovery_code`, `email` | kode email baru "dikirim" setelah app memanggil `/resend` |
+| `2fa-totp@aglift.app` | `totp`, `recovery_code` | `/resend` dibalas 400 |
+| `2fa-email@aglift.app` | `email` | `email_sent: true`, kode sudah "dikirim" saat login |
+| `2fa-email-pulih@aglift.app` | `email`, `recovery_code` | email metode utama tetapi `email_sent: false`: app sendiri memanggil `/resend` begitu panel tampil |
+| `2fa-503@aglift.app` | - | login dibalas 503 (kunci 2FA belum disetel di server) |
+
+Kode yang benar: totp `123456`; email `654321`, hanya setelah "dikirim" dan hangus setelah satu kali percobaan dengan metode email (benar maupun salah); pemulihan `PULIH-0001`, `PULIH-0002`, `PULIH-0003`, masing-masing sekali pakai sampai server dimulai ulang atau `POST /__mock/reset` (yang juga membuang semua challenge). Setiap kali kode email "dikirim", log server mencetak `2FA: kode email 654321 dikirim (login|kirim ulang)`.
+
+| Rute | Keterangan |
+|---|---|
+| `POST /api/login/two-factor` | `{challenge_token, method, code}`. 200 `data.token` + `data.user`; 422 `errors.method` bila metode bukan milik akun; 422 `errors.code` bila kode salah; 401 bila challenge tidak dikenal, kedaluwarsa, sudah dipakai, atau pada kode salah ke-5 (challenge dibuang) |
+| `POST /api/login/two-factor/resend` | `{challenge_token}`. 200 `data.expires_in` (masa berlaku challenge dimulai ulang); 400 bila akun tanpa metode email; 429 pada permintaan ke-4 dalam 60 detik; 401 bila challenge tidak berlaku |
+
+Kode ajaib untuk memancing galat, dengan metode apa pun yang dimiliki akun: `401401` → 401 (challenge dibuang), `429429` → 429, `500500` → 500, `503503` → 503. Kode ajaib tidak dihitung sebagai percobaan salah.
+
+Contoh untuk keadaan yang sulit dipancing dengan tangan:
+
+```bash
+python3 tools/mock_api/server.py --two-factor-ttl 10
+python3 tools/mock_api/server.py --two-factor-ttl 10 --delay /api/login/two-factor=9
+python3 tools/mock_api/server.py --single-workspace --delay /api/login/two-factor=3
+```
+
+Baris pertama membuat layar "waktu verifikasi habis" muncul setelah 10 detik. Baris kedua membuat challenge kedaluwarsa selagi permintaan verifikasi masih berjalan (balasannya 401). Baris ketiga memberi waktu melihat keadaan memuat, lalu masuk langsung ke beranda tanpa layar pemilihan entitas.
 
 ## Data
 

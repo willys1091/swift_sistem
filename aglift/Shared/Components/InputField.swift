@@ -72,6 +72,7 @@ struct InputField: View {
     var textContentType: UITextContentType? = nil
     var focusTrigger: Int = 0
     var onFocusChange: ((Bool) -> Void)? = nil
+    var autocorrect = true
 
     @FocusState private var internalFocus: Bool
     @State private var uiFocused = false
@@ -305,7 +306,7 @@ struct InputField: View {
         .keyboardType(uiKeyboard)
         .textContentType(textContentType ?? (keyboardType == .emailAddress ? .emailAddress : nil))
         .textInputAutocapitalization(autocap)
-        .autocorrectionDisabled(keyboardType == .emailAddress || obscureText)
+        .autocorrectionDisabled(!autocorrect || keyboardType == .emailAddress || obscureText)
         .submitLabel(submitLabel)
         .onSubmit { onSubmitted?(text) }
         .modifier(FocusBinder(external: focus, fallback: $internalFocus))

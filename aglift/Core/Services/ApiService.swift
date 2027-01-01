@@ -159,7 +159,7 @@ final class ApiService {
 
     func download(_ urlString: String, savePath: URL) async throws {
         guard let url = URL(string: urlString) else {
-            throw mapped(ApiException(type: .unknown, statusCode: nil, responseData: nil, message: nil))
+            throw mapped(ApiException(type: .unknown, statusCode: nil, responseData: nil, message: nil), path: urlString)
         }
         var request = URLRequest(url: url)
         request.timeoutInterval = 30
@@ -171,7 +171,7 @@ final class ApiService {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             guard (200..<300).contains(status) else {
                 let data = try? Data(contentsOf: tempUrl)
-                throw mapped(ApiException(type: .badResponse, statusCode: status, responseData: data.flatMap(parseBody), message: nil))
+                throw mapped(ApiException(type: .badResponse, statusCode: status, responseData: data.flatMap(parseBody), message: nil), path: urlString)
             }
             try? FileManager.default.removeItem(at: savePath)
             try FileManager.default.createDirectory(at: savePath.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -179,10 +179,10 @@ final class ApiService {
         } catch let error as ApiException {
             throw error
         } catch let error as URLError {
-            throw mapped(exception(for: error, requestStarted: probe.requestStarted))
+            throw mapped(exception(for: error, requestStarted: probe.requestStarted), path: urlString)
         } catch {
             if (error as NSError).domain == NSPOSIXErrorDomain {
-                throw mapped(ApiException(type: .connectionError, statusCode: nil, responseData: nil, message: error.localizedDescription))
+                throw mapped(ApiException(type: .connectionError, statusCode: nil, responseData: nil, message: error.localizedDescription), path: urlString)
             }
             throw error
         }
@@ -217,7 +217,7 @@ final class ApiService {
             }
         }
         guard let url = URL(string: urlString) else {
-            throw mapped(ApiException(type: .unknown, statusCode: nil, responseData: nil, message: nil))
+            throw mapped(ApiException(type: .unknown, statusCode: nil, responseData: nil, message: nil), path: path)
         }
 
         var request = URLRequest(url: url)
@@ -267,10 +267,10 @@ final class ApiService {
             #if DEBUG
             print("✕ nil \(error.localizedDescription)")
             #endif
-            throw mapped(exception(for: error, requestStarted: probe.requestStarted))
+            throw mapped(exception(for: error, requestStarted: probe.requestStarted), path: path)
         } catch {
             let type: ApiExceptionType = (error as NSError).domain == NSPOSIXErrorDomain ? .connectionError : .unknown
-            throw mapped(ApiException(type: type, statusCode: nil, responseData: nil, message: error.localizedDescription))
+            throw mapped(ApiException(type: type, statusCode: nil, responseData: nil, message: error.localizedDescription), path: path)
         }
 
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -285,7 +285,7 @@ final class ApiService {
             #if DEBUG
             print("✕ \(status) bad response")
             #endif
-            throw mapped(ApiException(type: .badResponse, statusCode: status, responseData: parsed, message: nil, rawData: data))
+            throw mapped(ApiException(type: .badResponse, statusCode: status, responseData: parsed, message: nil, rawData: data), path: path)
         }
         return ApiResponse(statusCode: status, data: parsed, headers: headers, rawData: data)
     }
@@ -313,7 +313,12 @@ final class ApiService {
         }
     }
 
-    private func mapped(_ e: ApiException) -> ApiException {
+    private static func isLoginRequest(_ path: String) -> Bool {
+        let p = path.hasPrefix("/") ? path : "/" + path
+        return p == "/login" || p.hasPrefix("/login/")
+    }
+
+    private func mapped(_ e: ApiException, path: String) -> ApiException {
         let message: String
         switch e.type {
         case .sendTimeout, .receiveTimeout:
@@ -329,7 +334,7 @@ final class ApiService {
                 case 500: message = L10n.serverError
                 default: message = L10n.serverErrorCode("\(status)")
                 }
-                if status == 401 {
+                if status == 401, !Self.isLoginRequest(path) {
                     SessionManager.shared.handleUnauthorized()
                 }
             } else {

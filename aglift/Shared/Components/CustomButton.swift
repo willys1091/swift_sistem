@@ -139,6 +139,7 @@ struct ElevatedButtonView<Label: View>: View {
 struct TextButtonView<Label: View>: View {
     @Environment(\.colorScheme) private var colorScheme
     var foregroundColor: Color? = nil
+    var disabledForegroundColor: Color? = nil
     var padding: EdgeInsets = EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12)
     var minWidth: CGFloat = 64
     var minHeight: CGFloat = 40
@@ -151,12 +152,13 @@ struct TextButtonView<Label: View>: View {
         let scheme = MaterialScheme.of(colorScheme)
         let fg = foregroundColor ?? scheme.textButtonForeground ?? scheme.primary
         let enabled = onPressed != nil
+        let disabledFg = disabledForegroundColor ?? Color(hex: 0x611D1B20)
         Button {
             onPressed?()
         } label: {
             label()
-                .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: enabled ? fg : Color(hex: 0x611D1B20)))
-                .iconTheme(color: enabled ? fg : Color(hex: 0x611D1B20), size: 18)
+                .replaceDefaultTextStyle(TextStyle.labelLarge.copyWith(color: enabled ? fg : disabledFg))
+                .iconTheme(color: enabled ? fg : disabledFg, size: 18)
                 .padding(padding)
                 .frame(minWidth: minWidth, minHeight: minHeight)
                 .contentShape(RoundedRectangle(cornerRadius: radius))

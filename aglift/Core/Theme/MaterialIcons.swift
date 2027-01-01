@@ -90,6 +90,7 @@ enum Icons {
     static let info_outline_rounded = IconData(0xf815)
     static let info_rounded = IconData(0xf816)
     static let insert_drive_file_rounded = IconData(0xf81b)
+    static let key_rounded = IconData(0xf0343)
     static let keyboard_arrow_down_rounded = IconData(0xf82b)
     static let keyboard_arrow_up_rounded = IconData(0xf82e)
     static let label_outline_rounded = IconData(0xf83c)

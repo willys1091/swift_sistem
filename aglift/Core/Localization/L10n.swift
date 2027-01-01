@@ -64,6 +64,39 @@ enum L10n {
     static func loginVersion(_ version: String) -> String {
         t("Version \(version)", "Versi \(version)")
     }
+    static var twoFactorTitle: String { t("Two-step verification", "Verifikasi Dua Langkah") }
+    static var twoFactorTotpDesc: String { t("Enter the 6-digit code from your authenticator app (e.g. Google Authenticator).", "Masukkan 6 digit kode dari aplikasi authenticator Anda (misalnya Google Authenticator).") }
+    static func twoFactorEmailDesc(_ email: String) -> String {
+        t("We sent a 6-digit code to \(email). The code is valid for 10 minutes.", "Kami mengirim 6 digit kode ke \(email). Kode berlaku 10 menit.")
+    }
+    static func twoFactorEmailSending(_ email: String) -> String {
+        t("Sending a code to \(email)…", "Mengirim kode ke \(email)…")
+    }
+    static var twoFactorRecoveryDesc: String { t("Enter one of the recovery codes you saved when you turned on two-step verification. Each code works only once.", "Masukkan salah satu kode pemulihan yang Anda simpan saat mengaktifkan verifikasi dua langkah. Setiap kode hanya bisa dipakai sekali.") }
+    static var twoFactorCodeLabel: String { t("Verification code", "Kode verifikasi") }
+    static var twoFactorRecoveryLabel: String { t("Recovery code", "Kode pemulihan") }
+    static var twoFactorRecoveryHint: String { t("Enter a recovery code", "Masukkan kode pemulihan") }
+    static var twoFactorVerify: String { t("Verify", "Verifikasi") }
+    static var twoFactorUseTotp: String { t("Use authenticator app", "Gunakan aplikasi authenticator") }
+    static var twoFactorUseEmail: String { t("Send a code by email", "Kirim kode lewat email") }
+    static var twoFactorUseRecoveryCode: String { t("Use a recovery code", "Gunakan kode pemulihan") }
+    static var twoFactorNoCode: String { t("Didn't get the code?", "Tidak menerima kode?") }
+    static var twoFactorResend: String { t("Resend", "Kirim ulang") }
+    static func twoFactorResendIn(_ time: String) -> String {
+        t("Resend in \(time)", "Kirim ulang dalam \(time)")
+    }
+    static var twoFactorCodeSent: String { t("A new code has been sent to your email.", "Kode baru sudah dikirim ke email Anda.") }
+    static var twoFactorBackToLogin: String { t("Back to sign in", "Kembali ke login") }
+    static var twoFactorCodeRequired: String { t("Enter the verification code.", "Masukkan kode verifikasi.") }
+    static var twoFactorWrongCode: String { t("Incorrect code. Check the latest code in your authenticator app and try again.", "Kode salah. Periksa kode terbaru di aplikasi authenticator lalu coba lagi.") }
+    static var twoFactorWrongEmailCode: String { t("Incorrect code. An email code can only be tried once, so request a new one.", "Kode salah. Kode email hanya bisa dicoba sekali, minta kode baru.") }
+    static var twoFactorWrongRecoveryCode: String { t("This recovery code is invalid or has already been used.", "Kode pemulihan tidak valid atau sudah pernah dipakai.") }
+    static var twoFactorMethodUnavailable: String { t("This verification method isn't available for your account.", "Metode verifikasi ini tidak tersedia untuk akun Anda.") }
+    static var twoFactorExpired: String { t("Verification timed out. Please sign in again.", "Waktu verifikasi habis. Silakan masuk lagi.") }
+    static var twoFactorTooManyAttempts: String { t("Too many attempts. Wait a moment and try again.", "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.") }
+    static var twoFactorEmailUnavailable: String { t("Email verification isn't available for this account.", "Verifikasi lewat email tidak tersedia untuk akun ini.") }
+    static var twoFactorServerNotReady: String { t("Two-step verification isn't set up on the server yet. Contact your admin.", "Verifikasi dua langkah belum bisa dipakai di server. Hubungi admin.") }
+    static var twoFactorFailed: String { t("Verification failed. Please try again.", "Verifikasi gagal. Silakan coba lagi.") }
     static var myTask: String { t("My Tasks", "Tugas Saya") }
     static func tasksFound(_ count: Int) -> String {
         t("\(count == 1 ? "1 task found" : "\(count) tasks found")", "\(count) tugas ditemukan")

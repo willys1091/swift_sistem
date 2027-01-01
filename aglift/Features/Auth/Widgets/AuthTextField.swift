@@ -15,6 +15,7 @@ struct AuthTextField: View {
     var focusTrigger: Int = 0
     var onChanged: ((String) -> Void)? = nil
     var onSubmitted: ((String) -> Void)? = nil
+    var autocorrect = true
 
     // Tinggi kotak isian = bantalan 16 + baris teks + bantalan 16. Baris teks InputField =
     // ukuran huruf x tinggi baris bodyLarge (14 x 1,5 = 21), jadi kotaknya 53, bukan 52:
@@ -84,7 +85,8 @@ struct AuthTextField: View {
                 onSubmitted: onSubmitted,
                 textContentType: textContentType,
                 focusTrigger: focusTrigger,
-                onFocusChange: { focused = $0 }
+                onFocusChange: { focused = $0 },
+                autocorrect: autocorrect
             )
             .background(alignment: .top) {
                 RoundedRectangle(cornerRadius: Self.radius + Self.ringWidth)
